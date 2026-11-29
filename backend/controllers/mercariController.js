@@ -15,6 +15,7 @@ const {
 } = require('../services/mercariService');
 const { loginToMercari, verifyMercari2FA } = require('../services/mercariLoginService');
 const { runBackgroundInventorySyncCycle } = require('../services/backgroundSyncService');
+const { runFullAccountAnalysis } = require('../services/adaptiveAnalysisOrchestrator');
 const { cleanupPlatformDisconnect } = require('../services/platformDisconnectService');
 
 // @desc    Connect Mercari credentials manually (cookies / token) or disconnect
@@ -84,6 +85,9 @@ exports.mercariConnect = async (req, res) => {
 
     runBackgroundInventorySyncCycle([user._id]).catch(e =>
       console.error('[Mercari Controller] Post-connect sync failed:', e.message)
+    );
+    runFullAccountAnalysis(user._id).catch(e =>
+      console.error('[Mercari Controller] Post-connect Adaptive AI analysis failed:', e.message)
     );
 
     res.status(200).json({
@@ -167,6 +171,9 @@ exports.mercariConnectPassword = async (req, res) => {
     runBackgroundInventorySyncCycle([user._id]).catch(e =>
       console.error('[Mercari Controller] Post-connect sync failed:', e.message)
     );
+    runFullAccountAnalysis(user._id).catch(e =>
+      console.error('[Mercari Controller] Post-connect Adaptive AI analysis failed:', e.message)
+    );
 
     res.status(200).json({
       success: true,
@@ -239,6 +246,9 @@ exports.mercariVerify2FA = async (req, res) => {
 
     runBackgroundInventorySyncCycle([user._id]).catch(e =>
       console.error('[Mercari Controller] Post-connect sync failed:', e.message)
+    );
+    runFullAccountAnalysis(user._id).catch(e =>
+      console.error('[Mercari Controller] Post-connect Adaptive AI analysis failed:', e.message)
     );
 
     res.status(200).json({

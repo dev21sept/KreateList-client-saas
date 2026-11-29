@@ -3,6 +3,7 @@ const jwt = require('jsonwebtoken');
 const Listing = require('../models/Listing');
 const amazonService = require('../services/amazonService');
 const { runBackgroundInventorySyncCycle } = require('../services/backgroundSyncService');
+const { runFullAccountAnalysis } = require('../services/adaptiveAnalysisOrchestrator');
 const { cleanupPlatformDisconnect } = require('../services/platformDisconnectService');
 
 /**
@@ -114,6 +115,9 @@ exports.amazonCallback = async (req, res) => {
 
     runBackgroundInventorySyncCycle([user._id]).catch(e =>
       console.error('[Amazon Controller] Post-connect sync failed:', e.message)
+    );
+    runFullAccountAnalysis(user._id).catch(e =>
+      console.error('[Amazon Controller] Post-connect Adaptive AI analysis failed:', e.message)
     );
 
     return res.redirect(`${frontendUrl}/integrations?success=true&channel=amazon`);

@@ -6,6 +6,7 @@ const { publishToPoshmark } = require('../services/backendPublishService');
 const { loginToPoshmark, verify2FA } = require('../services/poshmarkLoginService');
 const { acquireUserSyncLock, releaseUserSyncLock, runBackgroundInventorySyncCycle } = require('../services/backgroundSyncService');
 const { cleanupPlatformDisconnect } = require('../services/platformDisconnectService');
+const { runFullAccountAnalysis } = require('../services/adaptiveAnalysisOrchestrator');
 
 /**
  * A seller's stored poshmarkAccount.username can be stale - some connect flows
@@ -77,6 +78,9 @@ exports.poshmarkConnect = async (req, res) => {
     runBackgroundInventorySyncCycle([user._id]).catch(e =>
       console.error('[Poshmark Controller] Post-connect sync failed:', e.message)
     );
+    runFullAccountAnalysis(user._id).catch(e =>
+      console.error('[Poshmark Controller] Post-connect Adaptive AI analysis failed:', e.message)
+    );
 
     res.status(200).json({
       success: true,
@@ -139,6 +143,9 @@ exports.poshmarkConnectPassword = async (req, res) => {
     runBackgroundInventorySyncCycle([user._id]).catch(e =>
       console.error('[Poshmark Controller] Post-connect sync failed:', e.message)
     );
+    runFullAccountAnalysis(user._id).catch(e =>
+      console.error('[Poshmark Controller] Post-connect Adaptive AI analysis failed:', e.message)
+    );
 
     res.status(200).json({
       success: true,
@@ -184,6 +191,9 @@ exports.poshmarkVerify2FA = async (req, res) => {
 
     runBackgroundInventorySyncCycle([user._id]).catch(e =>
       console.error('[Poshmark Controller] Post-connect sync failed:', e.message)
+    );
+    runFullAccountAnalysis(user._id).catch(e =>
+      console.error('[Poshmark Controller] Post-connect Adaptive AI analysis failed:', e.message)
     );
 
     res.status(200).json({

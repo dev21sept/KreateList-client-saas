@@ -5,6 +5,7 @@ const { scrapeDepopShop } = require('../services/externalImportService');
 const { publishToDepop } = require('../services/backendPublishService');
 const { loginToDepopInteractive } = require('../services/depopLoginService');
 const { runBackgroundInventorySyncCycle } = require('../services/backgroundSyncService');
+const { runFullAccountAnalysis } = require('../services/adaptiveAnalysisOrchestrator');
 const { cleanupPlatformDisconnect } = require('../services/platformDisconnectService');
 
 async function resolveDepopUsernameViaPuppeteer(accessToken) {
@@ -185,6 +186,9 @@ exports.depopConnect = async (req, res) => {
     runBackgroundInventorySyncCycle([user._id]).catch(e =>
       console.error('[Depop Controller] Post-connect sync failed:', e.message)
     );
+    runFullAccountAnalysis(user._id).catch(e =>
+      console.error('[Depop Controller] Post-connect Adaptive AI analysis failed:', e.message)
+    );
 
     res.status(200).json({
       success: true,
@@ -228,6 +232,9 @@ exports.depopConnectInteractive = async (req, res) => {
 
     runBackgroundInventorySyncCycle([user._id]).catch(e =>
       console.error('[Depop Controller] Post-connect sync failed:', e.message)
+    );
+    runFullAccountAnalysis(user._id).catch(e =>
+      console.error('[Depop Controller] Post-connect Adaptive AI analysis failed:', e.message)
     );
 
     res.status(200).json({

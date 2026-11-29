@@ -62,6 +62,8 @@ const { cleanupPlatformDisconnect } = require('../services/platformDisconnectSer
 function triggerPostConnectSync(userId) {
   require('../services/backgroundSyncService').runBackgroundInventorySyncCycle([userId])
     .catch(e => console.error('[Etsy Controller] Post-connect sync failed:', e.message));
+  require('../services/adaptiveAnalysisOrchestrator').runFullAccountAnalysis(userId)
+    .catch(e => console.error('[Etsy Controller] Post-connect Adaptive AI analysis failed:', e.message));
 }
 
 exports.etsyConnect = async (req, res) => {

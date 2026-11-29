@@ -11,6 +11,8 @@ const { cleanupPlatformDisconnect } = require('../services/platformDisconnectSer
 function triggerPostConnectSync(userId) {
   require('../services/backgroundSyncService').runBackgroundInventorySyncCycle([userId])
     .catch(e => console.error('[eBay Controller] Post-connect sync failed:', e.message));
+  require('../services/adaptiveAnalysisOrchestrator').runFullAccountAnalysis(userId)
+    .catch(e => console.error('[eBay Controller] Post-connect Adaptive AI analysis failed:', e.message));
 }
 
 // Helper to get active user's connection details

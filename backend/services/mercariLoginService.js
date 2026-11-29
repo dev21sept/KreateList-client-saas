@@ -5,6 +5,7 @@ const path = require('path');
 const User = require('../models/User');
 const { paceMercariRequest, gotoWithRetry } = require('./mercariService');
 const { runBackgroundInventorySyncCycle } = require('./backgroundSyncService');
+const { runFullAccountAnalysis } = require('./adaptiveAnalysisOrchestrator');
 
 // Global map to hold active Mercari login sessions in memory
 const activeSessions = new Map();
@@ -335,6 +336,9 @@ async function loginToMercari(username, password, sessionId, userId) {
             runBackgroundInventorySyncCycle([user._id]).catch(e =>
               console.error('[Mercari Login] Post-connect sync failed:', e.message)
             );
+            runFullAccountAnalysis(user._id).catch(e =>
+              console.error('[Mercari Login] Post-connect Adaptive AI analysis failed:', e.message)
+            );
           }
         } catch (dbErr) {
           console.error('[Mercari Login] Database save error:', dbErr.message);
@@ -609,6 +613,9 @@ async function verifyMercari2FA(sessionId, code, userId) {
           console.log(`[Mercari 2FA] Saved Mercari connection for user: ${targetUserId} (Mercari Username: ${profileUsername}, ID: ${mercariUserId})`);
           runBackgroundInventorySyncCycle([user._id]).catch(e =>
             console.error('[Mercari 2FA] Post-connect sync failed:', e.message)
+          );
+          runFullAccountAnalysis(user._id).catch(e =>
+            console.error('[Mercari 2FA] Post-connect Adaptive AI analysis failed:', e.message)
           );
         }
       } catch (dbErr) {

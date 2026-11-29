@@ -18,6 +18,16 @@ const listingSchema = new mongoose.Schema({
     type: String,
     required: true
   },
+  // Adaptive AI's internal, marketplace-agnostic product grouping (e.g. "Women's Jeans") - distinct
+  // from `category`/`categoryId` above, which are the marketplace's own category fields.
+  productDepartment: String,
+  productGroup: String,
+  productSubgroup: String,
+  classificationConfidence: Number,
+  classificationMethod: {
+    type: String,
+    enum: ['deterministic', 'ai']
+  },
   sku: {
     type: String,
     default: '',
