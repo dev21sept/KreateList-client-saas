@@ -129,12 +129,22 @@ async function classifyUserListings(userId, { maxItems = 200, allowAiFallback = 
   let classified = 0;
   for (const listing of listings) {
     const result = await classifyListing(listing, { allowAiFallback, userId });
-    listing.productDepartment = result.productDepartment;
-    listing.productGroup = result.productGroup;
-    listing.productSubgroup = result.productSubgroup;
-    listing.classificationConfidence = result.confidence;
-    listing.classificationMethod = result.method;
-    await listing.save();
+    // Pre-existing listings can predate stricter validation (e.g. a blank description) - a full
+    // document .save() would needlessly fail on that unrelated field. Update only what this
+    // classification pass actually touches.
+    await Listing.updateOne(
+      { _id: listing._id },
+      {
+        $set: {
+          productDepartment: result.productDepartment,
+          productGroup: result.productGroup,
+          productSubgroup: result.productSubgroup,
+          classificationConfidence: result.confidence,
+          classificationMethod: result.method
+        }
+      },
+      { runValidators: false }
+    );
     classified++;
   }
   return { classified, total: listings.length };
