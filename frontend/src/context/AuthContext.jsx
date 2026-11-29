@@ -3,6 +3,17 @@ import { authService } from '../services/api';
 
 const AuthContext = createContext();
 
+// These keys hold a previous user's own data (listings, orders, stats) for instant-load UX.
+// They are not scoped by user id, so on a shared/same browser they must be wiped on every
+// login and logout - otherwise the next account briefly sees the previous account's cached data.
+function clearCachedAppData() {
+  try {
+    Object.keys(localStorage)
+      .filter(key => key.startsWith('elister_cached_') || key === 'elister_favorite_listings')
+      .forEach(key => localStorage.removeItem(key));
+  } catch {}
+}
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
     try {
@@ -35,6 +46,7 @@ export const AuthProvider = ({ children }) => {
         if (err.response?.status === 401 || err.response?.status === 403) {
           localStorage.removeItem('token');
           localStorage.removeItem('elister_user');
+          clearCachedAppData();
           setUser(null);
         }
       }
@@ -57,6 +69,7 @@ export const AuthProvider = ({ children }) => {
     }
     const res = await authService.login({ email, password, deviceId });
     if (res.data.token) {
+      clearCachedAppData();
       localStorage.setItem('token', res.data.token);
       if (res.data.user) {
         setUser(res.data.user);
@@ -71,6 +84,7 @@ export const AuthProvider = ({ children }) => {
   const signup = async (userData) => {
     const res = await authService.signup(userData);
     if (res.data.token) {
+      clearCachedAppData();
       localStorage.setItem('token', res.data.token);
       if (res.data.user) {
         setUser(res.data.user);
@@ -90,6 +104,7 @@ export const AuthProvider = ({ children }) => {
     }
     const res = await authService.verifyOtp({ email, otp, deviceId });
     if (res.data.token) {
+      clearCachedAppData();
       localStorage.setItem('token', res.data.token);
       if (res.data.user) {
         setUser(res.data.user);
@@ -109,6 +124,7 @@ export const AuthProvider = ({ children }) => {
   const logout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('elister_user');
+    clearCachedAppData();
     setUser(null);
   };
 
