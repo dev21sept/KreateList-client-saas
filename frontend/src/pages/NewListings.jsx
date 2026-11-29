@@ -6682,7 +6682,7 @@ const NewListings = () => {
           them ever runs at a time for this account. */}
       {fullSyncPopupOpen && (
         <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[9999] flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="relative bg-white rounded-3xl w-full max-w-sm p-6 sm:p-7 shadow-2xl border border-slate-100 text-center animate-in zoom-in-95 duration-200 space-y-4">
+          <div className="relative bg-white rounded-3xl w-full max-w-md p-7 sm:p-8 shadow-2xl border border-slate-100 text-center animate-in zoom-in-95 duration-200 space-y-4">
             <button
               type="button"
               onClick={() => setFullSyncPopupOpen(false)}
@@ -6697,7 +6697,7 @@ const NewListings = () => {
 
             <div className="space-y-1">
               <h2 className="text-lg font-black text-slate-900 tracking-tight">Sync &amp; Merge</h2>
-              <p className="text-xs font-semibold text-slate-500 leading-relaxed max-w-[280px] mx-auto">
+              <p className="text-xs font-semibold text-slate-500 leading-relaxed max-w-[320px] mx-auto">
                 Sync refreshes every connected marketplace. Merge finds the same product listed on
                 different platforms (by photo, size &amp; brand) and combines them here.
               </p>
@@ -6717,25 +6717,25 @@ const NewListings = () => {
               once started, you'll get a notification and can safely close this popup.
             </div>
 
-            <div className="space-y-2">
+            <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 onClick={handleQuickSyncFromPopup}
                 disabled={quickSyncTriggering || mergeTriggering || syncLockStatusLoading || syncMergeLocked}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-black transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 shadow-sm"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 hover:text-indigo-700 border border-indigo-200/80 rounded-xl text-xs font-black transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 shadow-2xs"
               >
-                <RefreshCw size={15} className={quickSyncTriggering ? "animate-spin" : ""} />
-                <span>{quickSyncTriggering ? 'Starting Sync...' : 'Sync List'}</span>
+                <RefreshCw size={14} className={quickSyncTriggering ? "animate-spin" : ""} />
+                <span>{quickSyncTriggering ? 'Starting...' : 'Sync List'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleMergeNow}
                 disabled={quickSyncTriggering || mergeTriggering || syncLockStatusLoading || syncMergeLocked}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-sm font-black transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 shadow-sm"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-violet-50 hover:bg-violet-100 text-violet-600 hover:text-violet-700 border border-violet-200/80 rounded-xl text-xs font-black transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 shadow-2xs"
               >
-                <GitMerge size={15} className={mergeTriggering ? "animate-spin" : ""} />
-                <span>{mergeTriggering ? 'Starting Merge...' : 'Merge Similar Items'}</span>
+                <GitMerge size={14} className={mergeTriggering ? "animate-spin" : ""} />
+                <span>{mergeTriggering ? 'Starting...' : 'Merge Items'}</span>
               </button>
             </div>
           </div>
