@@ -262,7 +262,11 @@ async function scrapeMercariCloset(username, credentials = {}) {
 
     console.log(`[Mercari Scraper] Querying Mercari GraphQL API for closet inventory...`);
     const allScrapedListings = await page.evaluate(async (token, passedSellerId) => {
-      const statuses = ['on_sale', 'stop', 'sold_out'];
+      // 'trading' is a real, distinct Mercari status (item sold but the transaction hasn't been
+      // confirmed/completed yet) - still shown as live on the seller's own profile. It was already
+      // handled below when mapping results to generalStatus, but never actually included in what
+      // gets queried here, so these items were silently never imported at all.
+      const statuses = ['on_sale', 'stop', 'sold_out', 'trading'];
       const hash = '88c1f24f1ee3617c5e4b04f33d4f9aec7357e55cb94fea8affc78571df6368f3';
 
       let decodedId = null;
