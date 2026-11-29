@@ -245,6 +245,14 @@ export const adaptiveAiService = {
   getRecommendations: (status) => API.get('/adaptive/recommendations', { params: status ? { status } : {} }),
   submitFeedback: (id, action, editedPayload) => API.post(`/adaptive/recommendations/${id}/feedback`, { action, editedPayload }),
   refresh: () => API.post('/adaptive/recommendations/refresh'),
+  analyze: () => API.post('/adaptive/analyze'),
+  getAnalysisStatus: () => API.get('/adaptive/analysis-status'),
+  getProductGroups: () => API.get('/adaptive/product-groups'),
+  getGroupProfile: (productGroup) => API.get(`/adaptive/groups/${encodeURIComponent(productGroup)}/profile`),
+  getDiscoveredRules: (params = {}) => API.get('/adaptive/rules/discovered', { params }),
+  approveRule: (ruleId) => API.post(`/adaptive/rules/${ruleId}/approve`),
+  rejectRule: (ruleId) => API.post(`/adaptive/rules/${ruleId}/reject`),
+  disableRule: (ruleId) => API.post(`/adaptive/rules/${ruleId}/disable`),
 };
 
 export const marketPulseService = {
