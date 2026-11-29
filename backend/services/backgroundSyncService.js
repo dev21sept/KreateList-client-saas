@@ -32,6 +32,11 @@ function acquireUserSyncLock(userId) {
 function releaseUserSyncLock(userId) {
   userSyncInFlight.delete(String(userId));
 }
+// Read-only check so an endpoint can reject with a clear "already running" message up front,
+// instead of silently acquiring-and-skipping deep inside a background setImmediate callback.
+function isUserSyncLocked(userId) {
+  return userSyncInFlight.has(String(userId));
+}
 
 /**
  * Reconciles all Orders for a user with Master Listings with SMART MULTI-TIER MATCHING.
@@ -1158,6 +1163,7 @@ module.exports = {
   reconcileOrdersAndMasterListings,
   autoImportAndMergeUnlinkedChannels,
   acquireUserSyncLock,
-  releaseUserSyncLock
+  releaseUserSyncLock,
+  isUserSyncLocked
 };
 

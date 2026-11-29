@@ -584,13 +584,15 @@ const NewListings = () => {
     const cached = loadCachedData('elister_cached_listings_v6');
     return !Array.isArray(cached) || cached.length === 0;
   });
-  const [masterSyncing, setMasterSyncing] = useState(false);
   // Manual "Full Sync" popup (12-hour cooldown, server-tracked so it survives a refresh/re-login)
   const [fullSyncPopupOpen, setFullSyncPopupOpen] = useState(false);
-  const [fullSyncStatus, setFullSyncStatus] = useState(null); // { lastRunAt, nextAllowedAt, canRunNow }
-  const [fullSyncStatusLoading, setFullSyncStatusLoading] = useState(false);
-  const [fullSyncTriggering, setFullSyncTriggering] = useState(false);
-  const [fullSyncCountdown, setFullSyncCountdown] = useState('');
+  // Sync and Merge are two separate server actions sharing one per-user lock (see
+  // backgroundSyncService.js) - this reflects whether either is currently running, checked fresh
+  // every time the popup opens rather than trusted from stale client state.
+  const [syncMergeLocked, setSyncMergeLocked] = useState(false);
+  const [syncLockStatusLoading, setSyncLockStatusLoading] = useState(false);
+  const [quickSyncTriggering, setQuickSyncTriggering] = useState(false);
+  const [mergeTriggering, setMergeTriggering] = useState(false);
   const [stats, setStats] = useState(() => {
     return loadCachedData('elister_cached_listing_stats_v6') || null;
   });
@@ -1027,105 +1029,76 @@ const NewListings = () => {
     }
   };
 
-  const handleSyncAllMaster = async () => {
-    setMasterSyncing(true);
-    // A manual "Sync Now" click runs in the background on the server (every platform + the live
-    // status recheck) and no longer shows the "Sync Complete" popup - that popup is reserved for the
-    // 12-hour background cron's result only (see backgroundSyncService.js), so it always reflects a
-    // full reconciliation instead of whatever a same-minute manual click happened to find. This just
-    // triggers the sync, confirms it started, and refreshes the list once the server has had time to
-    // work through it.
+  // Re-read fresh every time the popup opens, so a sync/merge started from another tab or device
+  // still shows up here instead of only being discovered after a 409 on click.
+  const checkSyncMergeLock = async () => {
+    setSyncLockStatusLoading(true);
     try {
-      toast.info('Syncing all connected marketplaces & reconciling inventory...');
-      const res = await listingService.syncAll();
-      if (!res.data?.success) {
-        toast.error(res.data?.message || 'Failed to sync marketplace inventory.');
-        setMasterSyncing(false);
-        return;
-      }
-      toast.success(res.data.message || 'Sync started - your listings will update automatically.');
-      setLastLocalSyncTime(new Date());
-      setTimeout(() => { fetchListings(true); }, 30000);
-    } catch (err) {
-      console.error('Error syncing all inventory:', err);
-      toast.error(err.response?.data?.message || 'Failed to sync inventory.');
-    } finally {
-      setMasterSyncing(false);
-    }
-  };
-
-  // Server-tracked cooldown for the manual "Full Sync" popup - always re-read on open so a refresh
-  // or a fresh login still shows the real remaining time, not stale state the browser remembered.
-  const fetchFullSyncStatus = async () => {
-    setFullSyncStatusLoading(true);
-    try {
-      const res = await listingService.getFullSyncStatus();
+      const res = await listingService.getSyncLockStatus();
       if (res.data?.success) {
-        setFullSyncStatus(res.data);
+        setSyncMergeLocked(!!res.data.locked);
       }
     } catch (err) {
-      console.error('Error loading full sync status:', err);
+      console.error('Error loading sync/merge lock status:', err);
     } finally {
-      setFullSyncStatusLoading(false);
+      setSyncLockStatusLoading(false);
     }
   };
 
   const openFullSyncPopup = () => {
     setFullSyncPopupOpen(true);
-    fetchFullSyncStatus();
+    checkSyncMergeLock();
   };
 
-  const triggerFullSync = async () => {
-    setFullSyncTriggering(true);
+  const handleQuickSyncFromPopup = async () => {
+    setQuickSyncTriggering(true);
     try {
-      const res = await listingService.runFullSync();
+      const res = await listingService.syncAll();
       if (res.data?.success) {
-        toast.success('Sync started - it is running in the background. Your listings will update automatically.');
+        toast.success(res.data.message || 'Sync started - your listings will update automatically.');
         setLastLocalSyncTime(new Date());
         setFullSyncPopupOpen(false);
         setTimeout(() => { fetchListings(true); }, 30000);
       } else {
         toast.error(res.data?.message || 'Failed to start sync.');
-        if (res.data?.nextAllowedAt) {
-          setFullSyncStatus(prev => ({ ...prev, nextAllowedAt: res.data.nextAllowedAt, canRunNow: false }));
-        }
       }
     } catch (err) {
       const data = err.response?.data;
-      if (err.response?.status === 429 && data?.nextAllowedAt) {
-        toast.error(data.message || 'Sync can only be run once every 12 hours.');
-        setFullSyncStatus(prev => ({ ...prev, nextAllowedAt: data.nextAllowedAt, canRunNow: false }));
+      if (err.response?.status === 409) {
+        toast.error(data?.message || 'A sync or merge is already running. Please wait for it to finish.');
+        setSyncMergeLocked(true);
       } else {
         toast.error(data?.message || 'Failed to start sync.');
       }
     } finally {
-      setFullSyncTriggering(false);
+      setQuickSyncTriggering(false);
     }
   };
 
-  // Live countdown text while the popup is open, recomputed every second from the server's
-  // nextAllowedAt - purely a display refresh, never re-derives the deadline itself from the client clock.
-  useEffect(() => {
-    if (!fullSyncPopupOpen || !fullSyncStatus?.nextAllowedAt) {
-      setFullSyncCountdown('');
-      return;
-    }
-    const computeCountdown = () => {
-      const remainingMs = new Date(fullSyncStatus.nextAllowedAt).getTime() - Date.now();
-      if (remainingMs <= 0) {
-        setFullSyncCountdown('');
-        setFullSyncStatus(prev => (prev ? { ...prev, canRunNow: true } : prev));
-        return;
+  const handleMergeNow = async () => {
+    setMergeTriggering(true);
+    try {
+      const res = await listingService.mergeNow();
+      if (res.data?.success) {
+        toast.success(res.data.message || 'Merge started - your listings will update automatically.');
+        setLastLocalSyncTime(new Date());
+        setFullSyncPopupOpen(false);
+        setTimeout(() => { fetchListings(true); }, 30000);
+      } else {
+        toast.error(res.data?.message || 'Failed to start merge.');
       }
-      const totalMinutes = Math.floor(remainingMs / 60000);
-      const hours = Math.floor(totalMinutes / 60);
-      const minutes = totalMinutes % 60;
-      setFullSyncCountdown(hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`);
-    };
-    computeCountdown();
-    const interval = setInterval(computeCountdown, 30000);
-    return () => clearInterval(interval);
-  }, [fullSyncPopupOpen, fullSyncStatus?.nextAllowedAt]);
+    } catch (err) {
+      const data = err.response?.data;
+      if (err.response?.status === 409) {
+        toast.error(data?.message || 'A sync or merge is already running. Please wait for it to finish.');
+        setSyncMergeLocked(true);
+      } else {
+        toast.error(data?.message || 'Failed to start merge.');
+      }
+    } finally {
+      setMergeTriggering(false);
+    }
+  };
 
   const handleSyncInventory = async () => {
     setSyncing(true);
@@ -4082,15 +4055,15 @@ const NewListings = () => {
             <span>Export Inventory</span>
           </button>
 
-          {/* Sync Platforms Button (Universal) */}
+          {/* Sync Platforms Button (Universal) - opens the Sync & Merge popup instead of
+              firing directly, so the seller always picks which one they mean. */}
           <button
-            onClick={handleSyncAllMaster}
-            disabled={masterSyncing}
+            onClick={openFullSyncPopup}
             className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white rounded-xl text-xs font-black shadow-sm hover:shadow transition-all cursor-pointer active:scale-[0.98] disabled:opacity-50"
-            title="Sync all connected marketplaces: status, new items, and verified merges"
+            title="Sync marketplaces or merge similar listings together"
           >
-            <RefreshCw size={14} className={masterSyncing ? "animate-spin" : ""} />
-            <span>{masterSyncing ? 'Syncing...' : 'Sync'}</span>
+            <RefreshCw size={14} />
+            <span>Sync</span>
           </button>
         </div>
       </div>
@@ -4502,12 +4475,11 @@ const NewListings = () => {
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   <button
                     type="button"
-                    onClick={handleSyncAllMaster}
-                    disabled={masterSyncing}
+                    onClick={openFullSyncPopup}
                     className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white rounded-xl text-xs font-black shadow-sm hover:shadow transition-all cursor-pointer disabled:opacity-50"
                   >
-                    <RefreshCw size={14} className={masterSyncing ? "animate-spin" : ""} />
-                    <span>{masterSyncing ? 'Syncing...' : 'Sync Now'}</span>
+                    <RefreshCw size={14} />
+                    <span>Sync Now</span>
                   </button>
                   <Button size="sm" variant="secondary" icon={<Plus size={14} />} onClick={() => navigate('/create-ebay-listing')}>
                     Create a Listing
@@ -6706,7 +6678,8 @@ const NewListings = () => {
         </div>
       )}
 
-      {/* Full Sync Popup (manual, 12-hour cooldown, server-tracked) */}
+      {/* Sync & Merge Popup - two separate actions sharing one server-side lock, so only one of
+          them ever runs at a time for this account. */}
       {fullSyncPopupOpen && (
         <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[9999] flex items-center justify-center p-4 animate-in fade-in duration-200">
           <div className="relative bg-white rounded-3xl w-full max-w-sm p-6 sm:p-7 shadow-2xl border border-slate-100 text-center animate-in zoom-in-95 duration-200 space-y-4">
@@ -6719,44 +6692,52 @@ const NewListings = () => {
             </button>
 
             <div className="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto border border-indigo-100/80 shadow-xs">
-              <RefreshCw size={28} className={fullSyncTriggering ? "animate-spin" : ""} />
+              <RefreshCw size={28} className={(quickSyncTriggering || mergeTriggering) ? "animate-spin" : ""} />
             </div>
 
             <div className="space-y-1">
-              <h2 className="text-lg font-black text-slate-900 tracking-tight">Full Sync</h2>
+              <h2 className="text-lg font-black text-slate-900 tracking-tight">Sync &amp; Merge</h2>
               <p className="text-xs font-semibold text-slate-500 leading-relaxed max-w-[280px] mx-auto">
-                Checks every connected marketplace, updates listing status, and reconciles Master Listings - the same full sync the automatic 12-hour cycle runs.
+                Sync refreshes every connected marketplace. Merge finds the same product listed on
+                different platforms (by photo, size &amp; brand) and combines them here.
               </p>
             </div>
 
-            {fullSyncStatusLoading ? (
+            {syncLockStatusLoading ? (
               <div className="py-2 text-xs font-semibold text-slate-400">Checking status...</div>
-            ) : fullSyncStatus && !fullSyncStatus.canRunNow ? (
+            ) : syncMergeLocked ? (
               <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs font-bold text-amber-700">
-                Already run recently. Can run again in <span className="font-mono">{fullSyncCountdown || 'a moment'}</span>.
+                A sync or merge is already running for this account. Please wait for it to finish before starting another.
               </div>
-            ) : (
-              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-[11px] font-semibold text-slate-500">
-                Can be run once every 12 hours.
-                {fullSyncStatus?.lastRunAt && (
-                  <> Last run: <span className="font-mono text-slate-600">{new Date(fullSyncStatus.lastRunAt).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span></>
-                )}
-              </div>
-            )}
+            ) : null}
 
             <div className="bg-amber-50/60 border border-amber-100 rounded-xl p-2.5 text-[10.5px] font-semibold text-amber-700 text-left leading-snug">
-              Do not refresh this page while sync is running, otherwise it may stop. It runs in the background on the server - once started, you'll get a notification and can safely close this popup.
+              Run only one at a time - Sync or Merge, never both together. Do not refresh this page
+              while one is running, otherwise it may stop. Each runs in the background on the server -
+              once started, you'll get a notification and can safely close this popup.
             </div>
 
-            <button
-              type="button"
-              onClick={triggerFullSync}
-              disabled={fullSyncTriggering || fullSyncStatusLoading || (fullSyncStatus && !fullSyncStatus.canRunNow)}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-black transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 shadow-sm"
-            >
-              <RefreshCw size={15} className={fullSyncTriggering ? "animate-spin" : ""} />
-              <span>{fullSyncTriggering ? 'Starting...' : 'Run Full Sync'}</span>
-            </button>
+            <div className="space-y-2">
+              <button
+                type="button"
+                onClick={handleQuickSyncFromPopup}
+                disabled={quickSyncTriggering || mergeTriggering || syncLockStatusLoading || syncMergeLocked}
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-black transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 shadow-sm"
+              >
+                <RefreshCw size={15} className={quickSyncTriggering ? "animate-spin" : ""} />
+                <span>{quickSyncTriggering ? 'Starting Sync...' : 'Sync List'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleMergeNow}
+                disabled={quickSyncTriggering || mergeTriggering || syncLockStatusLoading || syncMergeLocked}
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-sm font-black transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 shadow-sm"
+              >
+                <GitMerge size={15} className={mergeTriggering ? "animate-spin" : ""} />
+                <span>{mergeTriggering ? 'Starting Merge...' : 'Merge Similar Items'}</span>
+              </button>
+            </div>
           </div>
         </div>
       )}

@@ -6115,7 +6115,17 @@ exports.cleanGhostChannels = async (req, res) => {
 exports.syncAllInventory = async (req, res) => {
   try {
     const userId = req.user.id;
-    const { syncUserInventory } = require('../services/backgroundSyncService');
+    const { syncUserInventory, isUserSyncLocked } = require('../services/backgroundSyncService');
+
+    // Sync and the dedicated merge scan share one per-user lock - only one of them should ever
+    // run at a time, since both read/write the same Listing records. Reject up front here instead
+    // of silently acquiring-and-skipping deep inside syncUserInventory's own background call.
+    if (isUserSyncLocked(userId)) {
+      return res.status(409).json({
+        success: false,
+        message: 'A sync or merge is already running for this account. Please wait for it to finish.'
+      });
+    }
 
     // Respond immediately to prevent UI HTTP timeout for large inventories
     res.status(200).json({
@@ -6205,6 +6215,70 @@ exports.runManualFullSync = async (req, res) => {
   } catch (err) {
     console.error('[ListingController] Error starting manual full sync:', err.message);
     res.status(500).json({ success: false, message: 'Failed to start sync' });
+  }
+};
+
+// @desc    Whether a sync or merge is currently running for this account - read by the Sync/Merge
+// popup on open, so it can show "already running" immediately instead of only after a click.
+// @route   GET /api/listings/sync-lock-status
+// @access  Private
+exports.getSyncLockStatus = async (req, res) => {
+  try {
+    const { isUserSyncLocked } = require('../services/backgroundSyncService');
+    res.json({ success: true, locked: isUserSyncLocked(req.user.id) });
+  } catch (err) {
+    console.error('[ListingController] Error reading sync lock status:', err.message);
+    res.status(500).json({ success: false, message: 'Failed to read sync status' });
+  }
+};
+
+// @desc    Manual "Merge Similar Items" - runs only the verified cross-platform merge scan
+// (photo + size + brand match, same bar as the automatic 12-hour cycle's own merge step),
+// without re-syncing every platform first. Split out from the combined full sync so a seller
+// can run the (cheap, frequent) platform sync and the (expensive, photo-download-heavy) merge
+// scan separately. Shares the same per-user lock as syncAllInventory/runManualFullSync so the
+// two never run concurrently on the same records.
+// @route   POST /api/listings/merge-now
+// @access  Private
+exports.runMergeNow = async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const { acquireUserSyncLock, releaseUserSyncLock, isUserSyncLocked } = require('../services/backgroundSyncService');
+
+    if (isUserSyncLocked(userId) || !acquireUserSyncLock(userId)) {
+      return res.status(409).json({
+        success: false,
+        message: 'A sync or merge is already running for this account. Please wait for it to finish.'
+      });
+    }
+
+    res.status(202).json({
+      success: true,
+      message: 'Merge started. It is running in the background and your listings will update automatically.'
+    });
+
+    setImmediate(async () => {
+      try {
+        const { scanAndWait } = require('../services/mergeScanJob');
+        const { applyMerges } = require('../services/mergeApply');
+        console.log(`[Manual Merge] Starting for user: ${userId}`);
+        // Unlike the sync cycle's bundled 45s budget, a dedicated merge run can wait for its own
+        // scan to actually finish (image downloads + hashing for a large, freshly-synced catalog
+        // can take several minutes) - capped at 20 minutes so a stuck scan still releases the lock.
+        const scan = await scanAndWait(userId, 20 * 60 * 1000);
+        if (scan.status === 'done' && scan.suggestions && scan.suggestions.length) {
+          await applyMerges(userId, scan.suggestions, { apply: true });
+        }
+        console.log(`[Manual Merge] Completed for user: ${userId} (status: ${scan.status})`);
+      } catch (mergeErr) {
+        console.error('[Manual Merge] Error:', mergeErr.message);
+      } finally {
+        releaseUserSyncLock(userId);
+      }
+    });
+  } catch (err) {
+    console.error('[ListingController] Error starting manual merge:', err.message);
+    res.status(500).json({ success: false, message: 'Failed to start merge' });
   }
 };
 

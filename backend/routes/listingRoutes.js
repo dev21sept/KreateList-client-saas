@@ -28,7 +28,9 @@ const {
   getSyncSummary,
   dismissSyncSummary,
   getFullSyncStatus,
-  runManualFullSync
+  runManualFullSync,
+  getSyncLockStatus,
+  runMergeNow
 } = require('../controllers/listingController');
 const { protect, authorize } = require('../middleware/auth');
 const { requireActiveSubscription } = require('../middleware/subscriptionCheck');
@@ -50,6 +52,8 @@ router.post('/sync-summary/dismiss', dismissSyncSummary);
 router.post('/sync-all', requireActiveSubscription, syncAllInventory);
 router.get('/full-sync-status', getFullSyncStatus);
 router.post('/full-sync', requireActiveSubscription, runManualFullSync);
+router.get('/sync-lock-status', getSyncLockStatus);
+router.post('/merge-now', requireActiveSubscription, runMergeNow);
 router.post('/check-duplicate', checkDuplicateListing);
 router.get('/stats', getDashboardStats);
 router.post('/merge-channel', requireActiveSubscription, mergeChannel);

@@ -81,6 +81,8 @@ export const listingService = {
   dismissSyncSummary: () => API.post('/listings/sync-summary/dismiss'),
   getFullSyncStatus: () => API.get('/listings/full-sync-status'),
   runFullSync: () => API.post('/listings/full-sync'),
+  getSyncLockStatus: () => API.get('/listings/sync-lock-status'),
+  mergeNow: () => API.post('/listings/merge-now'),
 };
 
 export const ruleService = {
