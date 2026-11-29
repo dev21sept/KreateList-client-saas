@@ -56,6 +56,13 @@ function extractBrand(title) {
 }
 
 const etsyService = require('../services/etsyService');
+const { cleanupPlatformDisconnect } = require('../services/platformDisconnectService');
+// Lazy-required where used: backgroundSyncService itself requires this controller
+// (for syncEtsyInventory), so a top-level require here would be circular.
+function triggerPostConnectSync(userId) {
+  require('../services/backgroundSyncService').runBackgroundInventorySyncCycle([userId])
+    .catch(e => console.error('[Etsy Controller] Post-connect sync failed:', e.message));
+}
 
 exports.etsyConnect = async (req, res) => {
   try {
@@ -163,6 +170,8 @@ exports.etsyCallback = async (req, res) => {
     user.etsyCodeVerifier = undefined; // clear it
     await user.save();
 
+    triggerPostConnectSync(user._id);
+
     res.redirect(`${frontendUrl}/integrations?success=true&channel=etsy`);
   } catch (err) {
     console.error('[Etsy Controller] Callback OAuth error:', err.response?.data || err.message);
@@ -186,6 +195,7 @@ exports.etsyDisconnect = async (req, res) => {
       refreshToken: '',
       tokenExpires: null
     };
+    await cleanupPlatformDisconnect(req.user.id, 'etsy');
     await user.save();
 
     res.status(200).json({ success: true, message: 'Etsy account disconnected successfully.' });

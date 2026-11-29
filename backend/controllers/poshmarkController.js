@@ -4,7 +4,8 @@ const Product = require('../models/Product');
 const { scrapePoshmarkCloset, resolvePoshmarkUsernameFromListing } = require('../services/externalImportService');
 const { publishToPoshmark } = require('../services/backendPublishService');
 const { loginToPoshmark, verify2FA } = require('../services/poshmarkLoginService');
-const { acquireUserSyncLock, releaseUserSyncLock } = require('../services/backgroundSyncService');
+const { acquireUserSyncLock, releaseUserSyncLock, runBackgroundInventorySyncCycle } = require('../services/backgroundSyncService');
+const { cleanupPlatformDisconnect } = require('../services/platformDisconnectService');
 
 /**
  * A seller's stored poshmarkAccount.username can be stale - some connect flows
@@ -48,9 +49,7 @@ exports.poshmarkConnect = async (req, res) => {
         csrfToken: '',
         connectedAt: null
       };
-      // Clean up local product drafts imported from Poshmark
-      await Product.deleteMany({ user: req.user.id, source: 'poshmark' });
-      await Listing.deleteMany({ user: req.user.id, platform: 'poshmark', poshmarkListingId: { $exists: true, $ne: '' } });
+      await cleanupPlatformDisconnect(req.user.id, 'poshmark');
       await user.save();
       return res.status(200).json({
         success: true,
@@ -72,6 +71,12 @@ exports.poshmarkConnect = async (req, res) => {
     };
 
     await user.save();
+
+    // Pull this seller's Poshmark listings into Master immediately rather than waiting
+    // for the next scheduled cycle - fire-and-forget, the connect response doesn't wait on it.
+    runBackgroundInventorySyncCycle([user._id]).catch(e =>
+      console.error('[Poshmark Controller] Post-connect sync failed:', e.message)
+    );
 
     res.status(200).json({
       success: true,
@@ -130,7 +135,11 @@ exports.poshmarkConnectPassword = async (req, res) => {
     };
     
     await user.save();
-    
+
+    runBackgroundInventorySyncCycle([user._id]).catch(e =>
+      console.error('[Poshmark Controller] Post-connect sync failed:', e.message)
+    );
+
     res.status(200).json({
       success: true,
       message: 'Poshmark account connected successfully via Cloud Login!',
@@ -172,6 +181,10 @@ exports.poshmarkVerify2FA = async (req, res) => {
     };
 
     await user.save();
+
+    runBackgroundInventorySyncCycle([user._id]).catch(e =>
+      console.error('[Poshmark Controller] Post-connect sync failed:', e.message)
+    );
 
     res.status(200).json({
       success: true,

@@ -2,6 +2,8 @@ const User = require('../models/User');
 const jwt = require('jsonwebtoken');
 const Listing = require('../models/Listing');
 const amazonService = require('../services/amazonService');
+const { runBackgroundInventorySyncCycle } = require('../services/backgroundSyncService');
+const { cleanupPlatformDisconnect } = require('../services/platformDisconnectService');
 
 /**
  * Initiate Amazon OAuth Connect Flow
@@ -110,6 +112,10 @@ exports.amazonCallback = async (req, res) => {
       console.warn('[Amazon Callback] participations lookup warning:', partErr.message);
     }
 
+    runBackgroundInventorySyncCycle([user._id]).catch(e =>
+      console.error('[Amazon Controller] Post-connect sync failed:', e.message)
+    );
+
     return res.redirect(`${frontendUrl}/integrations?success=true&channel=amazon`);
   } catch (err) {
     console.error('[Amazon Callback] Error:', err.message);
@@ -137,6 +143,7 @@ exports.amazonDisconnect = async (req, res) => {
       tokenExpires: null
     };
 
+    await cleanupPlatformDisconnect(req.user.id, 'amazon');
     await user.save();
 
     res.status(200).json({

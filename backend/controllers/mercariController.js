@@ -14,6 +14,8 @@ const {
   fetchMercariItemDetails
 } = require('../services/mercariService');
 const { loginToMercari, verifyMercari2FA } = require('../services/mercariLoginService');
+const { runBackgroundInventorySyncCycle } = require('../services/backgroundSyncService');
+const { cleanupPlatformDisconnect } = require('../services/platformDisconnectService');
 
 // @desc    Connect Mercari credentials manually (cookies / token) or disconnect
 // @route   POST /api/mercari/connect
@@ -36,9 +38,7 @@ exports.mercariConnect = async (req, res) => {
         sessionCookie: '',
         connectedAt: null
       };
-      // Clean up local product drafts imported from Mercari
-      await Product.deleteMany({ user: req.user.id, source: 'mercari' });
-      await Listing.deleteMany({ user: req.user.id, platform: 'mercari', mercariListingId: { $exists: true, $ne: '' } });
+      await cleanupPlatformDisconnect(req.user.id, 'mercari');
       await user.save();
       return res.status(200).json({
         success: true,
@@ -81,6 +81,10 @@ exports.mercariConnect = async (req, res) => {
     };
 
     await user.save();
+
+    runBackgroundInventorySyncCycle([user._id]).catch(e =>
+      console.error('[Mercari Controller] Post-connect sync failed:', e.message)
+    );
 
     res.status(200).json({
       success: true,
@@ -159,7 +163,11 @@ exports.mercariConnectPassword = async (req, res) => {
     };
     
     await user.save();
-    
+
+    runBackgroundInventorySyncCycle([user._id]).catch(e =>
+      console.error('[Mercari Controller] Post-connect sync failed:', e.message)
+    );
+
     res.status(200).json({
       success: true,
       message: 'Mercari account connected successfully via Cloud Login!',
@@ -228,6 +236,10 @@ exports.mercariVerify2FA = async (req, res) => {
     };
 
     await user.save();
+
+    runBackgroundInventorySyncCycle([user._id]).catch(e =>
+      console.error('[Mercari Controller] Post-connect sync failed:', e.message)
+    );
 
     res.status(200).json({
       success: true,

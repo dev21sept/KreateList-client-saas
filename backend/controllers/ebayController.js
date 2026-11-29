@@ -5,6 +5,13 @@ const User = require('../models/User');
 const Product = require('../models/Product');
 const DeletedProduct = require('../models/DeletedProduct');
 const Order = require('../models/Order');
+const { cleanupPlatformDisconnect } = require('../services/platformDisconnectService');
+// Lazy-required where used, not at top level: backgroundSyncService itself requires this
+// controller (for syncOrders/syncInventory), so a top-level require here would be circular.
+function triggerPostConnectSync(userId) {
+  require('../services/backgroundSyncService').runBackgroundInventorySyncCycle([userId])
+    .catch(e => console.error('[eBay Controller] Post-connect sync failed:', e.message));
+}
 
 // Helper to get active user's connection details
 async function getValidToken(userId) {
@@ -253,6 +260,8 @@ exports.ebayCallback = async (req, res) => {
       console.error('Error fetching user profile during callback:', profileErr.message);
       throw profileErr;
     }
+
+    triggerPostConnectSync(user._id);
 
     if (isPost) {
       return res.status(200).json({
@@ -1019,8 +1028,9 @@ exports.disconnectEbay = async (req, res) => {
       tokenExpires: null
     };
 
+    await cleanupPlatformDisconnect(userId, 'ebay');
     await user.save();
-    
+
     console.log(`--- EBAY ACCOUNT DISCONNECTED SUCCESSFULLY FOR USER: ${userId} ---`);
     res.json({ success: true, message: 'Disconnected from eBay' });
   } catch (error) {
