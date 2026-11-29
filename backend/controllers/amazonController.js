@@ -1,6 +1,10 @@
 const User = require('../models/User');
+const jwt = require('jsonwebtoken');
 const Listing = require('../models/Listing');
 const amazonService = require('../services/amazonService');
+const { runBackgroundInventorySyncCycle } = require('../services/backgroundSyncService');
+const { runFullAccountAnalysis } = require('../services/adaptiveAnalysisOrchestrator');
+const { cleanupPlatformDisconnect } = require('../services/platformDisconnectService');
 
 /**
  * Initiate Amazon OAuth Connect Flow
@@ -22,7 +26,11 @@ exports.amazonConnect = async (req, res) => {
     const isIndia = regionParam === 'in' || regionParam === 'india' || user.country === 'India';
     const sellerDomain = isIndia ? 'sellercentral.amazon.in' : 'sellercentral.amazon.com';
 
-    const state = req.user.id;
+    const state = jwt.sign(
+      { userId: req.user.id, purpose: 'amazon-oauth' },
+      process.env.JWT_SECRET,
+      { expiresIn: '10m' }
+    );
     user.amazonState = state;
     await user.save();
 
@@ -56,7 +64,11 @@ exports.amazonCallback = async (req, res) => {
   }
 
   try {
-    const user = await User.findById(state);
+    const decodedState = jwt.verify(state, process.env.JWT_SECRET);
+    if (decodedState.purpose !== 'amazon-oauth') {
+      throw new Error('Invalid OAuth state.');
+    }
+    const user = await User.findById(decodedState.userId);
     if (!user) {
       return res.redirect(`${frontendUrl}/integrations?error=user_not_found&channel=amazon`);
     }
@@ -82,7 +94,6 @@ exports.amazonCallback = async (req, res) => {
       tokenExpires: new Date(Date.now() + (expiresIn - 300) * 1000),
       connectedAt: new Date()
     };
-
     user.amazonState = undefined;
     await user.save();
 
@@ -101,6 +112,13 @@ exports.amazonCallback = async (req, res) => {
     } catch (partErr) {
       console.warn('[Amazon Callback] participations lookup warning:', partErr.message);
     }
+
+    runBackgroundInventorySyncCycle([user._id]).catch(e =>
+      console.error('[Amazon Controller] Post-connect sync failed:', e.message)
+    );
+    runFullAccountAnalysis(user._id).catch(e =>
+      console.error('[Amazon Controller] Post-connect Adaptive AI analysis failed:', e.message)
+    );
 
     return res.redirect(`${frontendUrl}/integrations?success=true&channel=amazon`);
   } catch (err) {
@@ -129,6 +147,7 @@ exports.amazonDisconnect = async (req, res) => {
       tokenExpires: null
     };
 
+    await cleanupPlatformDisconnect(req.user.id, 'amazon');
     await user.save();
 
     res.status(200).json({

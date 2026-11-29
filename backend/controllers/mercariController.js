@@ -14,6 +14,9 @@ const {
   fetchMercariItemDetails
 } = require('../services/mercariService');
 const { loginToMercari, verifyMercari2FA } = require('../services/mercariLoginService');
+const { runBackgroundInventorySyncCycle } = require('../services/backgroundSyncService');
+const { runFullAccountAnalysis } = require('../services/adaptiveAnalysisOrchestrator');
+const { cleanupPlatformDisconnect } = require('../services/platformDisconnectService');
 
 // @desc    Connect Mercari credentials manually (cookies / token) or disconnect
 // @route   POST /api/mercari/connect
@@ -36,9 +39,7 @@ exports.mercariConnect = async (req, res) => {
         sessionCookie: '',
         connectedAt: null
       };
-      // Clean up local product drafts imported from Mercari
-      await Product.deleteMany({ user: req.user.id, source: 'mercari' });
-      await Listing.deleteMany({ user: req.user.id, platform: 'mercari', mercariListingId: { $exists: true, $ne: '' } });
+      await cleanupPlatformDisconnect(req.user.id, 'mercari');
       await user.save();
       return res.status(200).json({
         success: true,
@@ -81,6 +82,13 @@ exports.mercariConnect = async (req, res) => {
     };
 
     await user.save();
+
+    runBackgroundInventorySyncCycle([user._id]).catch(e =>
+      console.error('[Mercari Controller] Post-connect sync failed:', e.message)
+    );
+    runFullAccountAnalysis(user._id).catch(e =>
+      console.error('[Mercari Controller] Post-connect Adaptive AI analysis failed:', e.message)
+    );
 
     res.status(200).json({
       success: true,
@@ -159,7 +167,14 @@ exports.mercariConnectPassword = async (req, res) => {
     };
     
     await user.save();
-    
+
+    runBackgroundInventorySyncCycle([user._id]).catch(e =>
+      console.error('[Mercari Controller] Post-connect sync failed:', e.message)
+    );
+    runFullAccountAnalysis(user._id).catch(e =>
+      console.error('[Mercari Controller] Post-connect Adaptive AI analysis failed:', e.message)
+    );
+
     res.status(200).json({
       success: true,
       message: 'Mercari account connected successfully via Cloud Login!',
@@ -229,6 +244,13 @@ exports.mercariVerify2FA = async (req, res) => {
 
     await user.save();
 
+    runBackgroundInventorySyncCycle([user._id]).catch(e =>
+      console.error('[Mercari Controller] Post-connect sync failed:', e.message)
+    );
+    runFullAccountAnalysis(user._id).catch(e =>
+      console.error('[Mercari Controller] Post-connect Adaptive AI analysis failed:', e.message)
+    );
+
     res.status(200).json({
       success: true,
       message: 'Mercari account connected successfully via 2FA!',
@@ -297,7 +319,10 @@ exports.mercariImportCloset = async (req, res) => {
           title: item.title,
           description: item.title,
           selling_price: parseFloat(item.price) || 0,
-          sku: `M-${item.mercariListingId}`,
+          // Mercari's closet-listing API never exposes a seller SKU to read here - stays blank rather
+          // than inventing one; mercariListingId already does the job of uniquely identifying this
+          // item internally, a made-up "M-{id}" SKU added nothing beyond a fake-looking display value.
+          sku: item.sku || '',
           brand: '',
           size: '',
           images: item.images,
@@ -768,7 +793,10 @@ exports.mercariGetLive = async (req, res) => {
           title: item.title,
           description: item.title,
           selling_price: parseFloat(item.price) || 0,
-          sku: `M-${item.mercariListingId}`,
+          // Mercari's closet-listing API never exposes a seller SKU to read here - stays blank rather
+          // than inventing one; mercariListingId already does the job of uniquely identifying this
+          // item internally, a made-up "M-{id}" SKU added nothing beyond a fake-looking display value.
+          sku: item.sku || '',
           brand: '',
           size: '',
           images: item.images,
@@ -1055,7 +1083,7 @@ exports.mercariGetItemDetails = async (req, res) => {
         title: details.title,
         description: details.description,
         selling_price: parseFloat(details.price) || 0,
-        sku: `M-${targetMercariId}`,
+        sku: '',
         brand: details.brand,
         size: details.size,
         category: details.category,
