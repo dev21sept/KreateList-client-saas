@@ -949,9 +949,15 @@ async function publishToPoshmark(listing, poshmarkAccount) {
   }
 
   if (!draftId) {
-    console.log('[Poshmark Publisher] Existing listing cannot be cloned or was deleted. Creating a brand new listing on Poshmark...');
-    existingPostData = null;
-    isUpdatingExisting = false;
+    // This listing already has a live Poshmark id - the caller is updating it, not creating a new
+    // one. Silently falling through to the fresh-draft path below would publish a second, separate
+    // listing on Poshmark (confirmed live: this is exactly how an edit of an already-published item
+    // produced a brand-new duplicate listing instead of updating the original). Surface it instead.
+    throw new Error(
+      `Could not update the existing Poshmark listing (id ${existingListingId}) - it may be temporarily ` +
+      `unreachable, delisted, or ended on Poshmark's side. Please check its status on Poshmark and try ` +
+      `again, rather than retrying immediately (a retry here would create a second, duplicate listing).`
+    );
   }
 }
 
