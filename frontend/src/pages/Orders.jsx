@@ -96,7 +96,7 @@ const Orders = () => {
 
   const loadCachedOrders = () => {
     try {
-      const raw = localStorage.getItem('elister_cached_orders_v5');
+      const raw = localStorage.getItem('elister_cached_orders_v6');
       if (!raw) return null;
       const parsed = JSON.parse(raw);
       return parsed?.data !== undefined ? parsed.data : parsed;
@@ -107,7 +107,7 @@ const Orders = () => {
 
   const saveCachedOrders = (data) => {
     try {
-      localStorage.setItem('elister_cached_orders_v5', JSON.stringify({ data, ts: Date.now() }));
+      localStorage.setItem('elister_cached_orders_v6', JSON.stringify({ data, ts: Date.now() }));
     } catch {}
   };
 

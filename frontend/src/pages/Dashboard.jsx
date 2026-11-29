@@ -36,12 +36,12 @@ const saveCache = (key, data) => {
 const Dashboard = () => {
   const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
-  const [statsData, setStatsData] = useState(() => loadCached('dash_stats_v5'));
-  const [recentActivity, setRecentActivity] = useState(() => loadCached('dash_activity_v5') || []);
+  const [statsData, setStatsData] = useState(() => loadCached('dash_stats_v6'));
+  const [recentActivity, setRecentActivity] = useState(() => loadCached('dash_activity_v6') || []);
   const [user, setUser] = useState(() => loadCached('elister_user') || null);
-  const [ebayStatus, setEbayStatus] = useState(() => loadCached('dash_ebay_v5') || null);
-  const [tokenInfo, setTokenInfo] = useState(() => loadCached('dash_token_v5') || null);
-  const [loading, setLoading] = useState(() => !loadCached('dash_stats_v5'));
+  const [ebayStatus, setEbayStatus] = useState(() => loadCached('dash_ebay_v6') || null);
+  const [tokenInfo, setTokenInfo] = useState(() => loadCached('dash_token_v6') || null);
+  const [loading, setLoading] = useState(() => !loadCached('dash_stats_v6'));
   const [pieMode, setPieMode] = useState('fetched'); // 'fetched' or 'listed'
   const [pieTimeframe, setPieTimeframe] = useState('allTime'); // 'weekly', 'monthly', 'yearly', 'allTime'
 
@@ -89,14 +89,14 @@ const Dashboard = () => {
         if (ebayData) setEbayStatus(ebayData);
         if (tokenData) setTokenInfo(tokenData);
 
-        if (stats) saveCache('dash_stats_v5', stats);
-        if (activity) saveCache('dash_activity_v5', activity);
+        if (stats) saveCache('dash_stats_v6', stats);
+        if (activity) saveCache('dash_activity_v6', activity);
         if (userData) {
-          saveCache('dash_user_v5', userData);
+          saveCache('dash_user_v6', userData);
           saveCache('elister_user', userData);
         }
-        if (ebayData) saveCache('dash_ebay_v5', ebayData);
-        if (tokenData) saveCache('dash_token_v5', tokenData);
+        if (ebayData) saveCache('dash_ebay_v6', ebayData);
+        if (tokenData) saveCache('dash_token_v6', tokenData);
       } catch (error) {
         console.error("Error fetching dashboard data:", error);
       } finally {

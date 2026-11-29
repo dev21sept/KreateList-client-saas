@@ -503,7 +503,7 @@ const NewListings = () => {
   const handleTabChange = (newTab) => {
     setActiveTab(newTab);
     if (newTab === 'channel') {
-      const cacheKey = `elister_cached_channel_prod_${selectedChannel}_v5`;
+      const cacheKey = `elister_cached_channel_prod_${selectedChannel}_v6`;
       const cached = loadCachedData(cacheKey);
       if (cached && Array.isArray(cached) && cached.length > 0) {
         setChannelProducts(cached);
@@ -522,7 +522,7 @@ const NewListings = () => {
     setSelectedChannel(newChannel);
     handlePageChange(1);
 
-    const cacheKey = `elister_cached_channel_prod_${newChannel}_v5`;
+    const cacheKey = `elister_cached_channel_prod_${newChannel}_v6`;
     const cached = loadCachedData(cacheKey);
     if (cached && Array.isArray(cached) && cached.length > 0) {
       setChannelProducts(cached);
@@ -569,7 +569,7 @@ const NewListings = () => {
 
   const [channelProducts, setChannelProducts] = useState(() => {
     const ch = initialChannel;
-    const cached = loadCachedData(`elister_cached_channel_prod_${ch}_v5`);
+    const cached = loadCachedData(`elister_cached_channel_prod_${ch}_v6`);
     return Array.isArray(cached) ? cached : [];
   });
   const [channelLoading, setChannelLoading] = useState(false);
@@ -577,11 +577,11 @@ const NewListings = () => {
 
   // Cached Master Listings State (Instant 0ms UI render)
   const [listings, setListings] = useState(() => {
-    const cached = loadCachedData('elister_cached_listings_v5');
+    const cached = loadCachedData('elister_cached_listings_v6');
     return Array.isArray(cached) ? cached : [];
   });
   const [loading, setLoading] = useState(() => {
-    const cached = loadCachedData('elister_cached_listings_v5');
+    const cached = loadCachedData('elister_cached_listings_v6');
     return !Array.isArray(cached) || cached.length === 0;
   });
   const [masterSyncing, setMasterSyncing] = useState(false);
@@ -592,16 +592,16 @@ const NewListings = () => {
   const [fullSyncTriggering, setFullSyncTriggering] = useState(false);
   const [fullSyncCountdown, setFullSyncCountdown] = useState('');
   const [stats, setStats] = useState(() => {
-    return loadCachedData('elister_cached_listing_stats_v5') || null;
+    return loadCachedData('elister_cached_listing_stats_v6') || null;
   });
 
   // Sold Tracker states with caching
   const [soldOrders, setSoldOrders] = useState(() => {
-    const cached = loadCachedData('elister_cached_sold_orders_v5');
+    const cached = loadCachedData('elister_cached_sold_orders_v6');
     return Array.isArray(cached) ? cached : [];
   });
   const [soldStats, setSoldStats] = useState(() => {
-    return loadCachedData('elister_cached_sold_stats_v5') || null;
+    return loadCachedData('elister_cached_sold_stats_v6') || null;
   });
   const [soldLoading, setSoldLoading] = useState(false);
   const [soldSyncing, setSoldSyncing] = useState(false);
@@ -876,7 +876,7 @@ const NewListings = () => {
           status: l.status ? (l.status === 'published' ? 'Active' : l.status.charAt(0).toUpperCase() + l.status.slice(1)) : 'Draft'
         }));
         setListings(backendListings);
-        saveCachedData('elister_cached_listings_v5', backendListings);
+        saveCachedData('elister_cached_listings_v6', backendListings);
       } else if (!listings || listings.length === 0) {
         setListings([]);
       }
@@ -885,7 +885,7 @@ const NewListings = () => {
 
       if (statsRes.data?.success && statsRes.data.data?.stats) {
         setStats(statsRes.data.data.stats);
-        saveCachedData('elister_cached_listing_stats_v5', statsRes.data.data.stats);
+        saveCachedData('elister_cached_listing_stats_v6', statsRes.data.data.stats);
       } else if (backendListings.length > 0) {
         // Compute stats from backendListings if stats API fails
         const total = backendListings.length;
@@ -900,7 +900,7 @@ const NewListings = () => {
           unlisted: total - active
         };
         setStats(computedStats);
-        saveCachedData('elister_cached_listing_stats_v5', computedStats);
+        saveCachedData('elister_cached_listing_stats_v6', computedStats);
       }
     } catch (error) {
       console.error('Error loading listings:', error);
@@ -936,7 +936,7 @@ const NewListings = () => {
       setChannelProducts([]);
       return;
     }
-    const cacheKey = `elister_cached_channel_prod_${ch}_v5`;
+    const cacheKey = `elister_cached_channel_prod_${ch}_v6`;
     const cached = loadCachedData(cacheKey);
     if (cached && Array.isArray(cached) && cached.length > 0) {
       setChannelProducts(cached);
@@ -994,10 +994,10 @@ const NewListings = () => {
       if (res.data?.success) {
         const list = res.data.data || [];
         setSoldOrders(list);
-        saveCachedData('elister_cached_sold_orders_v5', list);
+        saveCachedData('elister_cached_sold_orders_v6', list);
         if (res.data.stats) {
           setSoldStats(res.data.stats);
-          saveCachedData('elister_cached_sold_stats_v5', res.data.stats);
+          saveCachedData('elister_cached_sold_stats_v6', res.data.stats);
         }
         setLastSoldSyncTime(new Date());
       }
@@ -1851,7 +1851,7 @@ const NewListings = () => {
 
   useEffect(() => {
     if (activeTab === 'channel') {
-      const cacheKey = `elister_cached_channel_prod_${selectedChannel}_v5`;
+      const cacheKey = `elister_cached_channel_prod_${selectedChannel}_v6`;
       const cached = loadCachedData(cacheKey);
       if (cached && Array.isArray(cached) && cached.length > 0) {
         setChannelProducts(cached);
