@@ -1211,6 +1211,7 @@ module.exports = {
   recheckMasterListingStatuses,
   reconcileOrdersAndMasterListings,
   autoImportAndMergeUnlinkedChannels,
+  reconcilePlatformMissStreak,
   acquireUserSyncLock,
   releaseUserSyncLock,
   isUserSyncLocked
