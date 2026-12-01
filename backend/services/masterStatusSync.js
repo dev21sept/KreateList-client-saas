@@ -82,7 +82,7 @@ async function syncMasterStatuses(userId, { apply = true, maxChangeShare = 0.4 }
     etsy: user.etsyAccount?.connected ? await liveEtsy(user).catch(() => null) : null,
   };
 
-  const listings = await Listing.find({ user: userId }).select('status createdAt ebayListingId ebayStatus poshmarkListingId poshmarkStatus etsyListingId etsyStatus').lean();
+  const listings = await Listing.find({ user: userId }).select('status createdAt ebayListingId ebayStatus poshmarkListingId poshmarkStatus etsyListingId etsyStatus statusMissStreak').lean();
   // One ID, one owner: a duplicate record (newer copy of the same ID) is not counted as live.
   const owners = {
     ebay: pickOwners(listings.map(l => ({ id: l._id, createdAt: l.createdAt, platformId: l.ebayListingId }))),
@@ -108,8 +108,25 @@ async function syncMasterStatuses(userId, { apply = true, maxChangeShare = 0.4 }
         continue;
       }
       if (hasId(p.id)) {
-        next[p.field] = p.live.id(p.id);
-        parts.push(next[p.field]);
+        const liveStatus = p.live.id(p.id);
+        const streak = (l.statusMissStreak && l.statusMissStreak[p.key]) || 0;
+        // A fresh "not live any more" read must not immediately overwrite an existing published/sold
+        // status - a relisted item or a one-off bad read looks identical to a real delisting on a
+        // single check. Only commit it once the same miss shows up twice in a row; otherwise just
+        // count the miss and keep reporting the status this record already had.
+        if (liveStatus === 'delisted' && p.current && p.current !== 'delisted') {
+          if (streak + 1 >= 2) {
+            next[p.field] = 'delisted';
+            next[`statusMissStreak.${p.key}`] = 0;
+          } else {
+            next[`statusMissStreak.${p.key}`] = streak + 1;
+          }
+          parts.push(next[p.field] || p.current);
+        } else {
+          next[p.field] = liveStatus;
+          parts.push(liveStatus);
+          if (streak > 0) next[`statusMissStreak.${p.key}`] = 0;
+        }
       } else if (p.current === 'published') {
         // Marked published but has no listing ID on that platform: it is not live there.
         next[p.field] = 'none';

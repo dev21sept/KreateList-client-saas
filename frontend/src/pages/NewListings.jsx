@@ -6163,6 +6163,30 @@ const NewListings = () => {
                     )}
                   </div>
 
+                  {/* Previous listings on this platform - populated when a relisted item's new id was
+                      reattached here instead of silently replacing the old one with no record of it. */}
+                  {Array.isArray(previewListing.platformHistory?.[activePlat]) && previewListing.platformHistory[activePlat].length > 0 && (
+                    <details className="bg-slate-50 rounded-2xl border border-slate-100 p-3.5">
+                      <summary className="text-[10px] font-black text-slate-400 uppercase tracking-wider cursor-pointer select-none">
+                        Previous {activePlat} listings ({previewListing.platformHistory[activePlat].length})
+                      </summary>
+                      <div className="mt-2 space-y-1.5">
+                        {previewListing.platformHistory[activePlat].slice().reverse().map((h, i) => (
+                          <div key={i} className="flex items-center justify-between gap-2 text-xs">
+                            {h.url ? (
+                              <a href={h.url} target="_blank" rel="noopener noreferrer" className="font-mono font-bold text-indigo-600 hover:underline truncate">{h.listingId}</a>
+                            ) : (
+                              <span className="font-mono font-bold text-slate-600 truncate">{h.listingId}</span>
+                            )}
+                            <span className="text-slate-400 font-semibold shrink-0">
+                              {h.endedAt ? `ended ${new Date(h.endedAt).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}` : 'ended'}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </details>
+                  )}
+
                   {/* Item Specifics - ONLY for eBay */}
                   {activePlat === 'ebay' && displaySpecifics && typeof displaySpecifics === 'object' && Object.keys(displaySpecifics).length > 0 && (
                     <div className="space-y-2">

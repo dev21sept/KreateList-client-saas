@@ -226,6 +226,19 @@ const listingSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.Mixed,
     default: {}
   },
+  // Consecutive sync misses per platform (e.g. { poshmark: 1 }) before a missing listing is actually
+  // treated as delisted/cleared - a single bad scrape/API read must not look like a confirmed delisting.
+  // Reset to 0 (or deleted) the moment that platform is seen live again.
+  statusMissStreak: {
+    type: mongoose.Schema.Types.Mixed,
+    default: {}
+  },
+  // Previous {listingId, url, endedAt} entries per platform, appended whenever a relisted item's new
+  // ID is reattached to this same Master so the old ID isn't just silently overwritten and lost.
+  platformHistory: {
+    type: mongoose.Schema.Types.Mixed,
+    default: {}
+  },
   createdAt: {
     type: Date,
     default: Date.now

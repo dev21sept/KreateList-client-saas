@@ -8,7 +8,7 @@ const { syncMercariOrders, scrapeMercariCloset } = require('./mercariService');
 const { syncPoshmarkOrders } = require('./poshmarkOrderService');
 const { syncEtsyInventory } = require('../controllers/etsyController');
 const { scrapePoshmarkCloset } = require('./externalImportService');
-const { findBestMatchingListing } = require('../utils/listingMatcher');
+const { findBestMatchingListing, isStrictMatch } = require('../utils/listingMatcher');
 
 let isOrdersSyncRunning = false;
 let isInventorySyncRunning = false;
@@ -36,6 +36,61 @@ function releaseUserSyncLock(userId) {
 // instead of silently acquiring-and-skipping deep inside a background setImmediate callback.
 function isUserSyncLocked(userId) {
   return userSyncInFlight.has(String(userId));
+}
+
+/**
+ * Grace period before a platform id missing from one fresh scrape is treated as a confirmed
+ * delisting (relisting guide: "a missing listing in one sync must not immediately be treated as a
+ * confirmed delisting" - a relisted item or a one-off scrape gap looks identical to a real delist on
+ * a single read). An id missing 2 scrapes in a row is cleared; any id seen live resets its streak.
+ * The old id/url is kept in `platformHistory` rather than just being overwritten and lost.
+ */
+async function reconcilePlatformMissStreak(userId, platform, activeIds) {
+  const idField = `${platform}ListingId`;
+  const statusField = `${platform}Status`;
+  const urlField = `${platform}Url`;
+  const activeArr = Array.from(activeIds);
+
+  if (activeArr.length > 0) {
+    await Listing.updateMany(
+      { user: userId, [idField]: { $in: activeArr } },
+      { $set: { [`statusMissStreak.${platform}`]: 0 } }
+    );
+  }
+
+  const missingDocs = await Listing.find({
+    user: userId,
+    [idField]: { $nin: activeArr },
+    [statusField]: { $in: ['published', 'active', 'delisted'] }
+  }).select(`${idField} ${urlField} statusMissStreak`).lean();
+  if (missingDocs.length === 0) return;
+
+  const bumpOps = [];
+  const clearOps = [];
+  for (const d of missingDocs) {
+    const streak = (d.statusMissStreak && d.statusMissStreak[platform]) || 0;
+    if (streak + 1 >= 2) {
+      clearOps.push({
+        updateOne: {
+          filter: { _id: d._id },
+          update: {
+            $set: { [statusField]: 'none', [idField]: null, [urlField]: null, [`statusMissStreak.${platform}`]: 0 },
+            $unset: { [`listingsMap.${platform}`]: '', [`platformData.${platform}`]: '' },
+            $push: {
+              [`platformHistory.${platform}`]: {
+                $each: [{ listingId: d[idField], url: d[urlField] || '', endedAt: new Date() }],
+                $slice: -10
+              }
+            }
+          }
+        }
+      });
+    } else {
+      bumpOps.push({ updateOne: { filter: { _id: d._id }, update: { $set: { [`statusMissStreak.${platform}`]: streak + 1 } } } });
+    }
+  }
+  if (bumpOps.length) await Listing.bulkWrite(bumpOps, { ordered: false });
+  if (clearOps.length) await Listing.bulkWrite(clearOps, { ordered: false });
 }
 
 /**
@@ -384,6 +439,9 @@ async function autoImportAndMergeUnlinkedChannels(userId) {
 
     // One live ID becomes one Master record: the same ID is never imported twice in one run.
     const claimedIds = new Set();
+    // One Master's platform slot is reattached to at most once per run, so two different new ids on
+    // the same platform in one pass can't both claim the same freed-up Master.
+    const claimedMasterSlots = new Set();
     let ebayTokenForCategory = null;
     for (const prod of unlinked) {
       const src = prod.source;
@@ -435,10 +493,28 @@ async function autoImportAndMergeUnlinkedChannels(userId) {
         ? prod.images
         : (prod.thumbnail ? [prod.thumbnail] : []);
 
-      // Check if product matches an existing listing
-      // Title and SKU matching is not used here: it joined different items (SKUs repeat, titles are similar).
-      // Only records linked by live ID are merged, and merges are confirmed by the user.
-      let matchedListing = null;
+      // Relisting detection: a brand-new live id with nothing already pointing at it is either a
+      // genuinely new item, or the SAME physical item relisted on this platform under a new id (the
+      // old id having just ended/been cleared). Before creating a disconnected new Master, check this
+      // user's own Masters whose slot for this exact platform is currently empty-or-non-live for a
+      // confident attribute+photo match (isStrictMatch - the same bar already trusted elsewhere in
+      // this codebase for order/sale reconciliation) and reattach there instead. An uncertain case
+      // still falls through to "create new" below, same as before - never force a merge on a guess.
+      const statusField = `${src}Status`;
+      const candidateSlotFree = (l) => {
+        const idVal = l[`${src}ListingId`];
+        if (!idVal) return true;
+        return l[statusField] !== 'published' && l[statusField] !== 'sold';
+      };
+      let matchedListing = existingListings.find(l =>
+        l.mergedInto == null &&
+        !claimedMasterSlots.has(String(l._id)) &&
+        candidateSlotFree(l) &&
+        isStrictMatch(
+          { title: prod.title, brand: prod.brand, size: prod.size, color: prod.color, images: prodImages },
+          { title: l.title, brand: l.brand, size: l.size, color: l.color, images: (l.images && l.images.length) ? l.images : (l.thumbnail ? [l.thumbnail] : []) }
+        )
+      ) || null;
 
       // Guard: If matchedListing already has a DIFFERENT item ID for this platform, do not overwrite it
       if (matchedListing && matchedListing[`${src}ListingId`] && String(matchedListing[`${src}ListingId`]) !== liveId) {
@@ -446,6 +522,19 @@ async function autoImportAndMergeUnlinkedChannels(userId) {
       }
 
       if (matchedListing) {
+        claimedMasterSlots.add(String(matchedListing._id));
+        const oldId = matchedListing[`${src}ListingId`];
+        if (oldId && String(oldId) !== liveId) {
+          // This platform's old id was ended, not yet cleared elsewhere - record it as history
+          // before it's overwritten below, instead of silently losing track of it.
+          const oldUrl = matchedListing[`${src}Url`] || '';
+          matchedListing.platformHistory = matchedListing.platformHistory || {};
+          const hist = Array.isArray(matchedListing.platformHistory[src]) ? matchedListing.platformHistory[src] : [];
+          hist.push({ listingId: oldId, url: oldUrl, endedAt: new Date() });
+          matchedListing.platformHistory[src] = hist.slice(-10);
+          matchedListing.markModified('platformHistory');
+          console.log(`[Auto-Import/Merge] Relisting detected: ${src} item "${prod.title}" reattached to existing Master ${matchedListing._id} (old ${src} id ${oldId} -> ${liveId}).`);
+        }
         // Auto-merge into existing Master Listing
         matchedListing[`${src}ListingId`] = liveId;
         matchedListing[`${src}Status`] = 'published';
@@ -705,17 +794,7 @@ async function runBackgroundInventorySyncCycle(targetUserIds = null) {
                     { $set: { status: 'inactive', updated_at: Date.now() } }
                   );
 
-                  await Listing.updateMany(
-                    {
-                      user: userId,
-                      poshmarkListingId: { $nin: Array.from(activePoshIds) },
-                      poshmarkStatus: { $in: ['published', 'active', 'delisted'] }
-                    },
-                    {
-                      $set: { poshmarkStatus: 'none', poshmarkListingId: null, poshmarkUrl: null },
-                      $unset: { 'listingsMap.poshmark': "", 'platformData.poshmark': "" }
-                    }
-                  );
+                  await reconcilePlatformMissStreak(userId, 'poshmark', activePoshIds);
                 }
               }
             }
@@ -764,17 +843,7 @@ async function runBackgroundInventorySyncCycle(targetUserIds = null) {
                   { $set: { status: 'inactive', updated_at: Date.now() } }
                 );
 
-                await Listing.updateMany(
-                  {
-                    user: userId,
-                    mercariListingId: { $nin: Array.from(activeMercIds) },
-                    mercariStatus: { $in: ['published', 'active', 'delisted'] }
-                  },
-                  {
-                    $set: { mercariStatus: 'none', mercariListingId: null, mercariUrl: null },
-                    $unset: { 'listingsMap.mercari': "", 'platformData.mercari': "" }
-                  }
-                );
+                await reconcilePlatformMissStreak(userId, 'mercari', activeMercIds);
               }
             }
           } catch (mercErr) {
@@ -1038,17 +1107,7 @@ async function syncUserInventoryUnlocked(userId) {
               { $set: { status: 'inactive', updated_at: Date.now() } }
             );
 
-            await Listing.updateMany(
-              {
-                user: userId,
-                poshmarkListingId: { $nin: Array.from(activePoshIds) },
-                poshmarkStatus: { $in: ['published', 'active', 'delisted'] }
-              },
-              {
-                $set: { poshmarkStatus: 'none', poshmarkListingId: null, poshmarkUrl: null },
-                $unset: { 'listingsMap.poshmark': "", 'platformData.poshmark': "" }
-              }
-            );
+            await reconcilePlatformMissStreak(userId, 'poshmark', activePoshIds);
           }
         }
         results.poshmark = { status: 'success', count: scraped.length };
@@ -1099,17 +1158,7 @@ async function syncUserInventoryUnlocked(userId) {
             { $set: { status: 'inactive', updated_at: Date.now() } }
           );
 
-          await Listing.updateMany(
-            {
-              user: userId,
-              mercariListingId: { $nin: Array.from(activeMercIds) },
-              mercariStatus: { $in: ['published', 'active', 'delisted'] }
-            },
-            {
-              $set: { mercariStatus: 'none', mercariListingId: null, mercariUrl: null },
-              $unset: { 'listingsMap.mercari': "", 'platformData.mercari': "" }
-            }
-          );
+          await reconcilePlatformMissStreak(userId, 'mercari', activeMercIds);
         }
         results.mercari = { status: 'success', count: scrapedMerc.length };
       }
