@@ -46,6 +46,40 @@ const SAMPLE_MARKET_DATA = {
   active_listings: { mid: 54.99, top: 72.00, bottom: 39.99, count: 32, range: 'Currently active' }
 };
 
+/**
+ * Mercari's real prepaid-label carrier rates by weight tier, same table used when actually creating
+ * a Mercari listing (CreateMercariListing.jsx) - so the Free Shipping estimate here is a real Mercari
+ * rate, not an arbitrary guessed dollar amount.
+ */
+function getMercariCarrierOptions({ lbs = 0, oz = 0, fitsShoebox = true, length = 0, width = 0, height = 0 } = {}) {
+  const totalOz = (Number(lbs) || 0) * 16 + (Number(oz) || 0);
+  const isLarge = !fitsShoebox && (length >= 15 || width >= 15 || height >= 15 || (length * width * height) >= 3375);
+
+  if (isLarge) {
+    return [
+      { carrier: 'UPS Ground', weightText: '5 lb', price: '11.50' },
+      { carrier: 'FedEx Ground', weightText: '5 lb', price: '11.50' }
+    ];
+  }
+
+  const options = [];
+  if (totalOz <= 4) options.push({ carrier: 'USPS Ground Advantage', weightText: '4 oz', price: '4.30' });
+  else if (totalOz <= 8) options.push({ carrier: 'USPS Ground Advantage', weightText: '8 oz', price: '4.99' });
+  else if (totalOz <= 12) options.push({ carrier: 'USPS Ground Advantage', weightText: '12 oz', price: '5.40' });
+  else if (totalOz <= 16) options.push({ carrier: 'USPS Ground Advantage', weightText: '1 lb', price: '7.48' });
+  else if (totalOz <= 32) options.push({ carrier: 'USPS Ground Advantage', weightText: '2 lb', price: '8.50' });
+
+  if (totalOz <= 16) options.push({ carrier: 'UPS Ground Saver', weightText: '1 lb', price: '7.20' });
+  else if (totalOz <= 32) options.push({ carrier: 'UPS Ground Saver', weightText: '2 lb', price: '7.97' });
+
+  if (totalOz <= 48) options.push({ carrier: 'FedEx Ground Economy', weightText: '3 lb', price: '8.99' });
+
+  if (totalOz <= 80) options.push({ carrier: 'UPS Ground', weightText: '5 lb', price: '11.50' });
+  else options.push({ carrier: 'UPS Ground', weightText: `${Math.max(5, Math.ceil(totalOz / 16))} lb`, price: '15.00' });
+
+  return options;
+}
+
 /** Smallest price with the requested ending that is >= the pre-ending amount - never rounds down. */
 function applyPriceEnding(amount, type, customEnding) {
   if (!Number.isFinite(amount)) return 0;
@@ -379,8 +413,20 @@ const Rules = () => {
   const [offerValue, setOfferValue] = useState(15);
   const [freeShippingEnabled, setFreeShippingEnabled] = useState(false);
   const [estimatedShippingCost, setEstimatedShippingCost] = useState(8);
+  const [mercariShippingCarrier, setMercariShippingCarrier] = useState('');
   const [promotionEnabled, setPromotionEnabled] = useState(false);
   const [promotionRate, setPromotionRate] = useState(5);
+
+  // Mercari's real carrier rates for the package weight/dimensions already set in the Weight &
+  // Dimensions section above - reused here instead of asking for the same weight twice.
+  const mercariCarrierOptions = useMemo(() => getMercariCarrierOptions({
+    lbs: packageWeight.lbs,
+    oz: packageWeight.oz,
+    fitsShoebox: !(packageDimensions.length || packageDimensions.width || packageDimensions.height),
+    length: packageDimensions.length,
+    width: packageDimensions.width,
+    height: packageDimensions.height
+  }), [packageWeight, packageDimensions]);
 
   // Live price preview from the sample market data above, following the exact calculation order from
   // the Pricing Rule Engine spec: base -> offer room -> shipping recovery -> promotion recovery -> ending.
@@ -403,9 +449,11 @@ const Rules = () => {
     }
 
     if (freeShippingEnabled) {
-      const cost = Number(estimatedShippingCost) || 0;
+      const isMercari = pricingMarketplace === 'mercari';
+      const selectedCarrier = isMercari ? mercariCarrierOptions.find(c => c.carrier === mercariShippingCarrier) : null;
+      const cost = isMercari ? Number(selectedCarrier?.price || 0) : (Number(estimatedShippingCost) || 0);
       amount += cost;
-      steps.push({ label: 'Shipping Cost', value: cost });
+      steps.push({ label: isMercari ? `Shipping Cost (Mercari ${selectedCarrier?.carrier || ''})` : 'Shipping Cost', value: cost });
     }
 
     if (promotionEnabled) {
@@ -418,7 +466,16 @@ const Rules = () => {
     const preEnding = amount;
     const final = applyPriceEnding(preEnding, priceEndingType, customEnding);
     return { base, steps, preEnding, final };
-  }, [marketSource, marketPosition, offersEnabled, offerType, offerValue, freeShippingEnabled, estimatedShippingCost, promotionEnabled, promotionRate, priceEndingType, customEnding]);
+  }, [marketSource, marketPosition, offersEnabled, offerType, offerValue, freeShippingEnabled, estimatedShippingCost, pricingMarketplace, mercariShippingCarrier, mercariCarrierOptions, promotionEnabled, promotionRate, priceEndingType, customEnding]);
+
+  // Keep the selected Mercari carrier valid as the package weight/dimensions (Section 5) change -
+  // same auto-pick behavior as the real Mercari listing form.
+  useEffect(() => {
+    if (pricingMarketplace !== 'mercari' || mercariCarrierOptions.length === 0) return;
+    if (!mercariCarrierOptions.some(c => c.carrier === mercariShippingCarrier)) {
+      setMercariShippingCarrier(mercariCarrierOptions[0].carrier);
+    }
+  }, [pricingMarketplace, mercariCarrierOptions, mercariShippingCarrier]);
 
   const [ebayPolicies, setEbayPolicies] = useState({
     fulfillment: [],
@@ -626,6 +683,7 @@ const Rules = () => {
     setOfferValue(15);
     setFreeShippingEnabled(false);
     setEstimatedShippingCost(8);
+    setMercariShippingCarrier('');
     setPromotionEnabled(false);
     setPromotionRate(5);
     setEditingId(null);
@@ -661,6 +719,7 @@ const Rules = () => {
     setOfferValue(rule.offerValue ?? 15);
     setFreeShippingEnabled(!!rule.freeShippingEnabled);
     setEstimatedShippingCost(rule.estimatedShippingCost ?? 8);
+    setMercariShippingCarrier(rule.mercariShippingCarrier || '');
     setPromotionEnabled(!!rule.promotionEnabled);
     setPromotionRate(rule.promotionRate ?? 5);
     setEditingId(rule._id || rule.id);
@@ -709,7 +768,10 @@ const Rules = () => {
       offerType,
       offerValue: Number(offerValue) || 0,
       freeShippingEnabled,
-      estimatedShippingCost: Number(estimatedShippingCost) || 0,
+      estimatedShippingCost: pricingMarketplace === 'mercari'
+        ? Number(mercariCarrierOptions.find(c => c.carrier === mercariShippingCarrier)?.price || 0)
+        : (Number(estimatedShippingCost) || 0),
+      mercariShippingCarrier: pricingMarketplace === 'mercari' ? mercariShippingCarrier : '',
       promotionEnabled,
       promotionRate: Number(promotionRate) || 0
     };
@@ -1455,19 +1517,43 @@ const Rules = () => {
                       <ChevronDown size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                     </div>
                   </div>
-                  <div className="space-y-1.5">
-                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-wider ml-1">Estimated Shipping Cost</label>
-                    <div className="relative">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">$</span>
-                      <input
-                        type="number"
-                        min="0"
-                        value={estimatedShippingCost}
-                        onChange={(e) => setEstimatedShippingCost(e.target.value)}
-                        className="w-28 h-9 pl-6 pr-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none"
-                      />
+                  {pricingMarketplace === 'mercari' ? (
+                    <div className="space-y-1.5 w-full">
+                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-wider ml-1">
+                        Mercari Shipping Rate (from Package Weight & Dimensions above)
+                      </label>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        {mercariCarrierOptions.map(opt => (
+                          <button
+                            key={opt.carrier}
+                            type="button"
+                            onClick={() => setMercariShippingCarrier(opt.carrier)}
+                            className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${mercariShippingCarrier === opt.carrier ? 'border-indigo-500 bg-indigo-50/60' : 'border-slate-200 bg-white hover:border-indigo-200'}`}
+                          >
+                            <p className="text-[11px] font-black text-slate-800 leading-tight">{opt.carrier}</p>
+                            <div className="flex items-center justify-between mt-1">
+                              <span className="text-[9px] font-bold text-slate-400 uppercase">Up to {opt.weightText}</span>
+                              <span className="text-xs font-extrabold text-slate-800">${opt.price}</span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  ) : (
+                    <div className="space-y-1.5">
+                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-wider ml-1">Estimated Shipping Cost</label>
+                      <div className="relative">
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">$</span>
+                        <input
+                          type="number"
+                          min="0"
+                          value={estimatedShippingCost}
+                          onChange={(e) => setEstimatedShippingCost(e.target.value)}
+                          className="w-28 h-9 pl-6 pr-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none"
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

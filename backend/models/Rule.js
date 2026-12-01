@@ -101,6 +101,12 @@ const ruleSchema = new mongoose.Schema({
     type: Number,
     default: 8
   },
+  // Which Mercari prepaid carrier rate (from the real Mercari rate table) estimatedShippingCost
+  // was computed from, when pricingMarketplace is 'mercari'. Blank for other marketplaces.
+  mercariShippingCarrier: {
+    type: String,
+    default: ''
+  },
   promotionEnabled: {
     type: Boolean,
     default: false
