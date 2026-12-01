@@ -55,6 +55,60 @@ const ruleSchema = new mongoose.Schema({
     type: Boolean,
     default: false
   },
+  // AI Pricing Strategy
+  priceEndingType: {
+    type: String,
+    enum: ['99', '50', '00', 'custom'],
+    default: '99'
+  },
+  customEnding: {
+    type: Number,
+    default: 0
+  },
+  marketSource: {
+    type: String,
+    enum: ['sold_comps', 'active_listings'],
+    default: 'sold_comps'
+  },
+  marketPosition: {
+    type: String,
+    enum: ['mid', 'top', 'bottom'],
+    default: 'mid'
+  },
+  pricingMarketplace: {
+    type: String,
+    enum: ['ebay', 'poshmark', 'mercari', 'etsy'],
+    default: 'ebay'
+  },
+  offersEnabled: {
+    type: Boolean,
+    default: false
+  },
+  offerType: {
+    type: String,
+    enum: ['percentage', 'fixed'],
+    default: 'percentage'
+  },
+  offerValue: {
+    type: Number,
+    default: 15
+  },
+  freeShippingEnabled: {
+    type: Boolean,
+    default: false
+  },
+  estimatedShippingCost: {
+    type: Number,
+    default: 8
+  },
+  promotionEnabled: {
+    type: Boolean,
+    default: false
+  },
+  promotionRate: {
+    type: Number,
+    default: 5
+  },
   createdAt: {
     type: Date,
     default: Date.now

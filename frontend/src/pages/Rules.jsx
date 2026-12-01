@@ -26,7 +26,9 @@ import {
   Tag,
   AlertTriangle,
   CheckCheck,
-  Wand2
+  Wand2,
+  DollarSign,
+  Percent
 } from 'lucide-react';
 import { ruleService, ebayService } from '../services/api';
 import { useNotification } from '../context/NotificationContext';
@@ -36,6 +38,26 @@ import Modal from '../components/ui/Modal';
 import EmptyState from '../components/ui/EmptyState';
 import { LoadingState } from '../components/ui/LoadingState';
 import { Badge } from '../components/ui/Badge';
+
+// Sample market data for the AI Pricing Strategy live preview, same spirit as SAMPLE_PRODUCTS below -
+// clearly illustrative numbers until real comp data is wired in, never presented as a real sale/listing.
+const SAMPLE_MARKET_DATA = {
+  sold_comps: { mid: 49.99, top: 64.99, bottom: 36.00, count: 245, range: 'Last 90 days' },
+  active_listings: { mid: 54.99, top: 72.00, bottom: 39.99, count: 32, range: 'Currently active' }
+};
+
+/** Smallest price with the requested ending that is >= the pre-ending amount - never rounds down. */
+function applyPriceEnding(amount, type, customEnding) {
+  if (!Number.isFinite(amount)) return 0;
+  const dollars = Math.floor(amount);
+  const targetCents = type === '99' ? 99
+    : type === '50' ? 50
+    : type === '00' ? 0
+    : Math.min(99, Math.max(0, Math.round(Number(customEnding) || 0)));
+  let candidate = dollars + targetCents / 100;
+  if (candidate < amount - 0.0001) candidate += 1;
+  return Math.round(candidate * 100) / 100;
+}
 
 // Sample datasets for real-time live preview simulation
 const SAMPLE_PRODUCTS = [
@@ -302,6 +324,18 @@ const SearchableDropdown = ({ value, onSelect, options = [], placeholder = 'Sele
   );
 };
 
+const ToggleSwitch = ({ checked, onChange }) => (
+  <button
+    type="button"
+    role="switch"
+    aria-checked={checked}
+    onClick={() => onChange(!checked)}
+    className={`relative w-10 h-6 rounded-full transition-colors shrink-0 cursor-pointer ${checked ? 'bg-indigo-600' : 'bg-slate-200'}`}
+  >
+    <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-transform ${checked ? 'translate-x-4' : 'translate-x-0'}`} />
+  </button>
+);
+
 const Rules = () => {
   const { toast, confirm } = useNotification();
   const sequenceScrollRef = useRef(null);
@@ -333,6 +367,58 @@ const Rules = () => {
   // Weight & Dimensions State
   const [packageWeight, setPackageWeight] = useState({ lbs: 0, oz: 0 });
   const [packageDimensions, setPackageDimensions] = useState({ length: 0, width: 0, height: 0 });
+
+  // AI Pricing Strategy State
+  const [priceEndingType, setPriceEndingType] = useState('99');
+  const [customEnding, setCustomEnding] = useState('');
+  const [marketSource, setMarketSource] = useState('sold_comps');
+  const [marketPosition, setMarketPosition] = useState('mid');
+  const [pricingMarketplace, setPricingMarketplace] = useState('ebay');
+  const [offersEnabled, setOffersEnabled] = useState(false);
+  const [offerType, setOfferType] = useState('percentage');
+  const [offerValue, setOfferValue] = useState(15);
+  const [freeShippingEnabled, setFreeShippingEnabled] = useState(false);
+  const [estimatedShippingCost, setEstimatedShippingCost] = useState(8);
+  const [promotionEnabled, setPromotionEnabled] = useState(false);
+  const [promotionRate, setPromotionRate] = useState(5);
+
+  // Live price preview from the sample market data above, following the exact calculation order from
+  // the Pricing Rule Engine spec: base -> offer room -> shipping recovery -> promotion recovery -> ending.
+  const pricePreview = useMemo(() => {
+    const base = SAMPLE_MARKET_DATA[marketSource][marketPosition];
+    const sourceLabel = marketSource === 'sold_comps' ? 'Sold Comps' : 'Active Listings';
+    const positionLabel = marketPosition.charAt(0).toUpperCase() + marketPosition.slice(1);
+    const steps = [{ label: `Base Price (${sourceLabel} - ${positionLabel})`, value: base }];
+
+    let amount = base;
+    if (offersEnabled) {
+      const before = amount;
+      if (offerType === 'percentage') {
+        const rate = Math.min(Math.max(Number(offerValue) || 0, 0), 95) / 100;
+        amount = amount / (1 - rate);
+      } else {
+        amount = amount + (Number(offerValue) || 0);
+      }
+      steps.push({ label: `Offer Room (${offerType === 'percentage' ? `${offerValue}%` : `$${offerValue}`})`, value: amount - before });
+    }
+
+    if (freeShippingEnabled) {
+      const cost = Number(estimatedShippingCost) || 0;
+      amount += cost;
+      steps.push({ label: 'Shipping Cost', value: cost });
+    }
+
+    if (promotionEnabled) {
+      const before = amount;
+      const rate = Math.min(Math.max(Number(promotionRate) || 0, 0), 95) / 100;
+      amount = amount / (1 - rate);
+      steps.push({ label: `Promotion Recovery (${promotionRate}%)`, value: amount - before });
+    }
+
+    const preEnding = amount;
+    const final = applyPriceEnding(preEnding, priceEndingType, customEnding);
+    return { base, steps, preEnding, final };
+  }, [marketSource, marketPosition, offersEnabled, offerType, offerValue, freeShippingEnabled, estimatedShippingCost, promotionEnabled, promotionRate, priceEndingType, customEnding]);
 
   const [ebayPolicies, setEbayPolicies] = useState({
     fulfillment: [],
@@ -530,6 +616,18 @@ const Rules = () => {
     setLocationKey('');
     setPackageWeight({ lbs: 0, oz: 0 });
     setPackageDimensions({ length: 0, width: 0, height: 0 });
+    setPriceEndingType('99');
+    setCustomEnding('');
+    setMarketSource('sold_comps');
+    setMarketPosition('mid');
+    setPricingMarketplace('ebay');
+    setOffersEnabled(false);
+    setOfferType('percentage');
+    setOfferValue(15);
+    setFreeShippingEnabled(false);
+    setEstimatedShippingCost(8);
+    setPromotionEnabled(false);
+    setPromotionRate(5);
     setEditingId(null);
   };
 
@@ -553,6 +651,18 @@ const Rules = () => {
     setLocationKey(rule.locationKey || '');
     setPackageWeight(rule.packageWeight || { lbs: 0, oz: 0 });
     setPackageDimensions(rule.packageDimensions || { length: 0, width: 0, height: 0 });
+    setPriceEndingType(rule.priceEndingType || '99');
+    setCustomEnding(rule.customEnding || '');
+    setMarketSource(rule.marketSource || 'sold_comps');
+    setMarketPosition(rule.marketPosition || 'mid');
+    setPricingMarketplace(rule.pricingMarketplace || 'ebay');
+    setOffersEnabled(!!rule.offersEnabled);
+    setOfferType(rule.offerType || 'percentage');
+    setOfferValue(rule.offerValue ?? 15);
+    setFreeShippingEnabled(!!rule.freeShippingEnabled);
+    setEstimatedShippingCost(rule.estimatedShippingCost ?? 8);
+    setPromotionEnabled(!!rule.promotionEnabled);
+    setPromotionRate(rule.promotionRate ?? 5);
     setEditingId(rule._id || rule.id);
     setShowRuleList(false);
   };
@@ -589,7 +699,19 @@ const Rules = () => {
       returnPolicyId,
       locationKey,
       packageWeight,
-      packageDimensions
+      packageDimensions,
+      priceEndingType,
+      customEnding: priceEndingType === 'custom' ? Number(customEnding) || 0 : 0,
+      marketSource,
+      marketPosition,
+      pricingMarketplace,
+      offersEnabled,
+      offerType,
+      offerValue: Number(offerValue) || 0,
+      freeShippingEnabled,
+      estimatedShippingCost: Number(estimatedShippingCost) || 0,
+      promotionEnabled,
+      promotionRate: Number(promotionRate) || 0
     };
 
     try {
@@ -1140,6 +1262,268 @@ const Rules = () => {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+
+          {/* Section 6: AI Pricing Strategy */}
+          <div className="pt-8 border-t border-slate-100 space-y-5">
+            <div>
+              <label className="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center">
+                <DollarSign size={16} className="mr-2 text-emerald-600 shrink-0" /> AI Pricing Strategy
+              </label>
+              <p className="text-[11px] font-bold text-slate-400 mt-1 ml-[26px]">Configure how eLister AI calculates the perfect price for your listings.</p>
+            </div>
+
+            {/* 1. Price Ending */}
+            <div className="bg-slate-50 rounded-2xl border border-slate-100 p-4 space-y-3">
+              <div className="flex items-center gap-2.5">
+                <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <p className="text-xs font-black text-slate-700">Price Ending Rule</p>
+                  <p className="text-[10px] font-bold text-slate-400">Choose how the final price should end.</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 pl-[30px]">
+                {['99', '50', '00'].map(opt => (
+                  <button
+                    key={opt}
+                    type="button"
+                    onClick={() => setPriceEndingType(opt)}
+                    className={`px-4 py-2 rounded-xl text-xs font-black border transition-all cursor-pointer ${priceEndingType === opt ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-200'}`}
+                  >
+                    .{opt}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => setPriceEndingType('custom')}
+                  className={`px-4 py-2 rounded-xl text-xs font-black border transition-all cursor-pointer ${priceEndingType === 'custom' ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-200'}`}
+                >
+                  Custom
+                </button>
+                {priceEndingType === 'custom' && (
+                  <div className="relative">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">.</span>
+                    <input
+                      type="number"
+                      min="0"
+                      max="99"
+                      value={customEnding}
+                      onChange={(e) => setCustomEnding(e.target.value)}
+                      placeholder="95"
+                      className="w-20 h-9 pl-5 pr-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none"
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* 2. Market Price Strategy */}
+            <div className="bg-slate-50 rounded-2xl border border-slate-100 p-4 space-y-3">
+              <div className="flex items-center gap-2.5">
+                <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <p className="text-xs font-black text-slate-700">Market Price Strategy</p>
+                  <p className="text-[10px] font-bold text-slate-400">Choose which market data to use and where to position your price.</p>
+                </div>
+              </div>
+              <div className="pl-[30px] space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setMarketSource('sold_comps')}
+                    className={`text-left p-3.5 rounded-xl border-2 transition-all cursor-pointer ${marketSource === 'sold_comps' ? 'border-indigo-500 bg-indigo-50/60' : 'border-slate-200 bg-white hover:border-indigo-200'}`}
+                  >
+                    <p className="text-xs font-black text-slate-800 flex items-center gap-1.5">
+                      Sold Comp Prices {marketSource === 'sold_comps' && <CheckCircle2 size={13} className="text-indigo-600" />}
+                    </p>
+                    <p className="text-[10px] font-bold text-slate-400 mt-0.5">Prices of similar items that have actually sold.</p>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMarketSource('active_listings')}
+                    className={`text-left p-3.5 rounded-xl border-2 transition-all cursor-pointer ${marketSource === 'active_listings' ? 'border-indigo-500 bg-indigo-50/60' : 'border-slate-200 bg-white hover:border-indigo-200'}`}
+                  >
+                    <p className="text-xs font-black text-slate-800 flex items-center gap-1.5">
+                      Active Listing Prices {marketSource === 'active_listings' && <CheckCircle2 size={13} className="text-indigo-600" />}
+                    </p>
+                    <p className="text-[10px] font-bold text-slate-400 mt-0.5">Current asking prices of competitors.</p>
+                  </button>
+                </div>
+
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-wider ml-1">Select Pricing Position</p>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { k: 'bottom', label: 'Bottom', sub: '25th Percentile' },
+                    { k: 'mid', label: 'Mid', sub: '50th Percentile' },
+                    { k: 'top', label: 'Top', sub: '75th Percentile' }
+                  ].map(opt => (
+                    <button
+                      key={opt.k}
+                      type="button"
+                      onClick={() => setMarketPosition(opt.k)}
+                      className={`p-3 rounded-xl border-2 text-center transition-all cursor-pointer ${marketPosition === opt.k ? 'border-indigo-500 bg-indigo-50/60' : 'border-slate-200 bg-white hover:border-indigo-200'}`}
+                    >
+                      <p className="text-xs font-black text-slate-800">{opt.label}</p>
+                      <p className="text-[9px] font-bold text-slate-400 mt-0.5">{opt.sub}</p>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2 text-[10.5px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-xl px-3 py-2">
+                  <CheckCheck size={13} className="shrink-0" />
+                  <span>
+                    Sample analysis: {SAMPLE_MARKET_DATA[marketSource].count} {marketSource === 'sold_comps' ? 'sold comps' : 'active listings'} ({SAMPLE_MARKET_DATA[marketSource].range}) - Median ${SAMPLE_MARKET_DATA[marketSource].mid.toFixed(2)}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* 3. Room for Offers */}
+            <div className="bg-slate-50 rounded-2xl border border-slate-100 p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">3</span>
+                  <div>
+                    <p className="text-xs font-black text-slate-700">Room for Offers</p>
+                    <p className="text-[10px] font-bold text-slate-400">Add extra margin to allow for buyer negotiations.</p>
+                  </div>
+                </div>
+                <ToggleSwitch checked={offersEnabled} onChange={setOffersEnabled} />
+              </div>
+              {offersEnabled && (
+                <div className="pl-[30px] flex flex-wrap items-center gap-3">
+                  <div className="flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1">
+                    <button
+                      type="button"
+                      onClick={() => setOfferType('percentage')}
+                      className={`px-3 py-1.5 rounded-lg text-[11px] font-black transition-all cursor-pointer ${offerType === 'percentage' ? 'bg-indigo-600 text-white' : 'text-slate-500'}`}
+                    >
+                      Percentage
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setOfferType('fixed')}
+                      className={`px-3 py-1.5 rounded-lg text-[11px] font-black transition-all cursor-pointer ${offerType === 'fixed' ? 'bg-indigo-600 text-white' : 'text-slate-500'}`}
+                    >
+                      Fixed Amount
+                    </button>
+                  </div>
+                  <div className="relative">
+                    {offerType === 'fixed' && <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">$</span>}
+                    <input
+                      type="number"
+                      min="0"
+                      value={offerValue}
+                      onChange={(e) => setOfferValue(e.target.value)}
+                      className={`w-28 h-9 pr-7 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none ${offerType === 'fixed' ? 'pl-6' : 'pl-3'}`}
+                    />
+                    {offerType === 'percentage' && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">%</span>}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* 4. Free Shipping */}
+            <div className="bg-slate-50 rounded-2xl border border-slate-100 p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">4</span>
+                  <div>
+                    <p className="text-xs font-black text-slate-700">Free Shipping</p>
+                    <p className="text-[10px] font-bold text-slate-400">Include shipping cost in the price for the selected marketplace.</p>
+                  </div>
+                </div>
+                <ToggleSwitch checked={freeShippingEnabled} onChange={setFreeShippingEnabled} />
+              </div>
+              {freeShippingEnabled && (
+                <div className="pl-[30px] flex flex-wrap items-end gap-3">
+                  <div className="space-y-1.5">
+                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-wider ml-1">Marketplace</label>
+                    <div className="relative">
+                      <Truck size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <select
+                        value={pricingMarketplace}
+                        onChange={(e) => setPricingMarketplace(e.target.value)}
+                        className="h-9 pl-8 pr-8 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none appearance-none cursor-pointer"
+                      >
+                        <option value="ebay">eBay</option>
+                        <option value="poshmark">Poshmark</option>
+                        <option value="mercari">Mercari</option>
+                        <option value="etsy">Etsy</option>
+                      </select>
+                      <ChevronDown size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    </div>
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-wider ml-1">Estimated Shipping Cost</label>
+                    <div className="relative">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">$</span>
+                      <input
+                        type="number"
+                        min="0"
+                        value={estimatedShippingCost}
+                        onChange={(e) => setEstimatedShippingCost(e.target.value)}
+                        className="w-28 h-9 pl-6 pr-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* 5. Cover Promotion Charges */}
+            <div className="bg-slate-50 rounded-2xl border border-slate-100 p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">5</span>
+                  <div>
+                    <p className="text-xs font-black text-slate-700">Cover Promotion Charges</p>
+                    <p className="text-[10px] font-bold text-slate-400">Recover the cost of promoted listings.</p>
+                  </div>
+                </div>
+                <ToggleSwitch checked={promotionEnabled} onChange={setPromotionEnabled} />
+              </div>
+              {promotionEnabled && (
+                <div className="pl-[30px] space-y-1.5">
+                  <label className="text-[9px] font-black text-slate-400 uppercase tracking-wider ml-1">Promotion Rate</label>
+                  <div className="relative w-28">
+                    <Percent size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <input
+                      type="number"
+                      min="0"
+                      max="95"
+                      value={promotionRate}
+                      onChange={(e) => setPromotionRate(e.target.value)}
+                      className="w-full h-9 pl-8 pr-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* AI Price Preview */}
+            <div className="bg-gradient-to-br from-indigo-600 to-violet-600 rounded-2xl p-5 text-white space-y-3 shadow-sm">
+              <div className="flex items-center justify-between">
+                <p className="text-[10px] font-black uppercase tracking-wider text-indigo-100">AI Price Preview (sample)</p>
+                <span className="flex items-center gap-1.5 text-[10px] font-black text-indigo-100">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Live Preview
+                </span>
+              </div>
+              <p className="text-3xl font-black">${pricePreview.final.toFixed(2)}</p>
+              <div className="space-y-1 pt-2 border-t border-white/15">
+                {pricePreview.steps.map((s, i) => (
+                  <div key={i} className="flex justify-between text-[11px] font-bold text-indigo-100">
+                    <span>{s.label}</span>
+                    <span>${s.value.toFixed(2)}</span>
+                  </div>
+                ))}
+                <div className="flex justify-between text-[11px] font-black text-white pt-1.5 mt-1 border-t border-white/15">
+                  <span>Pre-Ending Price</span>
+                  <span>${pricePreview.preEnding.toFixed(2)}</span>
+                </div>
+              </div>
+              <p className="text-[10px] font-bold text-indigo-100/80 pt-1">Calculated from sample market data shown above - real comps will populate once connected.</p>
             </div>
           </div>
 
