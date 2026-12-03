@@ -2080,11 +2080,15 @@ const NewListings = () => {
         if (!matchesListedOn) return false;
       }
 
-      // No Listed On platforms filter
+      // No Listed On platforms filter. Read the Master record's own per-platform status field first -
+      // listingsMap[p] on this grouping is a self-reference to `item` itself (see groupListingsBySku),
+      // so `pSub.status` was actually reading the record's single *overall* status (e.g. "delisted")
+      // instead of the platform-specific one (e.g. poshmarkStatus: "published"), wrongly treating a
+      // genuinely live platform as not-live whenever the two disagreed.
       if (filterNoListedOn.length > 0) {
         const matchesNoListedOn = filterNoListedOn.every(p => {
           const pSub = item.listingsMap?.[p];
-          const rawSt = pSub ? pSub.status?.toLowerCase() : item[`${p}Status`]?.toLowerCase();
+          const rawSt = item[`${p}Status`]?.toLowerCase() || pSub?.status?.toLowerCase();
           const liveId = item[`${p}ListingId`] || pSub?.listingId;
           const isLiveOnP = (rawSt === 'published' || rawSt === 'active') && liveId && liveId !== '-';
           return !isLiveOnP;
