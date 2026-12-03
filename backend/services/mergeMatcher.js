@@ -420,15 +420,31 @@ function scorePair(a, b, { titleUniquePair = false } = {}) {
 }
 
 /**
+ * Normalizes a title for the "is this pair the only candidate with this exact title" check below -
+ * same visible text, just ignoring the quote-style (a straight ' vs a platform's curly ') and
+ * whitespace differences that made two genuinely identical titles compare as two different strings
+ * and silently block rule 3 (title matches, photo doesn't - fall back to brand/size/color) below.
+ */
+function normalizeTitleForDedup(title) {
+  return String(title || '')
+    .replace(INVISIBLE, '')
+    .replace(/[’‘]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+/**
  * Finds suggested pairs among records. Each record: { id, platform, title, brand, size, price, imageHash }.
  * Records already linked (more than one platform ID) are skipped.
  */
 function suggestPairs(records) {
-  // How many records share each exact title, so a pair can tell whether it is the only candidate
-  // on each side (titleUniquePair) or one of several the price check still needs to pick among.
+  // How many records share each exact (normalized) title, so a pair can tell whether it is the only
+  // candidate on each side (titleUniquePair) or one of several the price check still needs to pick among.
   const titleCounts = new Map();
   for (const r of records) {
-    const key = String(r.title || '').trim().toLowerCase();
+    const key = normalizeTitleForDedup(r.title);
     titleCounts.set(key, (titleCounts.get(key) || 0) + 1);
   }
 
@@ -436,8 +452,8 @@ function suggestPairs(records) {
   for (let i = 0; i < records.length; i++) {
     for (let j = i + 1; j < records.length; j++) {
       const a = records[i], b = records[j];
-      const keyA = String(a.title || '').trim().toLowerCase();
-      const keyB = String(b.title || '').trim().toLowerCase();
+      const keyA = normalizeTitleForDedup(a.title);
+      const keyB = normalizeTitleForDedup(b.title);
       const titleUniquePair = keyA === keyB && titleCounts.get(keyA) === 2;
       const s = scorePair(a, b, { titleUniquePair });
       if (s) out.push({ a: a.id, b: b.id, platforms: [a.platform, b.platform], ...s });
@@ -446,4 +462,4 @@ function suggestPairs(records) {
   return out.sort((x, y) => y.score - x.score);
 }
 
-module.exports = { titleTokens, titleOverlap, priceClose, dHashFromPixels, hammingDistance, scorePair, suggestPairs, sizeFromTitle, tagSizeFromTitle, sizesCompatible, ageGroupFromTitle, ageGroupsCompatible, brandsCompatible, colorsCompatible, normalizeSize, looksLikeSize };
+module.exports = { titleTokens, titleOverlap, priceClose, dHashFromPixels, hammingDistance, scorePair, suggestPairs, sizeFromTitle, tagSizeFromTitle, sizesCompatible, ageGroupFromTitle, ageGroupsCompatible, brandsCompatible, colorsCompatible, normalizeSize, looksLikeSize, normalizeTitleForDedup };
