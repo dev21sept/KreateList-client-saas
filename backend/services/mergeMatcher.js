@@ -1,11 +1,19 @@
 /**
  * Cross-platform merge suggestions. Works out which records (eBay, Poshmark, Mercari, ...) are the same physical item.
  *
- * Three steps, in order:
+ * Four rules, in order:
  *   1. Stored link: a record that already holds IDs for more than one platform is linked. Nothing to suggest.
  *   2. Details: same brand, same size, and title words that overlap strongly, with a price in a sensible range.
  *   3. Photo: the first photo's visual hash (dHash) is close. Photos keep their content across platforms even
  *      though each platform serves them from a different URL, so URL matching cannot be used.
+ *   4. Exact title: when a title is the ONLY one of its kind anywhere in this scan on both sides
+ *      (titleUniquePair) and it matches the other side's title exactly (after normalizing quote
+ *      style/whitespace), that alone is enough to merge - no brand/size/color/photo confirmation
+ *      needed. A seller rarely types the identical full title for two different physical items by
+ *      coincidence; the titleUniquePair guard is what keeps this from blindly picking among several
+ *      same-titled candidates. A conflicting style/model number (see modelNumbersCompatible) still
+ *      blocks even an exact title match - two real product codes disagreeing is stronger evidence of
+ *      a typo'd copy-paste than of a genuine single item.
  *
  * Suggestions only. Nothing is merged or written here.
  */
@@ -377,13 +385,23 @@ function scorePair(a, b, { titleUniquePair = false } = {}) {
   const platformsA = new Set((a.platforms || [a.platform]).filter(Boolean));
   const platformsB = (b.platforms || [b.platform]).filter(Boolean);
   if (platformsB.some(p => platformsA.has(p))) return null;
-  if (a.brand && b.brand && !brandsCompatible(a.brand, b.brand)) return null;
-  if (a.color && b.color && !colorsCompatible(a.color, b.color)) return null;
   // Confirmed live bug: "Levi's 529 Straight Leg" merged with "Levi's 517 Bootcut" - same brand,
   // same generic size and enough shared words to clear the title-overlap bar, but a different
-  // physical product. A differing style/model number on both sides is a hard disagreement, same
-  // weight as brand/color/size.
+  // physical product. A differing style/model number on both sides is a hard disagreement that
+  // blocks even rule 4's exact-title case below - two real product codes disagreeing outweighs an
+  // otherwise-identical title.
   if (!modelNumbersCompatible(a.title, b.title)) return null;
+
+  // Rule 4: an exact title (after normalizing quote style/whitespace) that is the only one of its
+  // kind on both sides is strong enough evidence on its own - skip the brand/color/size/photo
+  // checks below entirely, so a bad brand/color data entry on one platform (seen live: "Read" vs
+  // "Reader's Digest", "red" vs "maroon") can't block a seller's own identical title.
+  if (titleUniquePair && normalizeTitleForDedup(a.title) === normalizeTitleForDedup(b.title)) {
+    return { score: 100, reasons: ['exact title match (rule 4)'] };
+  }
+
+  if (a.brand && b.brand && !brandsCompatible(a.brand, b.brand)) return null;
+  if (a.color && b.color && !colorsCompatible(a.color, b.color)) return null;
   // Kids sizing and adult sizing (and mens vs womens) reuse the same letters/numbers for very
   // different physical sizes ("Kids XL" is nothing like "Mens XL"), so this is checked before size.
   if (!ageGroupsCompatible(ageGroupFromTitle(a.title), ageGroupFromTitle(b.title))) return null;
