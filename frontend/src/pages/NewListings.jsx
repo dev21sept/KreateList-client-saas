@@ -1822,6 +1822,9 @@ const NewListings = () => {
     );
   };
 
+  // Fires only when the channel tab becomes active (or the user loads) - not on every channel
+  // switch, since handleChannelChange already does this same cache-load + fetch for a click. Both
+  // firing on every click doubled the network request and made switching feel twice as slow.
   useEffect(() => {
     if (activeTab === 'channel') {
       const cacheKey = `elister_cached_channel_prod_${selectedChannel}_v6`;
@@ -1831,7 +1834,7 @@ const NewListings = () => {
       }
       fetchChannelInventory(selectedChannel, Boolean(cached && cached.length > 0));
     }
-  }, [activeTab, selectedChannel, user]);
+  }, [activeTab, user]);
 
   useEffect(() => {
     const cachedChannel = localStorage.getItem('elister_selected_listings_channel');
