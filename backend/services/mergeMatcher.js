@@ -149,6 +149,41 @@ function ageGroupsCompatible(groupA, groupB) {
 }
 
 /**
+ * Standalone 3-digit style/model numbers in a title - e.g. Levi's 529, 517, 501. Distinct from a
+ * waist/inseam pair ("34x30"), a parenthetical remeasurement ("(34x27)"), or a 4-digit year
+ * ("1960") - this only looks at an isolated 3-digit run with nothing numeric glued to it.
+ */
+function modelNumbersFromTitle(title) {
+  const t = String(title || '').toLowerCase().replace(INVISIBLE, '');
+  const nums = new Set();
+  const re = /\b(\d{3})\b/g;
+  let m;
+  while ((m = re.exec(t))) {
+    const before = t.slice(Math.max(0, m.index - 2), m.index);
+    const after = t.slice(m.index + 3, m.index + 5);
+    // Part of an "NxN" pair (waist x inseam, or a parenthetical remeasurement) either side - a
+    // measurement, not a model number.
+    if (/x\s*$/.test(before) || /^\s*x\d/.test(after)) continue;
+    nums.add(m[1]);
+  }
+  return nums;
+}
+
+/**
+ * Whether two titles' style/model numbers can be the same item. No model number on either side, or
+ * on only one side, does not block (plenty of titles never state one). Only blocks when BOTH sides
+ * name one and they disagree - e.g. "Levi's 529 Straight Leg" vs "Levi's 517 Bootcut" are different
+ * jeans sharing the same brand, size and a mostly-overlapping generic description.
+ */
+function modelNumbersCompatible(titleA, titleB) {
+  const a = modelNumbersFromTitle(titleA);
+  const b = modelNumbersFromTitle(titleB);
+  if (a.size === 0 || b.size === 0) return true;
+  for (const n of a) if (b.has(n)) return true;
+  return false;
+}
+
+/**
  * Whether two brand strings can be the same brand. Exact match (case/whitespace-insensitive)
  * always counts. One also counts as a whole-word prefix of the other, each at least 3 characters:
  * a platform's catalog often expands or shortens a brand ("Lululemon" vs "Lululemon Athletica",
@@ -344,6 +379,11 @@ function scorePair(a, b, { titleUniquePair = false } = {}) {
   if (platformsB.some(p => platformsA.has(p))) return null;
   if (a.brand && b.brand && !brandsCompatible(a.brand, b.brand)) return null;
   if (a.color && b.color && !colorsCompatible(a.color, b.color)) return null;
+  // Confirmed live bug: "Levi's 529 Straight Leg" merged with "Levi's 517 Bootcut" - same brand,
+  // same generic size and enough shared words to clear the title-overlap bar, but a different
+  // physical product. A differing style/model number on both sides is a hard disagreement, same
+  // weight as brand/color/size.
+  if (!modelNumbersCompatible(a.title, b.title)) return null;
   // Kids sizing and adult sizing (and mens vs womens) reuse the same letters/numbers for very
   // different physical sizes ("Kids XL" is nothing like "Mens XL"), so this is checked before size.
   if (!ageGroupsCompatible(ageGroupFromTitle(a.title), ageGroupFromTitle(b.title))) return null;
@@ -462,4 +502,4 @@ function suggestPairs(records) {
   return out.sort((x, y) => y.score - x.score);
 }
 
-module.exports = { titleTokens, titleOverlap, priceClose, dHashFromPixels, hammingDistance, scorePair, suggestPairs, sizeFromTitle, tagSizeFromTitle, sizesCompatible, ageGroupFromTitle, ageGroupsCompatible, brandsCompatible, colorsCompatible, normalizeSize, looksLikeSize, normalizeTitleForDedup };
+module.exports = { titleTokens, titleOverlap, priceClose, dHashFromPixels, hammingDistance, scorePair, suggestPairs, sizeFromTitle, tagSizeFromTitle, sizesCompatible, ageGroupFromTitle, ageGroupsCompatible, brandsCompatible, colorsCompatible, normalizeSize, looksLikeSize, normalizeTitleForDedup, modelNumbersFromTitle, modelNumbersCompatible };
