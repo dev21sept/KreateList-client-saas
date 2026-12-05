@@ -648,12 +648,11 @@ const Home = () => {
               })}
             </div>
 
-            {/* Slide Body Card */}
-            <div
-              className="relative rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl border border-[#8DB9F0]/20 text-white overflow-hidden"
-              style={{ background: 'radial-gradient(circle at 15% 0%, #16284f 0%, #0a1226 55%, #060a16 100%)' }}
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Slide Body Card - light card; the preview mockups on the right already render as
+                self-contained dark "device screenshot" widgets, so the page stays light overall. */}
+            <div className="relative rounded-3xl p-6 sm:p-8 md:p-10 shadow-xl border border-[#8DB9F0]/20 bg-white overflow-hidden">
+              <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#E9E8F8]/60 to-transparent -z-0 pointer-events-none"></div>
+              <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 {/* Left: Info Text */}
                 <div className="lg:col-span-6 space-y-4">
                   <div className="flex items-center gap-2">
@@ -663,18 +662,18 @@ const Home = () => {
                     <span className="text-xs text-slate-400 font-mono">Slide {activeSlide + 1} of {heroSlides.length}</span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
                     {currentSlideData.title}
                   </h3>
 
-                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                     {currentSlideData.subtitle}
                   </p>
 
                   <div className="pt-2 flex items-center gap-4">
                     <Link
                       to="/register"
-                      className="inline-flex items-center gap-2 text-sm font-bold text-[#a9c7f2] hover:text-[#e8906f] group"
+                      className="inline-flex items-center gap-2 text-sm font-bold text-[#4a73c2] hover:text-[#3d5fa3] group"
                     >
                       <span>Explore this feature</span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -699,22 +698,22 @@ const Home = () => {
               </div>
 
               {/* Slider Controls Bottom */}
-              <div className="flex items-center justify-between mt-6 pt-4 border-t border-slate-800/80 text-xs text-slate-400">
+              <div className="relative flex items-center justify-between mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                   <span>Interactive Live Engine Demo</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setActiveSlide((prev) => (prev === 0 ? heroSlides.length - 1 : prev - 1))}
-                    className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
+                    className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors"
                     aria-label="Previous Slide"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => setActiveSlide((prev) => (prev + 1) % heroSlides.length)}
-                    className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
+                    className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors"
                     aria-label="Next Slide"
                   >
                     <ChevronRight className="w-4 h-4" />
@@ -1002,70 +1001,67 @@ const Home = () => {
       </section>
 
       {/* 4. COMPARISON: THE OLD WAY VS ELISTER.AI */}
-      <section
-        className="py-16 text-white rounded-3xl max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 border border-[#8DB9F0]/15"
-        style={{ background: 'radial-gradient(circle at 85% 0%, #1e3a6e 0%, #0f1b36 55%, #060a16 100%)' }}
-      >
+      <section className="py-16 rounded-3xl max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 border border-[#8DB9F0]/15 bg-gradient-to-br from-[#F0F4FC] to-[#E9E8F8]">
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
-          <span className="text-xs font-bold text-[#8DB9F0] uppercase tracking-wider bg-[#8DB9F0]/10 px-3 py-1 rounded-full border border-[#8DB9F0]/30">
+          <span className="text-xs font-bold text-[#4a73c2] uppercase tracking-wider bg-white px-3 py-1 rounded-full border border-[#8DB9F0]/30">
             Why Resellers Switch
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
             Stop Wasting 20+ Hours Every Week
           </h2>
-          <p className="text-slate-400 text-base sm:text-lg">
+          <p className="text-slate-600 text-base sm:text-lg">
             See how Elister transforms the chaotic manual reselling grind into a streamlined autopilot machine.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Old Way */}
-          <div className="bg-[#0f1b36]/60 p-6 sm:p-8 rounded-2xl border border-rose-500/20 space-y-4">
-            <div className="flex items-center space-x-2 text-rose-400 font-bold text-lg">
+          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-rose-200 space-y-4 shadow-sm">
+            <div className="flex items-center space-x-2 text-rose-500 font-bold text-lg">
               <AlertTriangle className="w-5 h-5" />
               <span>The Old Manual Way</span>
             </div>
-            <ul className="space-y-3 text-sm text-slate-300">
+            <ul className="space-y-3 text-sm text-slate-600">
               <li className="flex items-start gap-2.5">
-                <span className="text-rose-400 font-bold">✕</span>
+                <span className="text-rose-500 font-bold">✕</span>
                 <span>Copy-pasting titles, images, and descriptions into 4 different apps manually.</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="text-rose-400 font-bold">✕</span>
+                <span className="text-rose-500 font-bold">✕</span>
                 <span>Constant fear of double-selling when an item sells while you're asleep or away.</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="text-rose-400 font-bold">✕</span>
+                <span className="text-rose-500 font-bold">✕</span>
                 <span>Account penalties and defects due to out-of-stock order cancellations.</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="text-rose-400 font-bold">✕</span>
+                <span className="text-rose-500 font-bold">✕</span>
                 <span>Writing item descriptions and looking up category codes for 15 minutes per item.</span>
               </li>
             </ul>
           </div>
 
           {/* Elister Way */}
-          <div className="bg-[#1e3a6e]/40 p-6 sm:p-8 rounded-2xl border border-[#8DB9F0]/40 space-y-4 shadow-xl">
-            <div className="flex items-center space-x-2 text-emerald-400 font-bold text-lg">
+          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#8DB9F0]/40 space-y-4 shadow-lg shadow-[#8DB9F0]/15">
+            <div className="flex items-center space-x-2 text-emerald-600 font-bold text-lg">
               <CheckCircle2 className="w-5 h-5" />
               <span>The Elister.ai Autopilot Way</span>
             </div>
-            <ul className="space-y-3 text-sm text-slate-200">
+            <ul className="space-y-3 text-sm text-slate-700">
               <li className="flex items-start gap-2.5">
-                <span className="text-emerald-400 font-bold">✓</span>
+                <span className="text-emerald-600 font-bold">✓</span>
                 <span>Create once in Master Catalog and cross-list to all 6 marketplaces with 1 click.</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="text-emerald-400 font-bold">✓</span>
+                <span className="text-emerald-600 font-bold">✓</span>
                 <span>24/7 background Sold Tracker auto-delists across all stores in under 60 seconds.</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="text-emerald-400 font-bold">✓</span>
+                <span className="text-emerald-600 font-bold">✓</span>
                 <span>Protect seller metrics and maintain 100% Top-Rated status effortlessly.</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="text-emerald-400 font-bold">✓</span>
+                <span className="text-emerald-600 font-bold">✓</span>
                 <span>Vision AI creates professional, keyword-stuffed listings from photos in 1.2s.</span>
               </li>
             </ul>
