@@ -22,7 +22,12 @@ import {
   Cpu,
   Globe2,
   ExternalLink,
-  Laptop
+  Laptop,
+  Star,
+  Mail,
+  User,
+  ChevronDown,
+  Quote
 } from 'lucide-react';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -36,6 +41,23 @@ const Home = () => {
   // Hero Slider Active Slide Index
   const [activeSlide, setActiveSlide] = useState(0);
   const [autoPlay, setAutoPlay] = useState(true);
+
+  // Hero lead-capture form (hands off to /register pre-filled, not just decorative)
+  const [heroName, setHeroName] = useState('');
+  const [heroEmail, setHeroEmail] = useState('');
+  const handleHeroFormSubmit = (e) => {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    if (heroName.trim()) params.set('firstName', heroName.trim());
+    if (heroEmail.trim()) params.set('email', heroEmail.trim());
+    navigate(`/register${params.toString() ? `?${params.toString()}` : ''}`);
+  };
+
+  // Platform showcase: selected platform for the left-list / right-panel layout
+  const [selectedPlatformIdx, setSelectedPlatformIdx] = useState(0);
+
+  // FAQ accordion
+  const [openFaqIdx, setOpenFaqIdx] = useState(0);
 
   useEffect(() => {
     const code = searchParams.get('code');
@@ -419,81 +441,146 @@ const Home = () => {
     transition: { duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : delay },
   });
 
+  // Decorative wave divider between sections, in the powder-blue/lavender palette.
+  const WaveDivider = ({ flip = false }) => (
+    <div className={`w-full overflow-hidden leading-[0] ${flip ? 'rotate-180' : ''}`} aria-hidden="true">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className="w-full h-[50px] sm:h-[70px]">
+        <path
+          d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,45 L1440,90 L0,90 Z"
+          fill="url(#waveGradient)"
+        />
+        <defs>
+          <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#8DB9F0" />
+            <stop offset="50%" stopColor="#BFD9F7" />
+            <stop offset="100%" stopColor="#E9E8F8" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  );
+
   return (
     <div className="pt-20 space-y-24 bg-white text-slate-800 selection:bg-indigo-500 selection:text-white">
       
       {/* 1. HERO SECTION WITH INTERACTIVE SLIDER */}
       <section className="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24">
-        {/* Ambient Gradient Backgrounds - premium dusk palette: powder blue, soft lavender white, warm sunset peach */}
+        {/* Ambient Gradient Backgrounds - premium palette: powder blue, light blue, lavender white */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 pointer-events-none">
-          <div className="absolute top-[-5%] left-[-10%] w-[45%] h-[45%] bg-[#8DB9F0]/25 blur-[130px] rounded-full"></div>
-          <div className="absolute top-[15%] right-[-10%] w-[38%] h-[38%] bg-[#E9E8F8]/60 blur-[130px] rounded-full"></div>
-          <div className="absolute bottom-[-10%] left-[20%] w-[32%] h-[32%] bg-[#F5B69E]/30 blur-[120px] rounded-full"></div>
+          <div className="absolute top-[-8%] left-[-10%] w-[50%] h-[50%] bg-[#8DB9F0]/30 blur-[130px] rounded-full"></div>
+          <div className="absolute top-[10%] right-[-12%] w-[42%] h-[42%] bg-[#BFD9F7]/45 blur-[130px] rounded-full"></div>
+          <div className="absolute bottom-[-12%] left-[15%] w-[36%] h-[36%] bg-[#E9E8F8]/70 blur-[120px] rounded-full"></div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Hero Header */}
-          <div className="text-center max-w-4xl mx-auto space-y-5">
+          {/* Hero Header - split: copy on the left, lead-capture form on the right */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-10 items-center">
+            <div className="text-center lg:text-left space-y-5">
+              <motion.div
+                initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.4 }}
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#E9E8F8]/70 border border-[#8DB9F0]/40 text-[#3d4f7a] shadow-sm"
+              >
+                <Sparkles className="w-4 h-4 text-[#4a73c2] animate-pulse" />
+                <span>One Platform. Multiple Marketplaces. Smarter Reselling.</span>
+              </motion.div>
+
+              <motion.h1
+                initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.5, delay: 0.1 }}
+                className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-slate-900 tracking-tight leading-[1.1]"
+              >
+                Sell Smarter. Grow Faster.<br />
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#4a73c2] to-[#8DB9F0]">
+                  Let AI Handle the Busywork.
+                </span>
+              </motion.h1>
+
+              <motion.p
+                initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.5, delay: 0.2 }}
+                className="text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed"
+              >
+                eLister is your AI-powered reselling assistant. Create professional, SEO-optimized listings in seconds with Vision AI, cross-list across platforms, manage inventory from one dashboard, and auto-delist items the instant they sell.
+              </motion.p>
+
+              <motion.div
+                initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.5, delay: 0.3 }}
+              >
+                <Link
+                  to="/pricing"
+                  className="inline-flex items-center justify-center text-sm font-bold text-[#4a73c2] hover:text-[#3d5fa3] gap-1.5 group"
+                >
+                  <span>View Pricing Plans</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </motion.div>
+
+              {/* Trust badge */}
+              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500">
+                <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-500" /> No credit card required</span>
+                <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-500" /> Free 10 AI listings</span>
+                <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-500" /> 24/7 Sold Protection</span>
+              </div>
+            </div>
+
+            {/* Lead-capture card */}
             <motion.div
-              initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.4 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#E9E8F8]/70 border border-[#8DB9F0]/40 text-[#3d4f7a] shadow-sm"
-            >
-              <Sparkles className="w-4 h-4 text-[#5a85d1] animate-pulse" />
-              <span>One Platform. Multiple Marketplaces. Smarter Reselling.</span>
-            </motion.div>
-
-            <motion.h1
-              initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.5, delay: 0.1 }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12]"
-            >
-              Sell Smarter. Grow Faster.<br />
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#5a85d1] via-[#a78bc9] to-[#e8906f]">
-                Let AI Handle the Busywork.
-              </span>
-            </motion.h1>
-
-            <motion.p
-              initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.5, delay: 0.2 }}
-              className="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed"
+              className="relative"
             >
-              eLister is your AI-powered reselling assistant, designed to simplify selling across multiple marketplaces. Create professional, SEO-optimized listings in seconds with Vision AI, cross-list products across platforms, manage your inventory from one dashboard, and automatically delist items when they sell. With intelligent tools and automation working together, eLister helps you streamline daily operations, save valuable time, and focus on growing your sales.
-            </motion.p>
-
-            {/* Hero CTAs */}
-            <motion.div
-              initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.5, delay: 0.3 }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2"
-            >
-              <Link
-                to="/register"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-[#5a85d1] to-[#e8906f] hover:brightness-105 shadow-lg shadow-[#8DB9F0]/30 hover:shadow-[#e8906f]/30 transform hover:-translate-y-0.5 transition-all duration-200"
+              <div className="absolute -inset-3 bg-gradient-to-br from-[#8DB9F0]/30 to-[#E9E8F8]/40 rounded-[2rem] blur-xl -z-10"></div>
+              <form
+                onSubmit={handleHeroFormSubmit}
+                className="bg-white/90 backdrop-blur-xl border border-white shadow-2xl shadow-[#8DB9F0]/20 rounded-3xl p-7 sm:p-9 space-y-5 max-w-md mx-auto lg:mx-0 lg:ml-auto"
               >
-                <span>Start Free Trial</span>
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Link>
+                <div className="space-y-1">
+                  <h3 className="text-xl font-bold text-slate-900">Start selling smarter today</h3>
+                  <p className="text-sm text-slate-500">Create your free account in under a minute.</p>
+                </div>
 
-              <Link
-                to="/pricing"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200/90 shadow-sm hover:border-slate-300 transition-all duration-200"
-              >
-                <span>View Pricing Plans</span>
-              </Link>
+                <div className="space-y-3">
+                  <div className="relative">
+                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                    <input
+                      type="text"
+                      value={heroName}
+                      onChange={(e) => setHeroName(e.target.value)}
+                      placeholder="Full name"
+                      className="w-full h-12 pl-11 pr-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:bg-white focus:border-[#8DB9F0] focus:ring-4 focus:ring-[#8DB9F0]/15 transition-all"
+                    />
+                  </div>
+                  <div className="relative">
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                    <input
+                      type="email"
+                      required
+                      value={heroEmail}
+                      onChange={(e) => setHeroEmail(e.target.value)}
+                      placeholder="Work email"
+                      className="w-full h-12 pl-11 pr-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 placeholder:text-slate-400 outline-none focus:bg-white focus:border-[#8DB9F0] focus:ring-4 focus:ring-[#8DB9F0]/15 transition-all"
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full inline-flex items-center justify-center h-12 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#4a73c2] to-[#8DB9F0] hover:brightness-105 shadow-lg shadow-[#8DB9F0]/30 transform hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+                >
+                  <span>Get Started Free</span>
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </button>
+
+                <p className="text-[11px] text-center text-slate-400">No credit card required &middot; Cancel anytime</p>
+              </form>
             </motion.div>
-
-            {/* Trust badge */}
-            <div className="pt-2 flex items-center justify-center gap-6 text-xs sm:text-sm text-slate-500">
-              <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-500" /> No credit card required</span>
-              <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-500" /> Free 10 AI listings</span>
-              <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-500" /> 24/7 Sold Protection</span>
-            </div>
           </div>
 
           {/* INTERACTIVE HERO SLIDER */}
@@ -599,11 +686,57 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 2. PLATFORMS ECOSYSTEM GRID (eBay Live + Coming Soon) */}
-      <section className="py-12 bg-slate-50 border-y border-slate-200/80">
+      {/* 1b. WHY CHOOSE ELISTER */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div {...fadeUp(0)} className="text-center max-w-3xl mx-auto space-y-3 mb-10">
+          <span className="text-xs font-bold text-[#4a73c2] uppercase tracking-wider bg-[#E9E8F8] px-3 py-1 rounded-full">
+            Why Choose eLister
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Built to Replace Your Entire Reselling Workflow
+          </h2>
+          <p className="text-slate-600 text-base sm:text-lg">
+            List once, sell everywhere. eLister keeps your inventory, pricing, and sales in sync across every store you run.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+          {[
+            { icon: Rocket, title: '10x Faster Listing', desc: 'Vision AI writes titles, specifics & descriptions from photos in seconds.' },
+            { icon: Shield, title: 'Zero Double-Selling', desc: 'Auto-delist across every store in under 60 seconds once an item sells.' },
+            { icon: Layers, title: 'One Master Catalog', desc: 'Edit once, push updates everywhere instead of juggling separate apps.' },
+            { icon: RefreshCw, title: 'Always In Sync', desc: 'Background workers reconcile stock & status every 30 minutes, hands-free.' }
+          ].map((item, idx) => (
+            <motion.div key={item.title} {...fadeUp(idx * 0.08)} className="bg-white p-6 rounded-2xl border border-[#8DB9F0]/20 shadow-sm hover:shadow-md hover:border-[#8DB9F0]/40 transition-all">
+              <div className="w-11 h-11 rounded-xl bg-[#E9E8F8] text-[#4a73c2] flex items-center justify-center mb-4">
+                <item.icon className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-slate-900 mb-1.5">{item.title}</h3>
+              <p className="text-sm text-slate-500 leading-relaxed">{item.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        <motion.div {...fadeUp(0.1)} className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">List once, sell on</span>
+          {platforms.map((p) => (
+            <div key={p.name} className="flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity">
+              <div className="w-7 h-7 rounded-lg bg-slate-50 p-1 flex items-center justify-center border border-slate-200/70">
+                <PlatformLogo src={p.logo} alt={p.name} className="w-full h-full" />
+              </div>
+              <span className="text-sm font-semibold text-slate-600">{p.name}</span>
+            </div>
+          ))}
+        </motion.div>
+      </section>
+
+      <WaveDivider />
+
+      {/* 2. PLATFORM SHOWCASE - left list / right detail panel */}
+      <section className="py-14 -mt-24" style={{ background: 'linear-gradient(180deg, #E9E8F8 0%, #F5F7FD 100%)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider bg-indigo-100/60 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold text-[#4a73c2] uppercase tracking-wider bg-white px-3 py-1 rounded-full">
               Omnichannel Marketplace Hub
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -614,78 +747,95 @@ const Home = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {platforms.map((p, idx) => (
-              <motion.div
-                key={p.name}
-                {...fadeUp(idx * 0.08)}
-                className={`bg-white rounded-2xl p-6 border transition-all duration-300 shadow-sm hover:shadow-md flex flex-col justify-between ${
-                  p.isLive 
-                    ? 'border-indigo-300 ring-2 ring-indigo-500/20 shadow-indigo-100' 
-                    : 'border-slate-200/80 hover:border-slate-300'
-                }`}
-              >
-                <div className="space-y-4">
-                  {/* Platform Header */}
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-12 h-12 rounded-xl bg-slate-100 p-2 flex items-center justify-center border border-slate-200/60">
-                        <PlatformLogo src={p.logo} alt={p.name} className="w-full h-full" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 bg-white rounded-3xl shadow-xl shadow-[#8DB9F0]/10 border border-white overflow-hidden">
+            {/* Left: platform list */}
+            <div className="lg:col-span-4 bg-slate-50/70 border-b lg:border-b-0 lg:border-r border-slate-100 p-3 sm:p-4">
+              {platforms.map((p, idx) => {
+                const isSelected = idx === selectedPlatformIdx;
+                return (
+                  <button
+                    key={p.name}
+                    type="button"
+                    onClick={() => setSelectedPlatformIdx(idx)}
+                    className={`w-full flex items-center gap-3 p-3.5 rounded-2xl text-left transition-all cursor-pointer mb-1.5 last:mb-0 ${
+                      isSelected ? 'bg-white shadow-md shadow-[#8DB9F0]/15 border border-[#8DB9F0]/30' : 'hover:bg-white/70 border border-transparent'
+                    }`}
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-white p-1.5 flex items-center justify-center border border-slate-200/70 shrink-0">
+                      <PlatformLogo src={p.logo} alt={p.name} className="w-full h-full" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className={`text-sm font-bold truncate ${isSelected ? 'text-slate-900' : 'text-slate-600'}`}>{p.name}</p>
+                      <p className={`text-[11px] flex items-center gap-1 ${p.isLive ? 'text-emerald-600' : 'text-amber-600'}`}>
+                        <span className={`w-1.5 h-1.5 rounded-full ${p.isLive ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`}></span>
+                        {p.status}
+                      </p>
+                    </div>
+                    <ChevronRight className={`w-4 h-4 shrink-0 transition-transform ${isSelected ? 'text-[#4a73c2] translate-x-0.5' : 'text-slate-300'}`} />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right: detail panel for the selected platform */}
+            <div className="lg:col-span-8 p-7 sm:p-10">
+              {(() => {
+                const p = platforms[selectedPlatformIdx];
+                return (
+                  <motion.div key={p.name} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3 }} className="h-full flex flex-col justify-between">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <div className="w-12 h-12 rounded-xl bg-slate-100 p-2 flex items-center justify-center border border-slate-200/60">
+                            <PlatformLogo src={p.logo} alt={p.name} className="w-full h-full" />
+                          </div>
+                          <h3 className="text-2xl font-bold text-slate-900">{p.name}</h3>
+                        </div>
+                        {p.isLive ? (
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Live &amp; Active
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                            <Clock className="w-3 h-3 text-amber-600" />
+                            Coming Soon
+                          </span>
+                        )}
                       </div>
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900">{p.name}</h3>
-                        <span className="text-xs text-slate-400">Marketplace Integration</span>
+
+                      <p className="text-slate-600 leading-relaxed">{p.desc}</p>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                        {p.features.map((feat, fIdx) => (
+                          <div key={fIdx} className="flex items-center text-sm text-slate-600 gap-2 bg-slate-50 rounded-xl px-3 py-2">
+                            <Check className={`w-4 h-4 shrink-0 ${p.isLive ? 'text-emerald-600' : 'text-slate-400'}`} />
+                            <span>{feat}</span>
+                          </div>
+                        ))}
                       </div>
                     </div>
 
-                    <div>
+                    <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
+                      <span className="text-xs font-medium text-slate-500">
+                        {p.isLive ? 'Full API & Delist Active' : 'Joining ecosystem soon'}
+                      </span>
                       {p.isLive ? (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                          Live & Active
-                        </span>
+                        <Link
+                          to="/login"
+                          className="text-sm font-bold text-[#4a73c2] hover:text-[#3d5fa3] flex items-center gap-1"
+                        >
+                          <span>Connect Now</span>
+                          <ChevronRight className="w-4 h-4" />
+                        </Link>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                          <Clock className="w-3 h-3 text-amber-600" />
-                          Coming Soon
-                        </span>
+                        <span className="text-xs font-semibold text-slate-400">In Development</span>
                       )}
                     </div>
-                  </div>
-
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {p.desc}
-                  </p>
-
-                  {/* Feature checklist */}
-                  <div className="pt-2 border-t border-slate-100 space-y-1.5">
-                    {p.features.map((feat, fIdx) => (
-                      <div key={fIdx} className="flex items-center text-xs text-slate-600 gap-2">
-                        <Check className={`w-3.5 h-3.5 ${p.isLive ? 'text-emerald-600' : 'text-slate-400'}`} />
-                        <span>{feat}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-5 mt-4 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-xs font-medium text-slate-500">
-                    {p.isLive ? 'Full API & Delist Active' : 'Joining ecosystem soon'}
-                  </span>
-                  {p.isLive ? (
-                    <Link
-                      to="/login"
-                      className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"
-                    >
-                      <span>Connect Now</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </Link>
-                  ) : (
-                    <span className="text-xs font-semibold text-slate-400">In Development</span>
-                  )}
-                </div>
-              </motion.div>
-            ))}
+                  </motion.div>
+                );
+              })()}
+            </div>
           </div>
         </div>
       </section>
@@ -693,7 +843,7 @@ const Home = () => {
       {/* 3. CORE PLATFORM CAPABILITIES - WHAT'S HAPPENING IN ELISTER */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider bg-indigo-50 px-3 py-1 rounded-full">
+          <span className="text-xs font-bold text-[#4a73c2] uppercase tracking-wider bg-[#E9E8F8] px-3 py-1 rounded-full">
             Under The Hood
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -707,7 +857,7 @@ const Home = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Card 1 */}
           <motion.div {...fadeUp(0.1)} className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
-            <div className="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5 font-bold">
+            <div className="w-12 h-12 rounded-xl bg-[#E9E8F8] text-[#4a73c2] flex items-center justify-center mb-5 font-bold">
               <Layers className="w-6 h-6" />
             </div>
             <h3 className="text-xl font-bold text-slate-900 mb-2">Master Cross-Listing Hub</h3>
@@ -806,7 +956,7 @@ const Home = () => {
       {/* 4. COMPARISON: THE OLD WAY VS ELISTER.AI */}
       <section className="py-16 bg-slate-900 text-white rounded-3xl max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
-          <span className="text-xs font-bold text-indigo-400 uppercase tracking-wider bg-indigo-500/20 px-3 py-1 rounded-full border border-indigo-500/30">
+          <span className="text-xs font-bold text-[#8DB9F0] uppercase tracking-wider bg-[#8DB9F0]/10 px-3 py-1 rounded-full border border-[#8DB9F0]/30">
             Why Resellers Switch
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
@@ -845,7 +995,7 @@ const Home = () => {
           </div>
 
           {/* Elister Way */}
-          <div className="bg-indigo-950/40 p-6 sm:p-8 rounded-2xl border border-indigo-500/40 space-y-4 shadow-xl">
+          <div className="bg-[#1e3a6e]/40 p-6 sm:p-8 rounded-2xl border border-[#8DB9F0]/40 space-y-4 shadow-xl">
             <div className="flex items-center space-x-2 text-emerald-400 font-bold text-lg">
               <CheckCircle2 className="w-5 h-5" />
               <span>The Elister.ai Autopilot Way</span>
@@ -876,7 +1026,7 @@ const Home = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
           <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <div className="text-3xl sm:text-4xl font-extrabold text-indigo-600 mb-1">
+            <div className="text-3xl sm:text-4xl font-extrabold text-[#4a73c2] mb-1">
               <CountUp value={100} duration={1.5} />k+
             </div>
             <div className="text-xs sm:text-sm font-semibold text-slate-600">Listings Synced</div>
@@ -908,7 +1058,7 @@ const Home = () => {
       {/* 6. HOW IT WORKS - 3 SIMPLE STEPS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider bg-indigo-50 px-3 py-1 rounded-full">
+          <span className="text-xs font-bold text-[#4a73c2] uppercase tracking-wider bg-[#E9E8F8] px-3 py-1 rounded-full">
             Quick Setup
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -921,7 +1071,7 @@ const Home = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm relative">
-            <div className="text-3xl font-extrabold text-indigo-200 mb-3">01</div>
+            <div className="text-3xl font-extrabold text-[#BFD9F7] mb-3">01</div>
             <h3 className="text-lg font-bold text-slate-900 mb-2">Connect Your Accounts</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
               Authorize your eBay store and connect your reselling accounts in one secure click via official OAuth.
@@ -929,7 +1079,7 @@ const Home = () => {
           </div>
 
           <div className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm relative">
-            <div className="text-3xl font-extrabold text-indigo-200 mb-3">02</div>
+            <div className="text-3xl font-extrabold text-[#BFD9F7] mb-3">02</div>
             <h3 className="text-lg font-bold text-slate-900 mb-2">Import & Generate with AI</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
               Import existing listings or snap new photos. Vision AI formats titles, item specifics, and descriptions automatically.
@@ -937,7 +1087,7 @@ const Home = () => {
           </div>
 
           <div className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm relative">
-            <div className="text-3xl font-extrabold text-indigo-200 mb-3">03</div>
+            <div className="text-3xl font-extrabold text-[#BFD9F7] mb-3">03</div>
             <h3 className="text-lg font-bold text-slate-900 mb-2">Sit Back & Sell</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
               Elister synchronizes stock every 30 minutes and auto-delists items across all other platforms the instant they sell.
@@ -946,14 +1096,146 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 7. PRE-FOOTER FINAL CTA */}
+      {/* 7. TESTIMONIALS */}
+      <section className="relative py-20" style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #F0F4FC 45%, #E9E8F8 100%)' }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <motion.div {...fadeUp(0)} className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="text-xs font-bold text-[#4a73c2] uppercase tracking-wider bg-white px-3 py-1 rounded-full shadow-sm">
+              Loved By Resellers
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Sellers Are Getting Hours Back Every Week
+            </h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                name: 'Maria Gonzalez',
+                role: 'Poshmark & eBay Reseller',
+                text: "I used to spend my whole Sunday relisting the same items on three apps. With eLister I list once and it's live everywhere in minutes. Got my weekends back.",
+              },
+              {
+                name: 'Jordan Pierce',
+                role: 'Full-Time eBay Seller',
+                text: "The auto-delist alone paid for itself in the first week - no more cancelling orders because something sold on Mercari first. Huge relief.",
+              },
+              {
+                name: 'Aisha Thompson',
+                role: 'Vintage & Thrift Reseller',
+                text: "Vision AI writing my titles and specifics from a single photo is genuinely wild. What took me 10 minutes per listing now takes under a minute.",
+              },
+              {
+                name: 'Daniel Kim',
+                role: 'Multi-Platform Seller',
+                text: "Support actually responds fast and the dashboard just makes sense. Switched from juggling spreadsheets to one clean master inventory view.",
+              }
+            ].map((t, idx) => (
+              <motion.div key={t.name} {...fadeUp(idx * 0.08)} className="bg-white rounded-2xl p-6 shadow-sm border border-[#8DB9F0]/15 flex flex-col gap-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex gap-0.5">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-[#4a73c2] text-[#4a73c2]" />
+                    ))}
+                  </div>
+                  <Quote className="w-5 h-5 text-[#E9E8F8]" />
+                </div>
+                <p className="text-sm text-slate-600 leading-relaxed flex-1">{t.text}</p>
+                <div className="flex items-center gap-3 pt-3 border-t border-slate-100">
+                  <div className="w-9 h-9 rounded-full bg-[#E9E8F8] text-[#4a73c2] flex items-center justify-center text-xs font-bold shrink-0">
+                    {t.name.split(' ').map(w => w[0]).join('')}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-slate-900 truncate">{t.name}</p>
+                    <p className="text-xs text-slate-400 truncate">{t.role}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. FAQ */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div {...fadeUp(0)} className="text-center max-w-2xl mx-auto space-y-3 mb-10">
+          <span className="text-xs font-bold text-[#4a73c2] uppercase tracking-wider bg-[#E9E8F8] px-3 py-1 rounded-full">
+            FAQ
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Frequently Asked Questions
+          </h2>
+        </motion.div>
+
+        <div className="space-y-3">
+          {[
+            {
+              q: 'Which marketplaces does eLister support?',
+              a: 'eBay is fully live today with 2-way sync, listing publishing, and real-time sold tracking. Poshmark, Mercari, and Etsy are live and active as well. Amazon and Depop are coming soon.'
+            },
+            {
+              q: 'Is there a free trial, and do I need a credit card?',
+              a: 'Yes - you get 10 free AI listings with full auto-delist protection, no credit card required to sign up.'
+            },
+            {
+              q: 'How fast is auto-delisting when an item sells?',
+              a: "eLister's background Sold Tracker detects a sale and removes the item from your other connected stores in under 60 seconds, so you don't risk a double-sale or order cancellation."
+            },
+            {
+              q: 'What does Vision AI actually do?',
+              a: 'Upload photos of your item and Vision AI analyzes them to suggest a title, brand, category, condition, and item specifics - turning a multi-step manual listing into a single click.'
+            },
+            {
+              q: 'Can I edit a listing once and push it everywhere?',
+              a: "Yes. eLister's Master Cross-Listing hub keeps one catalog record per item - update the title, price, photos, or description once and it syncs out to every connected marketplace."
+            },
+            {
+              q: 'Is my marketplace data secure?',
+              a: 'Connections to eBay, Poshmark, Mercari, and Etsy use each platform\'s own official authorization flow. Your login credentials for those stores are never stored by eLister.'
+            },
+            {
+              q: 'Can I cancel anytime?',
+              a: 'Yes, there is no long-term contract - you can cancel your subscription at any time from your account settings.'
+            }
+          ].map((item, idx) => {
+            const isOpen = openFaqIdx === idx;
+            return (
+              <motion.div key={item.q} {...fadeUp(idx * 0.04)} className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
+                  className="w-full flex items-center justify-between gap-4 text-left px-5 sm:px-6 py-4 sm:py-5 cursor-pointer"
+                >
+                  <span className="text-sm sm:text-base font-bold text-slate-900">{item.q}</span>
+                  <ChevronDown className={`w-5 h-5 text-[#4a73c2] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                </button>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden"
+                    >
+                      <p className="px-5 sm:px-6 pb-4 sm:pb-5 text-sm text-slate-600 leading-relaxed">{item.a}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 9. PRE-FOOTER FINAL CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-950 text-white p-8 sm:p-12 lg:p-16 shadow-2xl border border-indigo-800/40 text-center space-y-6">
+        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#1e3a6e] via-[#16284f] to-slate-950 text-white p-8 sm:p-12 lg:p-16 shadow-2xl border border-[#4a73c2]/30 text-center space-y-6">
           <div className="max-w-3xl mx-auto space-y-4">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
               Ready to Scale Your Reselling Business on Autopilot?
             </h2>
-            <p className="text-base sm:text-lg text-indigo-200 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-[#BFD9F7] max-w-2xl mx-auto">
               Join hundreds of high-volume sellers saving 20+ hours a week. Start your 14-day free trial today.
             </p>
           </div>
@@ -961,21 +1243,21 @@ const Home = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link
               to="/register"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-indigo-950 bg-white hover:bg-indigo-50 shadow-lg hover:shadow-white/20 transform hover:-translate-y-0.5 transition-all duration-200"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-[#1e3a6e] bg-white hover:bg-[#E9E8F8] shadow-lg hover:shadow-white/20 transform hover:-translate-y-0.5 transition-all duration-200"
             >
               <span>Get Started Free</span>
-              <ArrowRight className="w-5 h-5 ml-2 text-indigo-900" />
+              <ArrowRight className="w-5 h-5 ml-2 text-[#1e3a6e]" />
             </Link>
 
             <Link
               to="/login"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-semibold text-white bg-indigo-800/40 hover:bg-indigo-800/60 border border-indigo-500/30 transition-all duration-200"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-semibold text-white bg-white/10 hover:bg-white/20 border border-[#8DB9F0]/30 transition-all duration-200"
             >
               <span>Sign In to Dashboard</span>
             </Link>
           </div>
 
-          <p className="text-xs text-indigo-300 pt-2">
+          <p className="text-xs text-[#BFD9F7]/80 pt-2">
             Free trial includes 10 AI listings & full auto-delist protection. No credit card required.
           </p>
         </div>

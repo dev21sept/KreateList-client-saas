@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Eye, EyeOff, Lock, Mail, User, Phone, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -10,6 +10,7 @@ import Button from '../components/ui/Button';
 const Signup = () => {
   const { signup, verifyOtp, resendOtp } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const reduceMotion = useReducedMotion();
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -36,6 +37,20 @@ const Signup = () => {
       if (saved) setFormData(prev => ({ ...prev, referralCode: saved }));
     } catch (e) {}
   }, []);
+
+  // Pre-fills from the home page's hero lead-capture form (?firstName=&email=), so that card is a
+  // real handoff into signup, not just decorative.
+  React.useEffect(() => {
+    const firstName = searchParams.get('firstName');
+    const email = searchParams.get('email');
+    if (firstName || email) {
+      setFormData(prev => ({
+        ...prev,
+        ...(firstName ? { firstName } : {}),
+        ...(email ? { email } : {})
+      }));
+    }
+  }, [searchParams]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
