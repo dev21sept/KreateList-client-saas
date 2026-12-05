@@ -137,80 +137,80 @@ const Home = () => {
       badgeColor: 'bg-indigo-500/10 text-indigo-700 border-indigo-200',
       icon: Layers,
       previewComponent: (
-        <div className="bg-slate-900 rounded-2xl p-5 md:p-7 text-white shadow-2xl border border-slate-800 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div className="bg-white rounded-2xl p-5 md:p-7 text-slate-900 shadow-xl border border-[#8DB9F0]/20 space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center space-x-2">
-              <span className="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
-              <span className="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
-              <span className="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+              <span className="w-3 h-3 rounded-full bg-rose-400 inline-block"></span>
+              <span className="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
+              <span className="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>
               <span className="text-xs font-mono text-slate-400 ml-2">Master Product #8942</span>
             </div>
-            <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-medium">
+            <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">
               Synced to 6 Channels
             </span>
           </div>
 
-          <div className="flex items-center space-x-4 bg-slate-800/80 p-3.5 rounded-xl border border-slate-700/60">
-            <div className="w-14 h-14 bg-slate-700 rounded-lg flex items-center justify-center font-bold text-slate-300 text-lg">
+          <div className="flex items-center space-x-4 bg-[#F0F4FC] p-3.5 rounded-xl border border-[#8DB9F0]/20">
+            <div className="w-14 h-14 bg-white rounded-lg flex items-center justify-center font-bold text-slate-600 text-lg shadow-sm">
               👟
             </div>
             <div className="flex-1 min-w-0">
-              <h4 className="text-sm font-semibold text-white truncate">Nike Air Jordan 1 Retro High OG - Chicago</h4>
-              <p className="text-xs text-slate-400">Master SKU: <span className="font-mono text-indigo-300">NK-AJ1-002</span> | Qty: 1</p>
+              <h4 className="text-sm font-semibold text-slate-900 truncate">Nike Air Jordan 1 Retro High OG - Chicago</h4>
+              <p className="text-xs text-slate-500">Master SKU: <span className="font-mono text-[#4a73c2]">NK-AJ1-002</span> | Qty: 1</p>
             </div>
             <div className="text-right">
-              <div className="text-base font-bold text-emerald-400">$185.00</div>
+              <div className="text-base font-bold text-emerald-600">$185.00</div>
               <div className="text-[10px] text-slate-400">Target Profit: +38%</div>
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-2 text-xs">
-            <div className="bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/40 flex items-center justify-between">
+            <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <PlatformLogo src="/ebay.png" alt="eBay" className="w-5 h-5" />
-                <span className="font-medium text-slate-200">eBay</span>
+                <span className="font-medium text-slate-700">eBay</span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono">LIVE</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-mono">LIVE</span>
             </div>
 
-            <div className="bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/40 flex items-center justify-between">
+            <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <PlatformLogo src="/poshmark.png" alt="Poshmark" className="w-5 h-5" />
-                <span className="font-medium text-slate-200">Poshmark</span>
+                <span className="font-medium text-slate-700">Poshmark</span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">READY</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-mono">READY</span>
             </div>
 
-            <div className="bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/40 flex items-center justify-between">
+            <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <PlatformLogo src="/mercari.png" alt="Mercari" className="w-5 h-5" />
-                <span className="font-medium text-slate-200">Mercari</span>
+                <span className="font-medium text-slate-700">Mercari</span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">READY</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-mono">READY</span>
             </div>
 
-            <div className="bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/40 flex items-center justify-between">
+            <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <PlatformLogo src="/etsy.png" alt="Etsy" className="w-5 h-5" />
-                <span className="font-medium text-slate-200">Etsy</span>
+                <span className="font-medium text-slate-700">Etsy</span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">READY</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-mono">READY</span>
             </div>
 
-            <div className="bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/40 flex items-center justify-between">
+            <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <PlatformLogo src="/amazon.png" alt="Amazon" className="w-5 h-5" />
-                <span className="font-medium text-slate-200">Amazon</span>
+                <span className="font-medium text-slate-700">Amazon</span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">READY</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-mono">READY</span>
             </div>
 
-            <div className="bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/40 flex items-center justify-between">
+            <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <PlatformLogo src="/depop.png" alt="Depop" className="w-5 h-5" />
-                <span className="font-medium text-slate-200">Depop</span>
+                <span className="font-medium text-slate-700">Depop</span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">READY</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-mono">READY</span>
             </div>
           </div>
         </div>
@@ -225,57 +225,57 @@ const Home = () => {
       badgeColor: 'bg-emerald-500/10 text-emerald-700 border-emerald-200',
       icon: Shield,
       previewComponent: (
-        <div className="bg-slate-900 rounded-2xl p-5 md:p-7 text-white shadow-2xl border border-slate-800 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div className="bg-white rounded-2xl p-5 md:p-7 text-slate-900 shadow-xl border border-[#8DB9F0]/20 space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center space-x-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping inline-block"></span>
-              <span className="text-xs font-mono text-emerald-300">Live Sold Event Triggered</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping inline-block"></span>
+              <span className="text-xs font-mono text-emerald-600">Live Sold Event Triggered</span>
             </div>
-            <span className="text-xs px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+            <span className="text-xs px-2.5 py-1 rounded-full bg-[#E9E8F8] text-[#4a73c2] border border-[#8DB9F0]/30">
               Auto-Delisting in Action
             </span>
           </div>
 
-          <div className="bg-emerald-950/40 border border-emerald-800/60 p-3.5 rounded-xl flex items-center justify-between">
+          <div className="bg-emerald-50 border border-emerald-200 p-3.5 rounded-xl flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-full bg-emerald-600/30 flex items-center justify-center text-emerald-400 font-bold">
+              <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold">
                 ✓
               </div>
               <div>
-                <div className="text-xs font-medium text-emerald-200">ITEM SOLD ON EBAY</div>
-                <div className="text-sm font-bold text-white">Vintage Leather Bomber Jacket - L</div>
+                <div className="text-xs font-medium text-emerald-700">ITEM SOLD ON EBAY</div>
+                <div className="text-sm font-bold text-slate-900">Vintage Leather Bomber Jacket - L</div>
               </div>
             </div>
-            <span className="text-xs font-mono font-bold text-emerald-400">$142.50</span>
+            <span className="text-xs font-mono font-bold text-emerald-600">$142.50</span>
           </div>
 
           <div className="space-y-2 text-xs">
-            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/50">
+            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
               <div className="flex items-center space-x-2">
                 <PlatformLogo src="/poshmark.png" alt="Poshmark" className="w-5 h-5" />
-                <span>Poshmark Listing #PM-4819</span>
+                <span className="text-slate-700">Poshmark Listing #PM-4819</span>
               </div>
-              <span className="text-rose-400 font-medium flex items-center gap-1">
+              <span className="text-emerald-600 font-medium flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" /> Auto-Delisted (0.8s)
               </span>
             </div>
 
-            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/50">
+            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
               <div className="flex items-center space-x-2">
                 <PlatformLogo src="/mercari.png" alt="Mercari" className="w-5 h-5" />
-                <span>Mercari Listing #MC-9021</span>
+                <span className="text-slate-700">Mercari Listing #MC-9021</span>
               </div>
-              <span className="text-rose-400 font-medium flex items-center gap-1">
+              <span className="text-emerald-600 font-medium flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" /> Auto-Delisted (1.1s)
               </span>
             </div>
 
-            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/50">
+            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
               <div className="flex items-center space-x-2">
                 <PlatformLogo src="/etsy.png" alt="Etsy" className="w-5 h-5" />
-                <span>Etsy Listing #ET-3301</span>
+                <span className="text-slate-700">Etsy Listing #ET-3301</span>
               </div>
-              <span className="text-rose-400 font-medium flex items-center gap-1">
+              <span className="text-emerald-600 font-medium flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" /> Auto-Delisted (1.4s)
               </span>
             </div>
@@ -292,38 +292,38 @@ const Home = () => {
       badgeColor: 'bg-violet-500/10 text-violet-700 border-violet-200',
       icon: Sparkles,
       previewComponent: (
-        <div className="bg-slate-900 rounded-2xl p-5 md:p-7 text-white shadow-2xl border border-slate-800 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div className="bg-white rounded-2xl p-5 md:p-7 text-slate-900 shadow-xl border border-[#8DB9F0]/20 space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center space-x-2">
-              <Sparkles className="w-4 h-4 text-violet-400" />
-              <span className="text-xs font-mono text-violet-300">Vision AI Extraction Engine</span>
+              <Sparkles className="w-4 h-4 text-[#8a6fc2]" />
+              <span className="text-xs font-mono text-[#8a6fc2]">Vision AI Extraction Engine</span>
             </div>
             <span className="text-xs font-mono text-slate-400">Confidence: 99.4%</span>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+            <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
               <div className="text-[10px] text-slate-400 uppercase font-mono mb-1">Generated SEO Title</div>
-              <div className="text-xs font-semibold text-slate-100 line-clamp-2">
+              <div className="text-xs font-semibold text-slate-700 line-clamp-2">
                 Apple MacBook Pro 14" M3 Pro 18GB 512GB Space Black Pristine Condition
               </div>
             </div>
-            <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+            <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
               <div className="text-[10px] text-slate-400 uppercase font-mono mb-1">Recommended Pricing</div>
-              <div className="text-xs font-semibold text-emerald-400">
+              <div className="text-xs font-semibold text-emerald-600">
                 $1,499.00 <span className="text-slate-400 text-[10px] font-normal">(Avg sold: $1,475)</span>
               </div>
             </div>
           </div>
 
-          <div className="bg-slate-800/60 p-3 rounded-xl border border-slate-700/60 space-y-2">
-            <div className="text-[10px] text-slate-400 uppercase font-mono">Extracted Item Specifics</div>
+          <div className="bg-[#F0F4FC] p-3 rounded-xl border border-[#8DB9F0]/20 space-y-2">
+            <div className="text-[10px] text-slate-500 uppercase font-mono">Extracted Item Specifics</div>
             <div className="flex flex-wrap gap-1.5">
-              <span className="text-[11px] px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">Brand: Apple</span>
-              <span className="text-[11px] px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">Model: M3 Pro</span>
-              <span className="text-[11px] px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">RAM: 18GB</span>
-              <span className="text-[11px] px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">SSD: 512GB</span>
-              <span className="text-[11px] px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">Color: Space Black</span>
+              <span className="text-[11px] px-2 py-0.5 rounded bg-white text-[#6b4fa8] border border-[#8a6fc2]/30">Brand: Apple</span>
+              <span className="text-[11px] px-2 py-0.5 rounded bg-white text-[#6b4fa8] border border-[#8a6fc2]/30">Model: M3 Pro</span>
+              <span className="text-[11px] px-2 py-0.5 rounded bg-white text-[#6b4fa8] border border-[#8a6fc2]/30">RAM: 18GB</span>
+              <span className="text-[11px] px-2 py-0.5 rounded bg-white text-[#6b4fa8] border border-[#8a6fc2]/30">SSD: 512GB</span>
+              <span className="text-[11px] px-2 py-0.5 rounded bg-white text-[#6b4fa8] border border-[#8a6fc2]/30">Color: Space Black</span>
             </div>
           </div>
         </div>
@@ -338,38 +338,38 @@ const Home = () => {
       badgeColor: 'bg-blue-500/10 text-blue-700 border-blue-200',
       icon: RefreshCw,
       previewComponent: (
-        <div className="bg-slate-900 rounded-2xl p-5 md:p-7 text-white shadow-2xl border border-slate-800 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div className="bg-white rounded-2xl p-5 md:p-7 text-slate-900 shadow-xl border border-[#8DB9F0]/20 space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center space-x-2">
-              <RefreshCw className="w-4 h-4 text-blue-400 animate-spin" />
-              <span className="text-xs font-mono text-blue-300">30-Min Background Poller</span>
+              <RefreshCw className="w-4 h-4 text-[#4a73c2] animate-spin" />
+              <span className="text-xs font-mono text-[#4a73c2]">30-Min Background Poller</span>
             </div>
-            <span className="text-xs px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+            <span className="text-xs px-2 py-0.5 rounded bg-[#E9E8F8] text-[#4a73c2] border border-[#8DB9F0]/30">
               Next Sync: 14m 20s
             </span>
           </div>
 
           <div className="space-y-2 text-xs">
-            <div className="flex items-center justify-between p-3 rounded-xl bg-slate-800/80 border border-slate-700">
+            <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
               <div className="flex items-center space-x-3">
                 <span className="text-lg">🔄</span>
                 <div>
-                  <div className="font-semibold text-white">Full Inventory Re-Verification</div>
-                  <div className="text-[10px] text-slate-400">Comparing active items across all linked marketplaces</div>
+                  <div className="font-semibold text-slate-900">Full Inventory Re-Verification</div>
+                  <div className="text-[10px] text-slate-500">Comparing active items across all linked marketplaces</div>
                 </div>
               </div>
-              <span className="text-emerald-400 font-mono font-bold">100% Synced</span>
+              <span className="text-emerald-600 font-mono font-bold">100% Synced</span>
             </div>
 
-            <div className="flex items-center justify-between p-3 rounded-xl bg-slate-800/80 border border-slate-700">
+            <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
               <div className="flex items-center space-x-3">
                 <span className="text-lg">🧠</span>
                 <div>
-                  <div className="font-semibold text-white">Fuzzy Match Deduplication</div>
-                  <div className="text-[10px] text-slate-400">Merging multi-store duplicate products into unified Master Items</div>
+                  <div className="font-semibold text-slate-900">Fuzzy Match Deduplication</div>
+                  <div className="text-[10px] text-slate-500">Merging multi-store duplicate products into unified Master Items</div>
                 </div>
               </div>
-              <span className="text-indigo-400 font-mono font-bold">Auto-Merged</span>
+              <span className="text-[#4a73c2] font-mono font-bold">Auto-Merged</span>
             </div>
           </div>
         </div>
@@ -384,38 +384,38 @@ const Home = () => {
       badgeColor: 'bg-amber-500/10 text-amber-700 border-amber-200',
       icon: Sliders,
       previewComponent: (
-        <div className="bg-slate-900 rounded-2xl p-5 md:p-7 text-white shadow-2xl border border-slate-800 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div className="bg-white rounded-2xl p-5 md:p-7 text-slate-900 shadow-xl border border-[#8DB9F0]/20 space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center space-x-2">
-              <Sliders className="w-4 h-4 text-amber-400" />
-              <span className="text-xs font-mono text-amber-300">Custom Business Rules Engine</span>
+              <Sliders className="w-4 h-4 text-amber-500" />
+              <span className="text-xs font-mono text-amber-600">Custom Business Rules Engine</span>
             </div>
             <span className="text-xs text-slate-400">Base Price: $100.00</span>
           </div>
 
           <div className="space-y-2 text-xs">
-            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/60">
+            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
               <div className="flex items-center space-x-2">
                 <PlatformLogo src="/ebay.png" alt="eBay" className="w-5 h-5" />
-                <span className="font-medium text-slate-200">eBay Rule (Standard)</span>
+                <span className="font-medium text-slate-700">eBay Rule (Standard)</span>
               </div>
-              <span className="font-mono text-emerald-400 font-semibold">$100.00 (0% Markup)</span>
+              <span className="font-mono text-emerald-600 font-semibold">$100.00 (0% Markup)</span>
             </div>
 
-            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/60">
+            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
               <div className="flex items-center space-x-2">
                 <PlatformLogo src="/poshmark.png" alt="Poshmark" className="w-5 h-5" />
-                <span className="font-medium text-slate-200">Poshmark Rule (20% Fee Offset)</span>
+                <span className="font-medium text-slate-700">Poshmark Rule (20% Fee Offset)</span>
               </div>
-              <span className="font-mono text-emerald-400 font-semibold">$120.00 (+20%)</span>
+              <span className="font-mono text-emerald-600 font-semibold">$120.00 (+20%)</span>
             </div>
 
-            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/60">
+            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
               <div className="flex items-center space-x-2">
                 <PlatformLogo src="/mercari.png" alt="Mercari" className="w-5 h-5" />
-                <span className="font-medium text-slate-200">Mercari Rule (10% Fee Offset)</span>
+                <span className="font-medium text-slate-700">Mercari Rule (10% Fee Offset)</span>
               </div>
-              <span className="font-mono text-emerald-400 font-semibold">$110.00 (+10%)</span>
+              <span className="font-mono text-emerald-600 font-semibold">$110.00 (+10%)</span>
             </div>
           </div>
         </div>
