@@ -424,11 +424,11 @@ const Home = () => {
       
       {/* 1. HERO SECTION WITH INTERACTIVE SLIDER */}
       <section className="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24">
-        {/* Ambient Gradient Backgrounds */}
+        {/* Ambient Gradient Backgrounds - premium dusk palette: powder blue, soft lavender white, warm sunset peach */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 pointer-events-none">
-          <div className="absolute top-[-5%] left-[-10%] w-[45%] h-[45%] bg-indigo-300/20 blur-[130px] rounded-full"></div>
-          <div className="absolute top-[20%] right-[-10%] w-[35%] h-[35%] bg-violet-300/20 blur-[130px] rounded-full"></div>
-          <div className="absolute bottom-[-10%] left-[20%] w-[30%] h-[30%] bg-blue-200/20 blur-[120px] rounded-full"></div>
+          <div className="absolute top-[-5%] left-[-10%] w-[45%] h-[45%] bg-[#8DB9F0]/25 blur-[130px] rounded-full"></div>
+          <div className="absolute top-[15%] right-[-10%] w-[38%] h-[38%] bg-[#E9E8F8]/60 blur-[130px] rounded-full"></div>
+          <div className="absolute bottom-[-10%] left-[20%] w-[32%] h-[32%] bg-[#F5B69E]/30 blur-[120px] rounded-full"></div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -438,9 +438,9 @@ const Home = () => {
               initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.4 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-indigo-50 border border-indigo-200/80 text-indigo-700 shadow-sm"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#E9E8F8]/70 border border-[#8DB9F0]/40 text-[#3d4f7a] shadow-sm"
             >
-              <Sparkles className="w-4 h-4 text-indigo-600 animate-pulse" />
+              <Sparkles className="w-4 h-4 text-[#5a85d1] animate-pulse" />
               <span>One Platform. Multiple Marketplaces. Smarter Reselling.</span>
             </motion.div>
 
@@ -451,7 +451,7 @@ const Home = () => {
               className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12]"
             >
               Sell Smarter. Grow Faster.<br />
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600">
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#5a85d1] via-[#a78bc9] to-[#e8906f]">
                 Let AI Handle the Busywork.
               </span>
             </motion.h1>
@@ -474,7 +474,7 @@ const Home = () => {
             >
               <Link
                 to="/register"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transform hover:-translate-y-0.5 transition-all duration-200"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-[#5a85d1] to-[#e8906f] hover:brightness-105 shadow-lg shadow-[#8DB9F0]/30 hover:shadow-[#e8906f]/30 transform hover:-translate-y-0.5 transition-all duration-200"
               >
                 <span>Start Free Trial</span>
                 <ArrowRight className="w-5 h-5 ml-2" />
@@ -517,7 +517,7 @@ const Home = () => {
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900'
                     }`}
                   >
-                    <IconComponent className={`w-4 h-4 ${isSelected ? 'text-indigo-400' : 'text-slate-500'}`} />
+                    <IconComponent className={`w-4 h-4 ${isSelected ? 'text-[#8DB9F0]' : 'text-slate-500'}`} />
                     <span>{slide.tag}</span>
                   </button>
                 );
@@ -547,7 +547,7 @@ const Home = () => {
                   <div className="pt-2 flex items-center gap-4">
                     <Link
                       to="/register"
-                      className="inline-flex items-center gap-2 text-sm font-bold text-indigo-400 hover:text-indigo-300 group"
+                      className="inline-flex items-center gap-2 text-sm font-bold text-[#a9c7f2] hover:text-[#e8906f] group"
                     >
                       <span>Explore this feature</span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
