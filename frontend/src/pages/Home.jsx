@@ -637,7 +637,7 @@ const Home = () => {
                     onClick={() => setActiveSlide(idx)}
                     className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
                       isSelected
-                        ? 'bg-slate-900 text-white shadow-md shadow-slate-900/10 scale-105'
+                        ? 'bg-gradient-to-r from-[#1e3a6e] to-[#4a73c2] text-white shadow-md shadow-[#8DB9F0]/25 scale-105'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900'
                     }`}
                   >
@@ -649,7 +649,10 @@ const Home = () => {
             </div>
 
             {/* Slide Body Card */}
-            <div className="relative bg-slate-950 rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl border border-slate-800 text-white overflow-hidden">
+            <div
+              className="relative rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl border border-[#8DB9F0]/20 text-white overflow-hidden"
+              style={{ background: 'radial-gradient(circle at 15% 0%, #16284f 0%, #0a1226 55%, #060a16 100%)' }}
+            >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 {/* Left: Info Text */}
                 <div className="lg:col-span-6 space-y-4">
@@ -999,7 +1002,10 @@ const Home = () => {
       </section>
 
       {/* 4. COMPARISON: THE OLD WAY VS ELISTER.AI */}
-      <section className="py-16 bg-slate-900 text-white rounded-3xl max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+      <section
+        className="py-16 text-white rounded-3xl max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 border border-[#8DB9F0]/15"
+        style={{ background: 'radial-gradient(circle at 85% 0%, #1e3a6e 0%, #0f1b36 55%, #060a16 100%)' }}
+      >
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
           <span className="text-xs font-bold text-[#8DB9F0] uppercase tracking-wider bg-[#8DB9F0]/10 px-3 py-1 rounded-full border border-[#8DB9F0]/30">
             Why Resellers Switch
@@ -1014,7 +1020,7 @@ const Home = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Old Way */}
-          <div className="bg-slate-800/60 p-6 sm:p-8 rounded-2xl border border-rose-500/20 space-y-4">
+          <div className="bg-[#0f1b36]/60 p-6 sm:p-8 rounded-2xl border border-rose-500/20 space-y-4">
             <div className="flex items-center space-x-2 text-rose-400 font-bold text-lg">
               <AlertTriangle className="w-5 h-5" />
               <span>The Old Manual Way</span>
