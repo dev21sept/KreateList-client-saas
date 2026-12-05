@@ -663,9 +663,14 @@ const Home = () => {
             </motion.div>
           </div>
 
-          {/* INTERACTIVE HERO SLIDER */}
-          <div 
-            className="mt-14 max-w-5xl mx-auto"
+          {/* INTERACTIVE HERO SLIDER - wrapped in its own gradient panel so it visually reads as a
+              distinct block from the plain hero text above it, instead of blending into it. */}
+          <div
+            className="mt-14 rounded-[2.5rem] p-5 sm:p-8 lg:p-10 border border-[#8DB9F0]/15"
+            style={{ background: 'linear-gradient(135deg, #EFF4FD 0%, #E9E8F8 55%, #DCE6F7 100%)' }}
+          >
+          <div
+            className="max-w-5xl mx-auto"
             onMouseEnter={() => setAutoPlay(false)}
             onMouseLeave={() => setAutoPlay(true)}
           >
@@ -764,6 +769,7 @@ const Home = () => {
                 </div>
               </div>
             </div>
+          </div>
           </div>
         </div>
       </section>
