@@ -134,7 +134,7 @@ const Home = () => {
       title: '1-Click Master Cross-Listing Matrix',
       subtitle: 'Create a listing once. Publish to eBay, Poshmark, Mercari, Etsy, Amazon, and Depop simultaneously in seconds.',
       badge: 'Multi-Channel Engine',
-      badgeColor: 'bg-indigo-500/10 text-indigo-700 border-indigo-200',
+      badgeColor: 'bg-[#E9E8F8] text-[#4a73c2] border-[#8DB9F0]/40',
       icon: Layers,
       previewComponent: (
         <div className="bg-white rounded-2xl p-5 md:p-7 text-slate-900 shadow-xl border border-[#8DB9F0]/20 space-y-4">
@@ -178,7 +178,7 @@ const Home = () => {
                 <PlatformLogo src="/poshmark.png" alt="Poshmark" className="w-5 h-5" />
                 <span className="font-medium text-slate-700">Poshmark</span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-mono">READY</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-mono">READY</span>
             </div>
 
             <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
@@ -186,7 +186,7 @@ const Home = () => {
                 <PlatformLogo src="/mercari.png" alt="Mercari" className="w-5 h-5" />
                 <span className="font-medium text-slate-700">Mercari</span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-mono">READY</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-mono">READY</span>
             </div>
 
             <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
@@ -194,7 +194,7 @@ const Home = () => {
                 <PlatformLogo src="/etsy.png" alt="Etsy" className="w-5 h-5" />
                 <span className="font-medium text-slate-700">Etsy</span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-mono">READY</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-mono">READY</span>
             </div>
 
             <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
@@ -202,7 +202,7 @@ const Home = () => {
                 <PlatformLogo src="/amazon.png" alt="Amazon" className="w-5 h-5" />
                 <span className="font-medium text-slate-700">Amazon</span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-mono">READY</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-mono">READY</span>
             </div>
 
             <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200 flex items-center justify-between">
@@ -210,7 +210,7 @@ const Home = () => {
                 <PlatformLogo src="/depop.png" alt="Depop" className="w-5 h-5" />
                 <span className="font-medium text-slate-700">Depop</span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-mono">READY</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-mono">READY</span>
             </div>
           </div>
         </div>
@@ -222,7 +222,7 @@ const Home = () => {
       title: '24/7 Sold Tracker & Auto-Delist Guard',
       subtitle: 'When an item sells on eBay or any marketplace, Elister instantly detects it and automatically delists it across all other stores in under 60 seconds.',
       badge: 'Zero Risk Protection',
-      badgeColor: 'bg-emerald-500/10 text-emerald-700 border-emerald-200',
+      badgeColor: 'bg-[#E9E8F8] text-[#4a73c2] border-[#8DB9F0]/40',
       icon: Shield,
       previewComponent: (
         <div className="bg-white rounded-2xl p-5 md:p-7 text-slate-900 shadow-xl border border-[#8DB9F0]/20 space-y-4">
@@ -289,14 +289,14 @@ const Home = () => {
       title: 'Photo to Live Listing in 1.2 Seconds',
       subtitle: 'Upload product photos. Our custom Vision AI scans the item, extracts brand, condition, category, item specifics, and crafts SEO-optimized descriptions.',
       badge: 'Next-Gen AI',
-      badgeColor: 'bg-violet-500/10 text-violet-700 border-violet-200',
+      badgeColor: 'bg-[#E9E8F8] text-[#4a73c2] border-[#8DB9F0]/40',
       icon: Sparkles,
       previewComponent: (
         <div className="bg-white rounded-2xl p-5 md:p-7 text-slate-900 shadow-xl border border-[#8DB9F0]/20 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center space-x-2">
-              <Sparkles className="w-4 h-4 text-[#8a6fc2]" />
-              <span className="text-xs font-mono text-[#8a6fc2]">Vision AI Extraction Engine</span>
+              <Sparkles className="w-4 h-4 text-[#4a73c2]" />
+              <span className="text-xs font-mono text-[#4a73c2]">Vision AI Extraction Engine</span>
             </div>
             <span className="text-xs font-mono text-slate-400">Confidence: 99.4%</span>
           </div>
@@ -319,11 +319,11 @@ const Home = () => {
           <div className="bg-[#F0F4FC] p-3 rounded-xl border border-[#8DB9F0]/20 space-y-2">
             <div className="text-[10px] text-slate-500 uppercase font-mono">Extracted Item Specifics</div>
             <div className="flex flex-wrap gap-1.5">
-              <span className="text-[11px] px-2 py-0.5 rounded bg-white text-[#6b4fa8] border border-[#8a6fc2]/30">Brand: Apple</span>
-              <span className="text-[11px] px-2 py-0.5 rounded bg-white text-[#6b4fa8] border border-[#8a6fc2]/30">Model: M3 Pro</span>
-              <span className="text-[11px] px-2 py-0.5 rounded bg-white text-[#6b4fa8] border border-[#8a6fc2]/30">RAM: 18GB</span>
-              <span className="text-[11px] px-2 py-0.5 rounded bg-white text-[#6b4fa8] border border-[#8a6fc2]/30">SSD: 512GB</span>
-              <span className="text-[11px] px-2 py-0.5 rounded bg-white text-[#6b4fa8] border border-[#8a6fc2]/30">Color: Space Black</span>
+              <span className="text-[11px] px-2 py-0.5 rounded bg-white text-[#4a73c2] border border-[#8DB9F0]/40">Brand: Apple</span>
+              <span className="text-[11px] px-2 py-0.5 rounded bg-white text-[#4a73c2] border border-[#8DB9F0]/40">Model: M3 Pro</span>
+              <span className="text-[11px] px-2 py-0.5 rounded bg-white text-[#4a73c2] border border-[#8DB9F0]/40">RAM: 18GB</span>
+              <span className="text-[11px] px-2 py-0.5 rounded bg-white text-[#4a73c2] border border-[#8DB9F0]/40">SSD: 512GB</span>
+              <span className="text-[11px] px-2 py-0.5 rounded bg-white text-[#4a73c2] border border-[#8DB9F0]/40">Color: Space Black</span>
             </div>
           </div>
         </div>
@@ -335,7 +335,7 @@ const Home = () => {
       title: '30-Minute Automated Inventory Sync',
       subtitle: 'Our intelligent server-side background worker polls your inventory every 30 minutes, fuzzy-deduplicates active items, and keeps stock balances accurate.',
       badge: 'Automated 24/7',
-      badgeColor: 'bg-blue-500/10 text-blue-700 border-blue-200',
+      badgeColor: 'bg-[#E9E8F8] text-[#4a73c2] border-[#8DB9F0]/40',
       icon: RefreshCw,
       previewComponent: (
         <div className="bg-white rounded-2xl p-5 md:p-7 text-slate-900 shadow-xl border border-[#8DB9F0]/20 space-y-4">
@@ -381,14 +381,14 @@ const Home = () => {
       title: 'Automated Platform Pricing & Fee Compensation',
       subtitle: 'Apply dynamic markups per channel to offset commission fees (e.g. +12% on Poshmark, +5% on Mercari) so your profit margins stay protected.',
       badge: 'Margin Maximizer',
-      badgeColor: 'bg-amber-500/10 text-amber-700 border-amber-200',
+      badgeColor: 'bg-[#E9E8F8] text-[#4a73c2] border-[#8DB9F0]/40',
       icon: Sliders,
       previewComponent: (
         <div className="bg-white rounded-2xl p-5 md:p-7 text-slate-900 shadow-xl border border-[#8DB9F0]/20 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center space-x-2">
-              <Sliders className="w-4 h-4 text-amber-500" />
-              <span className="text-xs font-mono text-amber-600">Custom Business Rules Engine</span>
+              <Sliders className="w-4 h-4 text-[#4a73c2]" />
+              <span className="text-xs font-mono text-[#4a73c2]">Custom Business Rules Engine</span>
             </div>
             <span className="text-xs text-slate-400">Base Price: $100.00</span>
           </div>
