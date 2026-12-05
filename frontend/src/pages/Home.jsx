@@ -507,6 +507,34 @@ const Home = () => {
                 eLister is your AI-powered reselling assistant. Create professional, SEO-optimized listings in seconds with Vision AI, cross-list across platforms, manage inventory from one dashboard, and auto-delist items the instant they sell.
               </motion.p>
 
+              {/* Trust row: avatar stack + rating, like the reference sites' hero social proof */}
+              <motion.div
+                initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.5, delay: 0.25 }}
+                className="flex items-center justify-center lg:justify-start gap-3"
+              >
+                <div className="flex -space-x-2.5">
+                  {['MG', 'JP', 'AT', 'DK'].map((initials, i) => (
+                    <div
+                      key={initials}
+                      className="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-[10px] font-bold text-white shadow-sm"
+                      style={{ background: ['#4a73c2', '#8DB9F0', '#a78bc9', '#5a85d1'][i] }}
+                    >
+                      {initials}
+                    </div>
+                  ))}
+                </div>
+                <div>
+                  <div className="flex gap-0.5">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-3.5 h-3.5 fill-[#4a73c2] text-[#4a73c2]" />
+                    ))}
+                  </div>
+                  <p className="text-xs text-slate-500 font-medium">Trusted by resellers across eBay, Poshmark &amp; Mercari</p>
+                </div>
+              </motion.div>
+
               <motion.div
                 initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -537,6 +565,15 @@ const Home = () => {
               className="relative"
             >
               <div className="absolute -inset-3 bg-gradient-to-br from-[#8DB9F0]/30 to-[#E9E8F8]/40 rounded-[2rem] blur-xl -z-10"></div>
+
+              {/* Floating accent chip, like the layered-mockup feel on reference competitor sites */}
+              <div className="hidden sm:flex absolute -top-4 -right-4 items-center gap-1.5 bg-white rounded-full pl-2 pr-3.5 py-1.5 shadow-lg shadow-[#8DB9F0]/25 border border-[#E9E8F8] z-10">
+                <span className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center">
+                  <Zap className="w-3 h-3 text-emerald-600" />
+                </span>
+                <span className="text-[11px] font-bold text-slate-700">2-min setup</span>
+              </div>
+
               <form
                 onSubmit={handleHeroFormSubmit}
                 className="bg-white/90 backdrop-blur-xl border border-white shadow-2xl shadow-[#8DB9F0]/20 rounded-3xl p-7 sm:p-9 space-y-5 max-w-md mx-auto lg:mx-0 lg:ml-auto"
@@ -707,8 +744,16 @@ const Home = () => {
             { icon: Layers, title: 'One Master Catalog', desc: 'Edit once, push updates everywhere instead of juggling separate apps.' },
             { icon: RefreshCw, title: 'Always In Sync', desc: 'Background workers reconcile stock & status every 30 minutes, hands-free.' }
           ].map((item, idx) => (
-            <motion.div key={item.title} {...fadeUp(idx * 0.08)} className="bg-white p-6 rounded-2xl border border-[#8DB9F0]/20 shadow-sm hover:shadow-md hover:border-[#8DB9F0]/40 transition-all">
-              <div className="w-11 h-11 rounded-xl bg-[#E9E8F8] text-[#4a73c2] flex items-center justify-center mb-4">
+            <motion.div
+              key={item.title}
+              {...fadeUp(idx * 0.08)}
+              className="relative bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-[#8DB9F0]/15 hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+            >
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#4a73c2] to-[#8DB9F0]"></div>
+              <div
+                className="w-12 h-12 rounded-2xl flex items-center justify-center mb-4 text-white shadow-md"
+                style={{ background: 'linear-gradient(135deg, #4a73c2, #8DB9F0)' }}
+              >
                 <item.icon className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-slate-900 mb-1.5">{item.title}</h3>
@@ -1025,33 +1070,33 @@ const Home = () => {
       {/* 5. STATS COUNTER */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <div className="text-3xl sm:text-4xl font-extrabold text-[#4a73c2] mb-1">
+          <motion.div {...fadeUp(0)} className="p-7 rounded-2xl text-white shadow-lg shadow-[#8DB9F0]/20" style={{ background: 'linear-gradient(145deg, #4a73c2, #6f94d4)' }}>
+            <div className="text-3xl sm:text-4xl font-extrabold mb-1">
               <CountUp value={100} duration={1.5} />k+
             </div>
-            <div className="text-xs sm:text-sm font-semibold text-slate-600">Listings Synced</div>
-          </div>
+            <div className="text-xs sm:text-sm font-semibold text-white/80">Listings Synced</div>
+          </motion.div>
 
-          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <div className="text-3xl sm:text-4xl font-extrabold text-emerald-600 mb-1">
+          <motion.div {...fadeUp(0.08)} className="p-7 rounded-2xl bg-white border border-slate-100 shadow-sm">
+            <div className="text-3xl sm:text-4xl font-extrabold text-[#4a73c2] mb-1">
               &lt;<CountUp value={60} duration={1.5} />s
             </div>
             <div className="text-xs sm:text-sm font-semibold text-slate-600">Auto-Delist Speed</div>
-          </div>
+          </motion.div>
 
-          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <div className="text-3xl sm:text-4xl font-extrabold text-violet-600 mb-1">
+          <motion.div {...fadeUp(0.16)} className="p-7 rounded-2xl bg-white border border-slate-100 shadow-sm">
+            <div className="text-3xl sm:text-4xl font-extrabold text-[#4a73c2] mb-1">
               <CountUp value={99} duration={1.5} />.9%
             </div>
             <div className="text-xs sm:text-sm font-semibold text-slate-600">Double-Sale Prevention</div>
-          </div>
+          </motion.div>
 
-          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <div className="text-3xl sm:text-4xl font-extrabold text-blue-600 mb-1">
+          <motion.div {...fadeUp(0.24)} className="p-7 rounded-2xl text-white shadow-lg shadow-[#8DB9F0]/20" style={{ background: 'linear-gradient(145deg, #4a73c2, #6f94d4)' }}>
+            <div className="text-3xl sm:text-4xl font-extrabold mb-1">
               <CountUp value={10} duration={1.5} />x
             </div>
-            <div className="text-xs sm:text-sm font-semibold text-slate-600">Faster Listing Workflow</div>
-          </div>
+            <div className="text-xs sm:text-sm font-semibold text-white/80">Faster Listing Workflow</div>
+          </motion.div>
         </div>
       </section>
 
@@ -1069,30 +1114,48 @@ const Home = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm relative">
-            <div className="text-3xl font-extrabold text-[#BFD9F7] mb-3">01</div>
+        <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Connecting flow line between steps, desktop only */}
+          <div className="hidden md:block absolute top-[2.1rem] left-[16.6%] right-[16.6%] h-px bg-gradient-to-r from-[#4a73c2] via-[#8DB9F0] to-[#4a73c2] opacity-40 -z-0"></div>
+
+          <motion.div {...fadeUp(0)} className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm relative z-10">
+            <div
+              className="w-12 h-12 rounded-2xl text-white text-base font-extrabold flex items-center justify-center mb-4 shadow-md"
+              style={{ background: 'linear-gradient(135deg, #4a73c2, #8DB9F0)' }}
+            >
+              01
+            </div>
             <h3 className="text-lg font-bold text-slate-900 mb-2">Connect Your Accounts</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
               Authorize your eBay store and connect your reselling accounts in one secure click via official OAuth.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm relative">
-            <div className="text-3xl font-extrabold text-[#BFD9F7] mb-3">02</div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Import & Generate with AI</h3>
+          <motion.div {...fadeUp(0.1)} className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm relative z-10">
+            <div
+              className="w-12 h-12 rounded-2xl text-white text-base font-extrabold flex items-center justify-center mb-4 shadow-md"
+              style={{ background: 'linear-gradient(135deg, #4a73c2, #8DB9F0)' }}
+            >
+              02
+            </div>
+            <h3 className="text-lg font-bold text-slate-900 mb-2">Import &amp; Generate with AI</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
               Import existing listings or snap new photos. Vision AI formats titles, item specifics, and descriptions automatically.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm relative">
-            <div className="text-3xl font-extrabold text-[#BFD9F7] mb-3">03</div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Sit Back & Sell</h3>
+          <motion.div {...fadeUp(0.2)} className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm relative z-10">
+            <div
+              className="w-12 h-12 rounded-2xl text-white text-base font-extrabold flex items-center justify-center mb-4 shadow-md"
+              style={{ background: 'linear-gradient(135deg, #4a73c2, #8DB9F0)' }}
+            >
+              03
+            </div>
+            <h3 className="text-lg font-bold text-slate-900 mb-2">Sit Back &amp; Sell</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
               Elister synchronizes stock every 30 minutes and auto-delists items across all other platforms the instant they sell.
             </p>
-          </div>
+          </motion.div>
         </div>
       </section>
 
