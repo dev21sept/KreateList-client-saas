@@ -467,10 +467,52 @@ const Home = () => {
       <section className="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24">
         {/* Ambient Gradient Backgrounds - premium palette: powder blue, light blue, lavender white */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 pointer-events-none">
-          <div className="absolute top-[-8%] left-[-10%] w-[50%] h-[50%] bg-[#8DB9F0]/30 blur-[130px] rounded-full"></div>
-          <div className="absolute top-[10%] right-[-12%] w-[42%] h-[42%] bg-[#BFD9F7]/45 blur-[130px] rounded-full"></div>
-          <div className="absolute bottom-[-12%] left-[15%] w-[36%] h-[36%] bg-[#E9E8F8]/70 blur-[120px] rounded-full"></div>
+          <div className="absolute top-[-8%] left-[-10%] w-[55%] h-[55%] bg-[#8DB9F0]/45 blur-[120px] rounded-full"></div>
+          <div className="absolute top-[5%] right-[-14%] w-[48%] h-[48%] bg-[#BFD9F7]/60 blur-[120px] rounded-full"></div>
+          <div className="absolute bottom-[-15%] left-[10%] w-[42%] h-[42%] bg-[#E9E8F8]/90 blur-[110px] rounded-full"></div>
+          {/* Dot-grid texture for subtle depth instead of a flat empty white area */}
+          <svg className="absolute inset-0 w-full h-full opacity-[0.35]" aria-hidden="true">
+            <defs>
+              <pattern id="heroDots" x="0" y="0" width="26" height="26" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1.6" fill="#8DB9F0" />
+              </pattern>
+              <radialGradient id="heroDotsFade" cx="50%" cy="20%" r="75%">
+                <stop offset="0%" stopColor="white" stopOpacity="0" />
+                <stop offset="100%" stopColor="white" stopOpacity="1" />
+              </radialGradient>
+              <mask id="heroDotsMask">
+                <rect width="100%" height="100%" fill="url(#heroDots)" />
+                <rect width="100%" height="100%" fill="url(#heroDotsFade)" />
+              </mask>
+            </defs>
+            <rect width="100%" height="100%" fill="#8DB9F0" mask="url(#heroDotsMask)" />
+          </svg>
         </div>
+
+        {/* Floating accent chips in the otherwise-empty space, like reference competitor hero sections */}
+        <motion.div
+          initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.6, delay: 0.5 }}
+          className="hidden lg:flex absolute top-[18%] left-[52%] items-center gap-2 bg-white rounded-2xl px-3.5 py-2.5 shadow-lg shadow-[#8DB9F0]/20 border border-[#E9E8F8] pointer-events-none"
+        >
+          <span className="w-7 h-7 rounded-lg bg-emerald-50 flex items-center justify-center">
+            <Check className="w-4 h-4 text-emerald-600" />
+          </span>
+          <span className="text-xs font-bold text-slate-700">Synced to 6 marketplaces</span>
+        </motion.div>
+
+        <motion.div
+          initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.6, delay: 0.7 }}
+          className="hidden lg:flex absolute bottom-[8%] left-[44%] items-center gap-2 bg-white rounded-2xl px-3.5 py-2.5 shadow-lg shadow-[#8DB9F0]/20 border border-[#E9E8F8] pointer-events-none"
+        >
+          <span className="w-7 h-7 rounded-lg bg-[#E9E8F8] flex items-center justify-center">
+            <Sparkles className="w-4 h-4 text-[#4a73c2]" />
+          </span>
+          <span className="text-xs font-bold text-slate-700">Vision AI listing in 1.2s</span>
+        </motion.div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Hero Header - split: copy on the left, lead-capture form on the right */}
