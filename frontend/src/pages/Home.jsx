@@ -488,38 +488,32 @@ const Home = () => {
             <rect width="100%" height="100%" fill="#8DB9F0" mask="url(#heroDotsMask)" />
           </svg>
 
-          {/* Organic wavy line + soft blob shapes, like nifty.ai's hero background treatment */}
-          <svg className="hidden lg:block absolute top-[6%] left-[38%] w-[55%] h-[65%] opacity-70" viewBox="0 0 600 500" fill="none" aria-hidden="true">
-            <path
-              d="M -20,120 C 100,40 220,180 340,110 C 460,40 540,100 620,60"
-              stroke="url(#heroWaveStroke)"
-              strokeWidth="26"
-              strokeLinecap="round"
-              fill="none"
-            />
-            <path
-              d="M -20,420 C 90,340 180,460 300,400 C 420,340 500,420 620,380"
-              stroke="url(#heroWaveStroke2)"
-              strokeWidth="18"
-              strokeLinecap="round"
-              fill="none"
-              opacity="0.6"
-            />
-            <defs>
-              <linearGradient id="heroWaveStroke" x1="0" y1="0" x2="600" y2="0">
-                <stop offset="0%" stopColor="#8DB9F0" stopOpacity="0.5" />
-                <stop offset="100%" stopColor="#E9E8F8" stopOpacity="0.5" />
-              </linearGradient>
-              <linearGradient id="heroWaveStroke2" x1="0" y1="0" x2="600" y2="0">
-                <stop offset="0%" stopColor="#BFD9F7" stopOpacity="0.6" />
-                <stop offset="100%" stopColor="#8DB9F0" stopOpacity="0.6" />
-              </linearGradient>
-            </defs>
-          </svg>
-          {/* Leaf-like soft accent shapes */}
-          <div className="hidden lg:block absolute top-[2%] left-[34%] w-24 h-24 rounded-[60%_40%_30%_70%/60%_30%_70%_40%] bg-[#8DB9F0]/25 rotate-12"></div>
-          <div className="hidden lg:block absolute bottom-[4%] left-[58%] w-16 h-16 rounded-[40%_60%_60%_40%/50%_60%_40%_50%] bg-[#E9E8F8] rotate-45"></div>
         </div>
+
+        {/* Organic wavy band behind the hero content, like nifty.ai's hero background treatment -
+            a solid filled shape (not a faint stroke) so it reads clearly against the white page. */}
+        <svg
+          className="hidden lg:block absolute top-[4%] left-[36%] w-[60%] h-[420px] -z-10 pointer-events-none"
+          viewBox="0 0 700 420"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0,90 C120,10 220,150 350,90 C480,30 580,110 700,50 L700,180 C580,240 480,160 350,220 C220,280 120,140 0,220 Z"
+            fill="url(#heroWaveFill)"
+          />
+          <defs>
+            <linearGradient id="heroWaveFill" x1="0" y1="0" x2="700" y2="0">
+              <stop offset="0%" stopColor="#8DB9F0" />
+              <stop offset="55%" stopColor="#BFD9F7" />
+              <stop offset="100%" stopColor="#E9E8F8" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        {/* Leaf-like soft accent shapes */}
+        <div className="hidden lg:block absolute top-[3%] left-[33%] w-28 h-28 rounded-[60%_40%_30%_70%/60%_30%_70%_40%] bg-[#8DB9F0]/60 rotate-12 -z-10 pointer-events-none"></div>
+        <div className="hidden lg:block absolute bottom-[10%] left-[55%] w-20 h-20 rounded-[40%_60%_60%_40%/50%_60%_40%_50%] bg-[#4a73c2]/25 rotate-45 -z-10 pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Hero Header - split: copy on the left, lead-capture form on the right */}
