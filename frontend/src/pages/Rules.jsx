@@ -182,6 +182,314 @@ const SAMPLE_PRODUCTS = [
       'Size word with Size': 'Size L',
       'Size': 'L'
     }
+  },
+  {
+    id: 'dress',
+    name: "Women's Midi Dress",
+    badge: "Dresses",
+    data: {
+      'Brand': 'Free People',
+      'Gender / Department': 'Womens',
+      'Gender': 'Womens',
+      'Color': 'Floral Multicolor',
+      'SEO Keywords': 'Boho Summer Flowy',
+      'Key Features': 'Smocked Waist Pockets',
+      'Product Style': 'Boho Floral Midi',
+      'Product Type': 'Midi Dress',
+      'Item Type': 'A-Line Dress',
+      'Model / Series': 'Sundrenched',
+      'Material': 'Rayon Blend',
+      'Pattern': 'Floral',
+      'Condition': 'Pre-Owned Excellent',
+      'Size word with Size': 'Size S',
+      'Size': 'S'
+    }
+  },
+  {
+    id: 'jeans',
+    name: "Men's Straight Leg Jeans",
+    badge: "Denim / Jeans",
+    data: {
+      'Brand': "Levi's",
+      'Gender / Department': 'Mens',
+      'Gender': 'Mens',
+      'Color': 'Medium Wash Blue',
+      'SEO Keywords': 'Classic Denim Casual',
+      'Key Features': 'Five Pocket Stretch',
+      'Product Style': '505 Regular Fit',
+      'Product Type': 'Straight Leg Jeans',
+      'Item Type': 'Denim Pants',
+      'Model / Series': '505',
+      'Material': 'Cotton Denim',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Good',
+      'Size word with Size': 'Size 34x32',
+      'Size': '34x32'
+    }
+  },
+  {
+    id: 'sweater',
+    name: "Women's Cardigan Sweater",
+    badge: "Sweaters / Knitwear",
+    data: {
+      'Brand': 'J.Crew',
+      'Gender / Department': 'Womens',
+      'Gender': 'Womens',
+      'Color': 'Cream',
+      'SEO Keywords': 'Cozy Soft Knit',
+      'Key Features': 'Button Front Ribbed Cuffs',
+      'Product Style': 'Chunky Knit Cardigan',
+      'Product Type': 'Cardigan',
+      'Item Type': 'Sweater',
+      'Model / Series': 'Classic',
+      'Material': 'Wool Blend',
+      'Pattern': 'Cable Knit',
+      'Condition': 'Pre-Owned Like New',
+      'Size word with Size': 'Size M',
+      'Size': 'M'
+    }
+  },
+  {
+    id: 'activewear',
+    name: "Women's Yoga Leggings",
+    badge: "Activewear",
+    data: {
+      'Brand': 'Lululemon',
+      'Gender / Department': 'Womens',
+      'Gender': 'Womens',
+      'Color': 'Black',
+      'SEO Keywords': 'High Waist Squat Proof',
+      'Key Features': 'Four Way Stretch Pocket',
+      'Product Style': 'Align High-Rise',
+      'Product Type': 'Leggings',
+      'Item Type': 'Yoga Pants',
+      'Model / Series': 'Align',
+      'Material': 'Nulu Fabric',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Excellent',
+      'Size word with Size': 'Size 6',
+      'Size': '6'
+    }
+  },
+  {
+    id: 'handbag',
+    name: "Women's Leather Tote Bag",
+    badge: "Handbags / Purses",
+    data: {
+      'Brand': 'Coach',
+      'Gender / Department': 'Womens',
+      'Gender': 'Womens',
+      'Color': 'Saddle Brown',
+      'SEO Keywords': 'Designer Everyday Carry',
+      'Key Features': 'Zip Top Interior Pockets',
+      'Product Style': 'Signature Pebble Leather',
+      'Product Type': 'Tote Bag',
+      'Item Type': 'Handbag',
+      'Model / Series': 'Willow',
+      'Material': 'Genuine Leather',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Excellent',
+      'Size word with Size': 'One Size',
+      'Size': 'OS'
+    }
+  },
+  {
+    id: 'jewelry',
+    name: "Women's Sterling Silver Necklace",
+    badge: "Jewelry",
+    data: {
+      'Brand': 'Pandora',
+      'Gender / Department': 'Womens',
+      'Gender': 'Womens',
+      'Color': 'Silver',
+      'SEO Keywords': 'Dainty Everyday Gift',
+      'Key Features': 'Adjustable Chain Pendant',
+      'Product Style': 'Dainty Pendant',
+      'Product Type': 'Necklace',
+      'Item Type': 'Pendant Necklace',
+      'Model / Series': 'Moments',
+      'Material': 'Sterling Silver',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Like New',
+      'Size word with Size': 'One Size',
+      'Size': 'OS'
+    }
+  },
+  {
+    id: 'boots',
+    name: "Women's Ankle Boots",
+    badge: "Boots",
+    data: {
+      'Brand': 'Steve Madden',
+      'Gender / Department': 'Womens',
+      'Gender': 'Womens',
+      'Color': 'Black',
+      'SEO Keywords': 'Fall Winter Chic',
+      'Key Features': 'Block Heel Side Zip',
+      'Product Style': 'Western Ankle Bootie',
+      'Product Type': 'Ankle Boots',
+      'Item Type': 'Booties',
+      'Model / Series': 'Rebel',
+      'Material': 'Faux Leather',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Good',
+      'Size word with Size': 'Size 8',
+      'Size': '8'
+    }
+  },
+  {
+    id: 'kids',
+    name: "Boys Graphic T-Shirt",
+    badge: "Kids Clothing",
+    data: {
+      'Brand': 'Carter’s',
+      'Gender / Department': 'Boys',
+      'Gender': 'Boys',
+      'Color': 'Blue',
+      'SEO Keywords': 'Everyday Playwear',
+      'Key Features': 'Crew Neck Short Sleeve',
+      'Product Style': 'Dinosaur Graphic',
+      'Product Type': 'T-Shirt',
+      'Item Type': 'Graphic Tee',
+      'Model / Series': 'Everyday',
+      'Material': 'Cotton',
+      'Pattern': 'Graphic Print',
+      'Condition': 'Pre-Owned Good',
+      'Size word with Size': 'Size 5T',
+      'Size': '5T'
+    }
+  },
+  {
+    id: 'blazer',
+    name: "Men's Blazer",
+    badge: "Suits / Blazers",
+    data: {
+      'Brand': 'Calvin Klein',
+      'Gender / Department': 'Mens',
+      'Gender': 'Mens',
+      'Color': 'Navy Blue',
+      'SEO Keywords': 'Business Formal Office',
+      'Key Features': 'Two Button Notch Lapel',
+      'Product Style': 'Slim Fit Suit Jacket',
+      'Product Type': 'Blazer',
+      'Item Type': 'Suit Jacket',
+      'Model / Series': 'Slim Fit',
+      'Material': 'Wool Blend',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Excellent',
+      'Size word with Size': 'Size 40R',
+      'Size': '40R'
+    }
+  },
+  {
+    id: 'skirt',
+    name: "Women's Pleated Skirt",
+    badge: "Skirts",
+    data: {
+      'Brand': 'Zara',
+      'Gender / Department': 'Womens',
+      'Gender': 'Womens',
+      'Color': 'Olive Green',
+      'SEO Keywords': 'Office Casual Flowy',
+      'Key Features': 'Elastic Waist Midi Length',
+      'Product Style': 'Pleated Midi Skirt',
+      'Product Type': 'Skirt',
+      'Item Type': 'Midi Skirt',
+      'Model / Series': 'Basic',
+      'Material': 'Polyester',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Like New',
+      'Size word with Size': 'Size M',
+      'Size': 'M'
+    }
+  },
+  {
+    id: 'swimwear',
+    name: "Women's One Piece Swimsuit",
+    badge: "Swimwear",
+    data: {
+      'Brand': 'Speedo',
+      'Gender / Department': 'Womens',
+      'Gender': 'Womens',
+      'Color': 'Black',
+      'SEO Keywords': 'Athletic Pool Beach',
+      'Key Features': 'Racerback Chlorine Resistant',
+      'Product Style': 'Athletic One Piece',
+      'Product Type': 'Swimsuit',
+      'Item Type': 'One Piece',
+      'Model / Series': 'Endurance',
+      'Material': 'Nylon Spandex',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Good',
+      'Size word with Size': 'Size 10',
+      'Size': '10'
+    }
+  },
+  {
+    id: 'belt',
+    name: "Men's Leather Belt",
+    badge: "Accessories / Belts",
+    data: {
+      'Brand': 'Fossil',
+      'Gender / Department': 'Mens',
+      'Gender': 'Mens',
+      'Color': 'Brown',
+      'SEO Keywords': 'Classic Everyday Casual',
+      'Key Features': 'Reversible Buckle',
+      'Product Style': 'Reversible Leather Belt',
+      'Product Type': 'Belt',
+      'Item Type': 'Leather Belt',
+      'Model / Series': 'Classic',
+      'Material': 'Genuine Leather',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Good',
+      'Size word with Size': 'Size 34',
+      'Size': '34'
+    }
+  },
+  {
+    id: 'watch',
+    name: "Men's Chronograph Watch",
+    badge: "Watches",
+    data: {
+      'Brand': 'Fossil',
+      'Gender / Department': 'Mens',
+      'Gender': 'Mens',
+      'Color': 'Silver',
+      'SEO Keywords': 'Classic Gift Formal',
+      'Key Features': 'Stainless Steel Chronograph',
+      'Product Style': 'Classic Chronograph',
+      'Product Type': 'Watch',
+      'Item Type': 'Wrist Watch',
+      'Model / Series': 'Grant',
+      'Material': 'Stainless Steel',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Excellent',
+      'Size word with Size': 'One Size',
+      'Size': 'OS'
+    }
+  },
+  {
+    id: 'sweatpants',
+    name: "Men's Sweatpants",
+    badge: "Loungewear",
+    data: {
+      'Brand': 'Nike',
+      'Gender / Department': 'Mens',
+      'Gender': 'Mens',
+      'Color': 'Gray',
+      'SEO Keywords': 'Comfy Loungewear Casual',
+      'Key Features': 'Elastic Waist Drawstring',
+      'Product Style': 'Tapered Jogger',
+      'Product Type': 'Sweatpants',
+      'Item Type': 'Joggers',
+      'Model / Series': 'Club Fleece',
+      'Material': 'Cotton Blend Fleece',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Good',
+      'Size word with Size': 'Size L',
+      'Size': 'L'
+    }
   }
 ];
 
@@ -881,50 +1189,32 @@ const Rules = () => {
                   </span>
                 </div>
 
-                {/* Sample Product Switcher */}
-                <div className="flex items-center flex-wrap gap-1.5 bg-slate-50 p-1 rounded-xl border border-slate-200">
-                  <span className="text-[10px] font-bold text-slate-400 px-2 uppercase">Sample:</span>
-                  {SAMPLE_PRODUCTS.map((prod, idx) => (
-                    <button
-                      key={prod.id}
-                      type="button"
-                      onClick={() => setSelectedSampleIndex(idx)}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
-                        selectedSampleIndex === idx
-                          ? 'bg-indigo-600 text-white shadow-sm'
-                          : 'text-slate-500 hover:text-slate-800 hover:bg-white'
-                      }`}
-                    >
-                      {prod.badge}
-                    </button>
-                  ))}
+                {/* Sample Product Switcher - searchable dropdown over common resale categories */}
+                <div className="flex items-center gap-2 w-full sm:w-64">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase shrink-0">Sample:</span>
+                  <SearchableDropdown
+                    value={SAMPLE_PRODUCTS[selectedSampleIndex]?.id}
+                    onSelect={(id) => {
+                      const idx = SAMPLE_PRODUCTS.findIndex(p => p.id === id);
+                      if (idx >= 0) setSelectedSampleIndex(idx);
+                    }}
+                    options={SAMPLE_PRODUCTS.map(p => ({ id: p.id, label: p.badge }))}
+                    placeholder="Select a category..."
+                  />
                 </div>
               </div>
 
-              {/* Main Simulated Title Output */}
+              {/* Main Simulated Title Output - plain text, exactly as it would appear as a real
+                  eBay/Poshmark title. The field/value breakdown lives in the Active Sequence chips
+                  below instead of repeating here. */}
               <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 relative group">
                 {titleSequence.length === 0 ? (
                   <div className="py-4 text-center text-slate-400 text-sm font-medium italic">
                     Select attributes below to generate the live example title...
                   </div>
                 ) : (
-                  <div className="space-y-3">
-                    <div className="text-base sm:text-lg font-bold text-slate-800 tracking-tight leading-relaxed select-all">
-                      {simulatedTitle}
-                    </div>
-
-                    {/* Token Breakdown Pills */}
-                    <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-200">
-                      {previewTokens.map((t, idx) => (
-                        <span
-                          key={idx}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold text-slate-600"
-                        >
-                          <span className="text-slate-400 text-[10px] uppercase font-bold">{t.field}:</span>
-                          <span className="text-indigo-600 font-bold">{t.value}</span>
-                        </span>
-                      ))}
-                    </div>
+                  <div className="text-base sm:text-lg font-bold text-slate-800 tracking-tight leading-relaxed select-all">
+                    {simulatedTitle}
                   </div>
                 )}
 
@@ -1009,7 +1299,12 @@ const Rules = () => {
                           <span className="w-4.5 h-4.5 rounded-full bg-slate-100 text-slate-500 text-[9px] font-black flex items-center justify-center shrink-0">
                             {idx + 1}
                           </span>
-                          <span className="text-xs font-black text-slate-700 whitespace-nowrap">{field}</span>
+                          <span className="text-xs font-black text-slate-700 whitespace-nowrap">
+                            {field}
+                            {previewTokens[idx]?.value && (
+                              <span className="text-indigo-600 font-bold">: {previewTokens[idx].value}</span>
+                            )}
+                          </span>
                           <button
                             type="button"
                             onClick={() => removeFieldFromSequence(field)}
