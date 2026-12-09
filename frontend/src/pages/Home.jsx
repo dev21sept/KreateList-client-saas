@@ -81,7 +81,7 @@ const ProductStoryScroll = () => {
     <section
       ref={containerRef}
       className="relative bg-slate-950"
-      style={{ height: `${Math.max(2, productStoryScenes.length) * 100}vh` }}
+      style={{ height: `${Math.max(1.3, productStoryScenes.length) * 85}vh` }}
     >
       <div className="sticky top-0 h-screen flex items-center overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center w-full">
@@ -895,6 +895,8 @@ const Home = () => {
         </div>
       </section>
 
+      <ProductStoryScroll />
+
       {/* 1b. WHY CHOOSE ELISTER */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div {...fadeUp(0)} className="text-center max-w-3xl mx-auto space-y-3 mb-10">
@@ -946,8 +948,6 @@ const Home = () => {
           ))}
         </motion.div>
       </section>
-
-      <ProductStoryScroll />
 
       <WaveDivider />
 
