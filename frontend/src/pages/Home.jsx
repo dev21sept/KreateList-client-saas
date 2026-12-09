@@ -498,7 +498,7 @@ const Home = () => {
     <div className="pt-20 space-y-24 bg-white text-slate-800 selection:bg-indigo-500 selection:text-white">
       
       {/* 1. HERO SECTION WITH INTERACTIVE SLIDER */}
-      <section ref={heroRef} className="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24">
+      <section ref={heroRef} className="relative overflow-hidden min-h-[560px] lg:min-h-[640px] flex items-center pt-8 pb-16 lg:pt-14 lg:pb-24">
         {/* FULL-BLEED CINEMATIC VIDEO BACKGROUND - covers the entire hero (desktop width/height),
             not a boxed element. First 2 seconds autoplay on load; the rest is scroll-scrubbed via
             the useScroll/useMotionValueEvent effect below. A gradient overlay keeps the left/right
@@ -666,11 +666,15 @@ const Home = () => {
               </form>
             </motion.div>
           </div>
+        </div>
+      </section>
 
-          {/* INTERACTIVE HERO SLIDER - wrapped in its own gradient panel so it visually reads as a
-              distinct block from the plain hero text above it, instead of blending into it. */}
+      {/* 1c. INTERACTIVE PRODUCT DEMO - its own section (not inside the hero's video
+          background), wrapped in its own gradient panel so it reads as a distinct block. */}
+      <section className="relative py-10 lg:py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
-            className="mt-14 rounded-[2.5rem] p-5 sm:p-8 lg:p-10 border border-[#8DB9F0]/15"
+            className="rounded-[2.5rem] p-5 sm:p-8 lg:p-10 border border-[#8DB9F0]/15"
             style={{ background: 'linear-gradient(135deg, #EFF4FD 0%, #E9E8F8 55%, #DCE6F7 100%)' }}
           >
           <div
