@@ -499,6 +499,22 @@ const Home = () => {
       
       {/* 1. HERO SECTION WITH INTERACTIVE SLIDER */}
       <section ref={heroRef} className="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24">
+        {/* FULL-BLEED CINEMATIC VIDEO BACKGROUND - covers the entire hero (desktop width/height),
+            not a boxed element. First 2 seconds autoplay on load; the rest is scroll-scrubbed via
+            the useScroll/useMotionValueEvent effect below. A gradient overlay keeps the left/right
+            hero copy readable on top of it. */}
+        <div className="absolute inset-0 -z-20">
+          <video
+            ref={heroVideoRef}
+            src="/videos/scene1-discover.mp4"
+            muted
+            playsInline
+            preload="auto"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/60 to-white/90"></div>
+        </div>
+
         {/* Ambient Gradient Backgrounds - premium palette: powder blue, light blue, lavender white */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 pointer-events-none">
           <div className="absolute top-[-8%] left-[-10%] w-[55%] h-[55%] bg-[#8DB9F0]/45 blur-[120px] rounded-full"></div>
@@ -550,10 +566,11 @@ const Home = () => {
         <div className="hidden lg:block absolute bottom-[10%] left-[55%] w-20 h-20 rounded-[40%_60%_60%_40%/50%_60%_40%_50%] bg-[#4a73c2]/25 rotate-45 -z-10 pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Hero Header - 3 columns: copy on the left, cinematic video centered, lead-capture
-              form on the right. Left/right columns stay hidden until the center video's 2-second
-              auto-intro finishes, then fade in together (gated by heroIntroDone). */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr_1fr] gap-8 lg:gap-6 items-center">
+          {/* Hero Header - copy on the left, lead-capture form on the right, both overlaid on the
+              full-bleed cinematic video background (see the video block right after this section's
+              opening tag). Both columns stay hidden until the video's 2-second auto-intro finishes,
+              then fade in together (gated by heroIntroDone). */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
             <motion.div
               initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
               animate={reduceMotion || heroIntroDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
@@ -634,20 +651,6 @@ const Home = () => {
                 <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-500" /> 24/7 Sold Protection</span>
               </div>
             </motion.div>
-
-            {/* CENTER: cinematic hero video - always visible, plays automatically. First 2 seconds
-                play on load; once heroIntroDone flips, the remaining duration is tied to scroll
-                position via the useScroll/useMotionValueEvent effect below. */}
-            <div className="relative rounded-[2rem] overflow-hidden border border-[#8DB9F0]/25 shadow-2xl shadow-[#8DB9F0]/20 bg-slate-100 aspect-[3/4] lg:aspect-auto lg:h-[420px] order-first lg:order-none">
-              <video
-                ref={heroVideoRef}
-                src="/videos/scene1-discover.mp4"
-                muted
-                playsInline
-                preload="auto"
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-            </div>
 
             {/* Lead-capture card */}
             <motion.div
