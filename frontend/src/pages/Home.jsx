@@ -503,7 +503,7 @@ const Home = () => {
             not a boxed element. First 2 seconds autoplay on load; the rest is scroll-scrubbed via
             the useScroll/useMotionValueEvent effect below. A gradient overlay keeps the left/right
             hero copy readable on top of it. */}
-        <div className="absolute inset-0 -z-20">
+        <div className="absolute inset-0">
           <video
             ref={heroVideoRef}
             src="/videos/scene1-discover.mp4"
@@ -512,60 +512,12 @@ const Home = () => {
             preload="auto"
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/60 to-white/90"></div>
+          {/* Just enough of a dark-to-light wash at the very bottom for the hero copy/form to
+              stay readable - not a wash over the whole frame, which hid the video entirely before. */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-white/90"></div>
         </div>
 
-        {/* Ambient Gradient Backgrounds - premium palette: powder blue, light blue, lavender white */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 pointer-events-none">
-          <div className="absolute top-[-8%] left-[-10%] w-[55%] h-[55%] bg-[#8DB9F0]/45 blur-[120px] rounded-full"></div>
-          <div className="absolute top-[5%] right-[-14%] w-[48%] h-[48%] bg-[#BFD9F7]/60 blur-[120px] rounded-full"></div>
-          <div className="absolute bottom-[-15%] left-[10%] w-[42%] h-[42%] bg-[#E9E8F8]/90 blur-[110px] rounded-full"></div>
-          {/* Dot-grid texture for subtle depth instead of a flat empty white area */}
-          <svg className="absolute inset-0 w-full h-full opacity-[0.35]" aria-hidden="true">
-            <defs>
-              <pattern id="heroDots" x="0" y="0" width="26" height="26" patternUnits="userSpaceOnUse">
-                <circle cx="2" cy="2" r="1.6" fill="#8DB9F0" />
-              </pattern>
-              <radialGradient id="heroDotsFade" cx="50%" cy="20%" r="75%">
-                <stop offset="0%" stopColor="white" stopOpacity="0" />
-                <stop offset="100%" stopColor="white" stopOpacity="1" />
-              </radialGradient>
-              <mask id="heroDotsMask">
-                <rect width="100%" height="100%" fill="url(#heroDots)" />
-                <rect width="100%" height="100%" fill="url(#heroDotsFade)" />
-              </mask>
-            </defs>
-            <rect width="100%" height="100%" fill="#8DB9F0" mask="url(#heroDotsMask)" />
-          </svg>
-
-        </div>
-
-        {/* Organic wavy band behind the hero content, like nifty.ai's hero background treatment -
-            a solid filled shape (not a faint stroke) so it reads clearly against the white page. */}
-        <svg
-          className="hidden lg:block absolute top-[4%] left-[36%] w-[60%] h-[420px] -z-10 pointer-events-none"
-          viewBox="0 0 700 420"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M0,90 C120,10 220,150 350,90 C480,30 580,110 700,50 L700,180 C580,240 480,160 350,220 C220,280 120,140 0,220 Z"
-            fill="url(#heroWaveFill)"
-          />
-          <defs>
-            <linearGradient id="heroWaveFill" x1="0" y1="0" x2="700" y2="0">
-              <stop offset="0%" stopColor="#8DB9F0" />
-              <stop offset="55%" stopColor="#BFD9F7" />
-              <stop offset="100%" stopColor="#E9E8F8" />
-            </linearGradient>
-          </defs>
-        </svg>
-
-        {/* Leaf-like soft accent shapes */}
-        <div className="hidden lg:block absolute top-[3%] left-[33%] w-28 h-28 rounded-[60%_40%_30%_70%/60%_30%_70%_40%] bg-[#8DB9F0]/60 rotate-12 -z-10 pointer-events-none"></div>
-        <div className="hidden lg:block absolute bottom-[10%] left-[55%] w-20 h-20 rounded-[40%_60%_60%_40%/50%_60%_40%_50%] bg-[#4a73c2]/25 rotate-45 -z-10 pointer-events-none"></div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Hero Header - copy on the left, lead-capture form on the right, both overlaid on the
               full-bleed cinematic video background (see the video block right after this section's
               opening tag). Both columns stay hidden until the video's 2-second auto-intro finishes,
