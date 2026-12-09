@@ -527,7 +527,7 @@ const Home = () => {
               initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
               animate={reduceMotion || heroIntroDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
               transition={{ duration: reduceMotion ? 0 : 0.5 }}
-              className="text-center lg:text-left space-y-4"
+              className="text-center lg:text-left space-y-4 bg-white/85 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-xl shadow-black/5"
             >
               <motion.div
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#E9E8F8]/70 border border-[#8DB9F0]/40 text-[#3d4f7a] shadow-sm"
