@@ -1,6 +1,6 @@
 import PlatformLogo from '../components/PlatformLogo';
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useState, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 import {
   Zap,
   Shield,
@@ -32,6 +32,127 @@ import {
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import CountUp from '../components/CountUp';
+
+// Scroll-driven product story: each scene's video is tied directly to scroll position inside
+// this pinned section - scrolling down advances the clip frame-by-frame, scrolling up reverses
+// it. More scenes get appended here as their clips are generated.
+const productStoryScenes = [
+  {
+    id: 'discover',
+    video: '/videos/scene1-discover.mp4',
+    eyebrow: 'Step 1 - Discover',
+    title: 'Find an item worth reselling',
+    description: 'Source from thrift racks, garage sales or clearance bins - any item you can photograph, eLister can help you list.'
+  }
+];
+
+const ProductStoryScroll = () => {
+  const containerRef = useRef(null);
+  const videoRefs = useRef([]);
+  const [readyMask, setReadyMask] = useState(() => productStoryScenes.map(() => false));
+  const [activeScene, setActiveScene] = useState(0);
+  const [sceneProgress, setSceneProgress] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end']
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    const sceneCount = productStoryScenes.length;
+    const raw = Math.min(sceneCount - 0.0001, Math.max(0, latest * sceneCount));
+    const idx = Math.min(sceneCount - 1, Math.floor(raw));
+    const progress = Math.min(1, Math.max(0, raw - idx));
+
+    setActiveScene(idx);
+    setSceneProgress(progress);
+
+    const activeVideo = videoRefs.current[idx];
+    // Only scrub once the browser has actually loaded this clip's metadata (duration) -
+    // otherwise setting currentTime silently no-ops and the video looks frozen/invisible
+    // on the very first scroll, which is exactly the bug this guards against.
+    if (activeVideo && readyMask[idx] && activeVideo.duration && !prefersReducedMotion) {
+      activeVideo.currentTime = Math.min(activeVideo.duration - 0.05, progress * activeVideo.duration);
+    }
+  });
+
+  return (
+    <section
+      ref={containerRef}
+      className="relative bg-slate-950"
+      style={{ height: `${Math.max(2, productStoryScenes.length) * 100}vh` }}
+    >
+      <div className="sticky top-0 h-screen flex items-center overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center w-full">
+          <div className="relative rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl bg-slate-900 aspect-video">
+            {productStoryScenes.map((scene, idx) => (
+              <video
+                key={scene.id}
+                ref={(el) => (videoRefs.current[idx] = el)}
+                src={scene.video}
+                muted
+                playsInline
+                preload="auto"
+                onLoadedMetadata={() => {
+                  setReadyMask((prev) => {
+                    const next = [...prev];
+                    next[idx] = true;
+                    return next;
+                  });
+                }}
+                className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
+                style={{ opacity: idx === activeScene ? 1 : 0 }}
+              />
+            ))}
+            {!readyMask[activeScene] && (
+              <div className="absolute inset-0 flex items-center justify-center text-white/60 text-sm">
+                Loading...
+              </div>
+            )}
+          </div>
+
+          <div className="space-y-4">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={productStoryScenes[activeScene].id}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.3 }}
+              >
+                <span className="text-xs font-bold text-[#BFD9F7] uppercase tracking-wider bg-white/10 px-3 py-1 rounded-full">
+                  {productStoryScenes[activeScene].eyebrow}
+                </span>
+                <h3 className="mt-4 text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                  {productStoryScenes[activeScene].title}
+                </h3>
+                <p className="mt-3 text-lg text-slate-300">
+                  {productStoryScenes[activeScene].description}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+
+            <p className="text-xs text-slate-400 pt-2">Keep scrolling to see the next step &darr;</p>
+
+            <div className="flex gap-2 pt-4">
+              {productStoryScenes.map((scene, idx) => (
+                <div key={scene.id} className="h-1.5 flex-1 rounded-full bg-white/10 overflow-hidden">
+                  <div
+                    className="h-full bg-gradient-to-r from-[#4a73c2] to-[#8DB9F0]"
+                    style={{
+                      width: idx < activeScene ? '100%' : idx === activeScene ? `${sceneProgress * 100}%` : '0%'
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 const Home = () => {
   const [searchParams] = useSearchParams();
@@ -663,27 +784,6 @@ const Home = () => {
             </motion.div>
           </div>
 
-          {/* HERO PRODUCT-STORY VIDEO - plays automatically as soon as the page loads (muted
-              loop), no scroll interaction required. */}
-          <motion.div
-            initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.5, delay: 0.35 }}
-            className="mt-14 relative rounded-[2rem] overflow-hidden border border-[#8DB9F0]/20 shadow-2xl shadow-[#8DB9F0]/15 max-w-5xl mx-auto aspect-video bg-slate-900"
-          >
-            <video
-              src="/videos/scene1-discover.mp4"
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-5 sm:p-6">
-              <p className="text-white font-semibold text-sm sm:text-base">Find an item worth reselling - eLister takes it from here.</p>
-            </div>
-          </motion.div>
-
           {/* INTERACTIVE HERO SLIDER - wrapped in its own gradient panel so it visually reads as a
               distinct block from the plain hero text above it, instead of blending into it. */}
           <div
@@ -846,6 +946,8 @@ const Home = () => {
           ))}
         </motion.div>
       </section>
+
+      <ProductStoryScroll />
 
       <WaveDivider />
 
