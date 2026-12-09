@@ -33,127 +33,6 @@ import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import CountUp from '../components/CountUp';
 
-// Scroll-driven product story: each scene's video is tied directly to scroll position inside
-// this pinned section - scrolling down advances the clip frame-by-frame, scrolling up reverses
-// it. More scenes get appended here as their clips are generated.
-const productStoryScenes = [
-  {
-    id: 'discover',
-    video: '/videos/scene1-discover.mp4',
-    eyebrow: 'Step 1 - Discover',
-    title: 'Find an item worth reselling',
-    description: 'Source from thrift racks, garage sales or clearance bins - any item you can photograph, eLister can help you list.'
-  }
-];
-
-const ProductStoryScroll = () => {
-  const containerRef = useRef(null);
-  const videoRefs = useRef([]);
-  const [readyMask, setReadyMask] = useState(() => productStoryScenes.map(() => false));
-  const [activeScene, setActiveScene] = useState(0);
-  const [sceneProgress, setSceneProgress] = useState(0);
-  const prefersReducedMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end']
-  });
-
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    const sceneCount = productStoryScenes.length;
-    const raw = Math.min(sceneCount - 0.0001, Math.max(0, latest * sceneCount));
-    const idx = Math.min(sceneCount - 1, Math.floor(raw));
-    const progress = Math.min(1, Math.max(0, raw - idx));
-
-    setActiveScene(idx);
-    setSceneProgress(progress);
-
-    const activeVideo = videoRefs.current[idx];
-    // Only scrub once the browser has actually loaded this clip's metadata (duration) -
-    // otherwise setting currentTime silently no-ops and the video looks frozen/invisible
-    // on the very first scroll, which is exactly the bug this guards against.
-    if (activeVideo && readyMask[idx] && activeVideo.duration && !prefersReducedMotion) {
-      activeVideo.currentTime = Math.min(activeVideo.duration - 0.05, progress * activeVideo.duration);
-    }
-  });
-
-  return (
-    <section
-      ref={containerRef}
-      className="relative bg-slate-950"
-      style={{ height: `${Math.max(1.3, productStoryScenes.length) * 85}vh` }}
-    >
-      <div className="sticky top-0 h-screen flex items-center overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center w-full">
-          <div className="relative rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl bg-slate-900 aspect-video">
-            {productStoryScenes.map((scene, idx) => (
-              <video
-                key={scene.id}
-                ref={(el) => (videoRefs.current[idx] = el)}
-                src={scene.video}
-                muted
-                playsInline
-                preload="auto"
-                onLoadedMetadata={() => {
-                  setReadyMask((prev) => {
-                    const next = [...prev];
-                    next[idx] = true;
-                    return next;
-                  });
-                }}
-                className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
-                style={{ opacity: idx === activeScene ? 1 : 0 }}
-              />
-            ))}
-            {!readyMask[activeScene] && (
-              <div className="absolute inset-0 flex items-center justify-center text-white/60 text-sm">
-                Loading...
-              </div>
-            )}
-          </div>
-
-          <div className="space-y-4">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={productStoryScenes[activeScene].id}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.3 }}
-              >
-                <span className="text-xs font-bold text-[#BFD9F7] uppercase tracking-wider bg-white/10 px-3 py-1 rounded-full">
-                  {productStoryScenes[activeScene].eyebrow}
-                </span>
-                <h3 className="mt-4 text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-                  {productStoryScenes[activeScene].title}
-                </h3>
-                <p className="mt-3 text-lg text-slate-300">
-                  {productStoryScenes[activeScene].description}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-
-            <p className="text-xs text-slate-400 pt-2">Keep scrolling to see the next step &darr;</p>
-
-            <div className="flex gap-2 pt-4">
-              {productStoryScenes.map((scene, idx) => (
-                <div key={scene.id} className="h-1.5 flex-1 rounded-full bg-white/10 overflow-hidden">
-                  <div
-                    className="h-full bg-gradient-to-r from-[#4a73c2] to-[#8DB9F0]"
-                    style={{
-                      width: idx < activeScene ? '100%' : idx === activeScene ? `${sceneProgress * 100}%` : '0%'
-                    }}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
 const Home = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -173,6 +52,40 @@ const Home = () => {
     if (heroEmail.trim()) params.set('email', heroEmail.trim());
     navigate(`/register${params.toString() ? `?${params.toString()}` : ''}`);
   };
+
+  // Hero cinematic video: plays its first 2s automatically on load, then the rest of its
+  // duration is scrubbed by scroll position once heroIntroDone flips true.
+  const heroRef = useRef(null);
+  const heroVideoRef = useRef(null);
+  const [heroIntroDone, setHeroIntroDone] = useState(false);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+    const handleTimeUpdate = () => {
+      if (!heroIntroDone && video.currentTime >= 2) {
+        video.pause();
+        setHeroIntroDone(true);
+      }
+    };
+    video.addEventListener('timeupdate', handleTimeUpdate);
+    const playPromise = video.play();
+    if (playPromise?.catch) playPromise.catch(() => {});
+    return () => video.removeEventListener('timeupdate', handleTimeUpdate);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const { scrollYProgress: heroScrollProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start']
+  });
+
+  useMotionValueEvent(heroScrollProgress, 'change', (latest) => {
+    const video = heroVideoRef.current;
+    if (!video || !heroIntroDone || !video.duration || reduceMotion) return;
+    const progress = Math.min(1, Math.max(0, latest));
+    video.currentTime = 2 + progress * (video.duration - 2);
+  });
 
   // Platform showcase: selected platform for the left-list / right-panel layout
   const [selectedPlatformIdx, setSelectedPlatformIdx] = useState(0);
@@ -585,7 +498,7 @@ const Home = () => {
     <div className="pt-20 space-y-24 bg-white text-slate-800 selection:bg-indigo-500 selection:text-white">
       
       {/* 1. HERO SECTION WITH INTERACTIVE SLIDER */}
-      <section className="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24">
+      <section ref={heroRef} className="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24">
         {/* Ambient Gradient Backgrounds - premium palette: powder blue, light blue, lavender white */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 pointer-events-none">
           <div className="absolute top-[-8%] left-[-10%] w-[55%] h-[55%] bg-[#8DB9F0]/45 blur-[120px] rounded-full"></div>
@@ -637,13 +550,17 @@ const Home = () => {
         <div className="hidden lg:block absolute bottom-[10%] left-[55%] w-20 h-20 rounded-[40%_60%_60%_40%/50%_60%_40%_50%] bg-[#4a73c2]/25 rotate-45 -z-10 pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Hero Header - split: copy on the left, lead-capture form on the right */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-10 items-center">
-            <div className="text-center lg:text-left space-y-5">
+          {/* Hero Header - 3 columns: copy on the left, cinematic video centered, lead-capture
+              form on the right. Left/right columns stay hidden until the center video's 2-second
+              auto-intro finishes, then fade in together (gated by heroIntroDone). */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr_1fr] gap-8 lg:gap-6 items-center">
+            <motion.div
+              initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
+              animate={reduceMotion || heroIntroDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
+              transition={{ duration: reduceMotion ? 0 : 0.5 }}
+              className="text-center lg:text-left space-y-4"
+            >
               <motion.div
-                initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: reduceMotion ? 0 : 0.4 }}
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#E9E8F8]/70 border border-[#8DB9F0]/40 text-[#3d4f7a] shadow-sm"
               >
                 <Sparkles className="w-4 h-4 text-[#4a73c2] animate-pulse" />
@@ -651,10 +568,7 @@ const Home = () => {
               </motion.div>
 
               <motion.h1
-                initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: reduceMotion ? 0 : 0.5, delay: 0.1 }}
-                className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-slate-900 tracking-tight leading-[1.1]"
+                className="text-2xl sm:text-3xl lg:text-[2.1rem] font-extrabold text-slate-900 tracking-tight leading-[1.15]"
               >
                 Sell Smarter. Grow Faster.<br />
                 <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#4a73c2] to-[#8DB9F0]">
@@ -666,7 +580,7 @@ const Home = () => {
                 initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: reduceMotion ? 0 : 0.5, delay: 0.2 }}
-                className="text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed"
+                className="text-base text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed"
               >
                 eLister is your AI-powered reselling assistant. Create professional, SEO-optimized listings in seconds with Vision AI, cross-list across platforms, manage inventory from one dashboard, and auto-delist items the instant they sell.
               </motion.p>
@@ -719,13 +633,27 @@ const Home = () => {
                 <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-500" /> Free 10 AI listings</span>
                 <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-500" /> 24/7 Sold Protection</span>
               </div>
+            </motion.div>
+
+            {/* CENTER: cinematic hero video - always visible, plays automatically. First 2 seconds
+                play on load; once heroIntroDone flips, the remaining duration is tied to scroll
+                position via the useScroll/useMotionValueEvent effect below. */}
+            <div className="relative rounded-[2rem] overflow-hidden border border-[#8DB9F0]/25 shadow-2xl shadow-[#8DB9F0]/20 bg-slate-100 aspect-[3/4] lg:aspect-auto lg:h-[420px] order-first lg:order-none">
+              <video
+                ref={heroVideoRef}
+                src="/videos/scene1-discover.mp4"
+                muted
+                playsInline
+                preload="auto"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
             </div>
 
             {/* Lead-capture card */}
             <motion.div
               initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.5, delay: 0.2 }}
+              animate={reduceMotion || heroIntroDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+              transition={{ duration: reduceMotion ? 0 : 0.5 }}
               className="relative"
             >
               <div className="absolute -inset-3 bg-gradient-to-br from-[#8DB9F0]/30 to-[#E9E8F8]/40 rounded-[2rem] blur-xl -z-10"></div>
@@ -740,7 +668,7 @@ const Home = () => {
 
               <form
                 onSubmit={handleHeroFormSubmit}
-                className="bg-white/90 backdrop-blur-xl border border-white shadow-2xl shadow-[#8DB9F0]/20 rounded-3xl p-7 sm:p-9 space-y-5 max-w-md mx-auto lg:mx-0 lg:ml-auto"
+                className="bg-white/90 backdrop-blur-xl border border-white shadow-2xl shadow-[#8DB9F0]/20 rounded-3xl p-5 sm:p-6 space-y-4 max-w-sm mx-auto lg:mx-0 lg:ml-auto"
               >
                 <div className="space-y-1">
                   <h3 className="text-xl font-bold text-slate-900">Start selling smarter today</h3>
@@ -894,8 +822,6 @@ const Home = () => {
           </div>
         </div>
       </section>
-
-      <ProductStoryScroll />
 
       {/* 1b. WHY CHOOSE ELISTER */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

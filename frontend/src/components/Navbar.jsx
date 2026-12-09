@@ -10,6 +10,21 @@ const Navbar = () => {
   const location = useLocation();
   const reduceMotion = useReducedMotion();
 
+  // On the home page, the nav waits for the hero video's 2-second auto-intro to finish, then
+  // fades in together with the hero's left/right content. Every other page shows it immediately.
+  const isHome = location.pathname === '/';
+  const [navRevealed, setNavRevealed] = useState(!isHome || reduceMotion);
+
+  useEffect(() => {
+    if (!isHome || reduceMotion) {
+      setNavRevealed(true);
+      return;
+    }
+    setNavRevealed(false);
+    const timer = setTimeout(() => setNavRevealed(true), 2000);
+    return () => clearTimeout(timer);
+  }, [isHome, reduceMotion]);
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -26,7 +41,10 @@ const Navbar = () => {
   ];
 
   return (
-    <nav
+    <motion.nav
+      initial={isHome && !reduceMotion ? { opacity: 0, y: -16 } : { opacity: 1, y: 0 }}
+      animate={navRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: -16 }}
+      transition={{ duration: reduceMotion ? 0 : 0.5 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
           ? 'bg-white/80 backdrop-blur-lg shadow-sm py-3'
@@ -139,7 +157,7 @@ const Navbar = () => {
           </div>
         </motion.div>
       )}
-    </nav>
+    </motion.nav>
   );
 };
 
