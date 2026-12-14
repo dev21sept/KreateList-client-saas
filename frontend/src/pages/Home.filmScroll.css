@@ -19,8 +19,7 @@ body.sj-page{background:var(--ink);overflow-x:clip}
 .sj-shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(4,6,26,.5),transparent 15%)}
 
 .sj-bar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:40;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--v2))}
-.sj-top{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:26px;padding:16px 30px;opacity:0;transform:translateY(-18px);background:transparent;transition:opacity .8s ease,transform .8s ease,background .3s ease,box-shadow .3s ease}
-.sj-root.sj-loaded .sj-top{opacity:1;transform:translateY(0)}
+.sj-top{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:26px;padding:16px 30px;background:transparent;transition:background .3s ease,box-shadow .3s ease}
 .sj-scrolled .sj-top{background:#fff;box-shadow:0 2px 16px rgba(16,24,64,.08)}
 .sj-brand{display:flex;align-items:center;text-decoration:none;margin-right:auto;background:rgba(255,255,255,.92);border-radius:14px;padding:6px 12px;box-shadow:0 6px 20px rgba(0,0,0,.12);transition:background .3s ease,box-shadow .3s ease,padding .3s ease}
 .sj-brand img{height:34px;display:block}
