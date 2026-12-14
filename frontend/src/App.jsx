@@ -161,9 +161,13 @@ const App = () => {
         <AnimatePresence mode="wait">
           <Suspense fallback={<div className="min-h-screen bg-slate-50" aria-busy="true" />}>
           <Routes>
+          {/* Home is a fully self-contained landing page (its own nav + footer, matching the
+              scroll-film design), so it's not nested under MainLayout - every other public page
+              keeps the shared Navbar/Footer exactly as before. */}
+          <Route path="/" element={<Home />} />
+
           {/* Public Routes */}
           <Route element={<MainLayout />}>
-            <Route path="/" element={<Home />} />
             <Route path="/features" element={<Features />} />
             <Route path="/pricing" element={<PricingPage />} />
             <Route path="/testimonials" element={<Testimonials />} />
