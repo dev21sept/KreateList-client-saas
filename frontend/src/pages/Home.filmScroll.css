@@ -60,7 +60,25 @@ body.sj-page{background:var(--ink);overflow-x:clip}
 .sj-rail button i{width:3px;height:20px;border-radius:2px;background:rgba(255,255,255,.4);transition:all .3s;display:block}
 .sj-rail button:hover span,.sj-rail button:focus-visible span{opacity:1;transform:none}
 .sj-rail button.sj-on i{background:#fff;height:32px}
-@media (max-width:860px){.sj-col{font-size:9vh}.sj-portrait .sj-col{top:auto;bottom:25vh;transform:none;flex-direction:row;gap:1vw;font-size:14vw}.sj-portrait .sj-col.sj-l{left:5vw}.sj-portrait .sj-col.sj-r{right:5vw}.sj-intro{padding:0 6vw;bottom:9vh}.sj-exp{flex-wrap:wrap;gap:8px 12px;padding:12px 14px;bottom:2vh}.sj-exp b{white-space:normal}.sj-chips{bottom:21vh;gap:6px}.sj-chips i{font-size:10px;padding:8px 10px}.sj-rail{display:none}#sj-load{right:16px}}
+@media (max-width:860px){
+  /* The big decorative FIND/IT, SNAP/IT letters and the independently-absolute-positioned
+     bands for chips/intro/exp (each guessed at its own vh offset) visually collided on real
+     phone screens. On mobile, drop the decorative letters and stack the actual captions in one
+     normal-flow column instead - elements in normal flow can never overlap each other, which is
+     what guarantees this regardless of exact scroll timing. */
+  .sj-col{display:none}
+  .sj-rail{display:none}
+  #sj-load{right:16px}
+  #sj-copy{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:10px;padding:0 5vw 4vh;inset:auto 0 0 0;height:auto}
+  .sj-intro,.sj-exp,.sj-chips,#sj-end{position:static;left:auto;right:auto;bottom:auto;transform:none!important;width:auto;margin:0}
+  .sj-intro{padding:0;text-align:left}
+  .sj-intro h1{font-size:clamp(20px,5.5vw,26px)}
+  .sj-intro p{font-size:14px}
+  .sj-chips{justify-content:flex-start;flex-wrap:wrap}
+  .sj-exp{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px}
+  .sj-exp b{white-space:normal}
+  #sj-end{text-align:left}
+}
 
 #sj-more{position:relative;z-index:5;background:#fff;color:#1b2033}
 .sj-wrap{max-width:1200px;margin:0 auto;padding:13vh 6vw 3vh}

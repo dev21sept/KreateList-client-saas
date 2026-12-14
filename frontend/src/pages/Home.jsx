@@ -257,6 +257,10 @@ const Home = () => {
         const o = i === 0 ? 1 - P(t, w[2], w[3]) : fadeP(t, w[0], w[1], w[2], w[3]);
         el.style.opacity = o;
         el.style.visibility = o > 0.01 ? 'visible' : 'hidden';
+        // Taken out of layout flow when invisible - on mobile these are stacked in normal flow
+        // (not independently absolute-positioned bands), so an invisible caption must not keep
+        // reserving space or it pushes/overlaps whichever caption is actually showing.
+        el.style.display = o > 0.01 ? '' : 'none';
         el.style.transform = `translateY(${(1 - o) * 18}px)`;
       });
 
@@ -265,6 +269,7 @@ const Home = () => {
         const d = START[1] + 0.45 + k * 0.42;
         const o = Math.min(P(t, d, d + 0.14), 1 - P(t, START[2] - 0.35, START[2] - 0.12));
         el.style.opacity = o;
+        el.style.display = o > 0.01 ? '' : 'none';
         el.style.transform = `translateY(${(1 - easeOut(P(t, d, d + 0.2))) * 14}px)`;
       });
 
@@ -276,6 +281,7 @@ const Home = () => {
         const o = fadeP(t, START[i] + 0.25, START[i] + 0.7, START[i + 1] - 0.6, START[i + 1] - 0.2);
         el.style.opacity = o;
         el.style.visibility = o > 0.01 ? 'visible' : 'hidden';
+        el.style.display = o > 0.01 ? '' : 'none';
         el.style.transform = `translateX(-50%) translateY(${(1 - o) * 16}px)`;
       });
 
