@@ -70,13 +70,14 @@ body.sj-page{background:var(--ink);overflow-x:clip}
   .sj-rail{display:none}
   #sj-load{right:16px}
   #sj-copy{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:10px;padding:0 5vw 4vh;inset:auto 0 0 0;height:auto}
-  .sj-intro,.sj-exp,.sj-chips,#sj-end{position:static;left:auto;right:auto;bottom:auto;transform:none!important;width:auto;margin:0}
+  .sj-intro,.sj-chips,#sj-end{position:static;left:auto;right:auto;bottom:auto;transform:none!important;width:auto;margin:0}
   .sj-intro{padding:0;text-align:left}
   .sj-intro h1{font-size:clamp(20px,5.5vw,26px)}
   .sj-intro p{font-size:14px}
   .sj-chips{justify-content:flex-start;flex-wrap:wrap}
-  .sj-exp{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px}
-  .sj-exp b{white-space:normal}
+  /* The step explainer boxes (STEP X OF 7 / title / description) duplicate captions already
+     baked into the promo footage itself on the mobile cut - showing both overlapped visibly. */
+  .sj-exp{display:none!important}
   #sj-end{text-align:left}
 }
 
