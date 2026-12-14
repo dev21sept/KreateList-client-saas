@@ -199,6 +199,36 @@ const Home = () => {
     }, { once: true });
     video.load();
 
+    // In parallel, fully download the film as a blob and swap to it once ready - this is what
+    // guarantees smooth scrubbing in either direction afterwards, since every frame is then
+    // available locally instead of needing a network range-request mid-scroll (which is what
+    // caused stutter when scrubbing into not-yet-buffered parts of the streamed native src,
+    // especially scrolling back up into earlier chapters).
+    (async () => {
+      try {
+        const r = await fetch('/film.mp4');
+        const rd = r.body.getReader();
+        const parts = [];
+        for (;;) {
+          const { done, value } = await rd.read();
+          if (done) break;
+          parts.push(value);
+        }
+        if (destroyed) return;
+        const blobUrl = URL.createObjectURL(new Blob(parts, { type: 'video/mp4' }));
+        const resumeAt = video.currentTime;
+        const wasPlaying = !video.paused;
+        video.addEventListener('loadeddata', function onSwap() {
+          video.currentTime = resumeAt;
+          if (wasPlaying) video.play().catch(() => {});
+        }, { once: true });
+        video.src = blobUrl;
+        video.load();
+      } catch (e) {
+        // Network hiccup - keep using the streamed native src, no harm done.
+      }
+    })();
+
     function overlays(t, past) {
       const ch = START.slice(0, 8).reduce((c, s, i) => (t >= s - 0.05 ? i : c), 0);
       if (ch !== lastCh) { lastCh = ch; if (!destroyed) setActiveChapterIdx(ch - 1); }
