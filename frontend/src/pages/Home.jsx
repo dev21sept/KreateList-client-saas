@@ -144,6 +144,12 @@ const Home = () => {
     if (!video || !canvas) return undefined;
     const bx = canvas.getContext('2d');
     const stillMode = reduceMotion;
+    // Dedicated 4K masters, downscaled per-orientation for the web: a 9:16 clip for phones so
+    // mobile playback isn't a landscape video letterboxed/cropped into a portrait frame.
+    const isPortrait = window.innerWidth / window.innerHeight < 1.05;
+    const FILM_SRC = isPortrait ? '/film-mobile.mp4' : '/film-desktop.mp4';
+    const POSTER_SRC = isPortrait ? '/poster-mobile.jpg' : '/poster-desktop.jpg';
+    video.poster = POSTER_SRC;
 
     let lenis = null;
     if (!stillMode) lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
@@ -179,7 +185,7 @@ const Home = () => {
       if (buf.length) setLoadPct(Math.min(99, Math.round((buf.end(buf.length - 1) / video.duration) * 100)));
     };
     video.addEventListener('progress', handleProgress);
-    video.src = '/film.mp4';
+    video.src = FILM_SRC;
     video.addEventListener('loadeddata', function onLoaded() {
       ready = true;
       if (!destroyed) setLoadDone(true);
@@ -206,7 +212,7 @@ const Home = () => {
     // especially scrolling back up into earlier chapters).
     (async () => {
       try {
-        const r = await fetch('/film.mp4');
+        const r = await fetch(FILM_SRC);
         const rd = r.body.getReader();
         const parts = [];
         for (;;) {

@@ -14,8 +14,7 @@ body.sj-page{background:var(--ink);overflow-x:clip}
 
 #sj-stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--ink)}
 #sj-bg{position:absolute;inset:-8%;width:116%;height:116%;filter:blur(40px) brightness(.55) saturate(1.25)}
-#sj-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform;background:#04061a url(/poster.jpg) center/cover}
-.sj-portrait #sj-film{object-fit:contain;height:auto;top:20vh;aspect-ratio:16/9;background:none}
+#sj-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform;background:#04061a}
 #sj-veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:var(--ink);opacity:0}
 .sj-shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(4,6,26,.5),transparent 15%)}
 
