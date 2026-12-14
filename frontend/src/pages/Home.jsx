@@ -169,43 +169,35 @@ const Home = () => {
       rootRef.current?.classList.add('sj-loaded');
     }
 
-    (async () => {
-      try {
-        const r = await fetch('/film.mp4');
-        const len = +r.headers.get('content-length') || 18100000;
-        const rd = r.body.getReader();
-        const parts = [];
-        let got = 0;
-        for (;;) {
-          const { done, value } = await rd.read();
-          if (done) break;
-          parts.push(value);
-          got += value.length;
-          if (!destroyed) setLoadPct(Math.min(99, Math.round((got / len) * 100)));
-        }
-        if (!destroyed) video.src = URL.createObjectURL(new Blob(parts, { type: 'video/mp4' }));
-      } catch (e) {
-        if (!destroyed) video.src = '/film.mp4';
+    // Load the film with the browser's own progressive/range-request streaming (reliable and
+    // starts rendering frames as soon as enough is buffered) instead of fetching the whole
+    // 18MB file through JS first - that approach blocked the very first frame behind a full
+    // download and could look "stuck" on the poster image on anything but a fast connection.
+    const handleProgress = () => {
+      if (destroyed || !video.duration) return;
+      const buf = video.buffered;
+      if (buf.length) setLoadPct(Math.min(99, Math.round((buf.end(buf.length - 1) / video.duration) * 100)));
+    };
+    video.addEventListener('progress', handleProgress);
+    video.src = '/film.mp4';
+    video.addEventListener('loadeddata', function onLoaded() {
+      ready = true;
+      if (!destroyed) setLoadDone(true);
+      video.currentTime = 0;
+      if (stillMode) {
+        endIntro();
+      } else {
+        video.play().catch(() => endIntro());
+        video.addEventListener('timeupdate', function introWatch() {
+          if (video.currentTime >= START[1]) {
+            video.removeEventListener('timeupdate', introWatch);
+            endIntro();
+          }
+        });
+        setTimeout(endIntro, (START[1] + 1.5) * 1000);
       }
-      video.addEventListener('loadeddata', function onLoaded() {
-        ready = true;
-        if (!destroyed) setLoadDone(true);
-        video.currentTime = 0;
-        if (stillMode) {
-          endIntro();
-        } else {
-          video.play().catch(() => endIntro());
-          video.addEventListener('timeupdate', function introWatch() {
-            if (video.currentTime >= START[1]) {
-              video.removeEventListener('timeupdate', introWatch);
-              endIntro();
-            }
-          });
-          setTimeout(endIntro, (START[1] + 1.5) * 1000);
-        }
-      }, { once: true });
-      video.load();
-    })();
+    }, { once: true });
+    video.load();
 
     function overlays(t, past) {
       const ch = START.slice(0, 8).reduce((c, s, i) => (t >= s - 0.05 ? i : c), 0);
@@ -313,6 +305,7 @@ const Home = () => {
       destroyed = true;
       if (rafId) cancelAnimationFrame(rafId);
       if (lenis) lenis.destroy();
+      video.removeEventListener('progress', handleProgress);
       railHandlers.forEach(({ b, handler }) => b.removeEventListener('click', handler));
       navHandlers.forEach(({ a, handler }) => a.removeEventListener('click', handler));
     };
