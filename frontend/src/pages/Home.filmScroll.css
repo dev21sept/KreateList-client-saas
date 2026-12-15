@@ -58,9 +58,20 @@ body.sj-page{background:var(--ink);overflow-x:clip}
 @media (max-width:380px){.sj-brand img:first-child{height:28px}.sj-brand img:last-child{height:14px}.sj-mlink{padding:10px 6px!important}.sj-go{padding:10px 12px;font-size:11.5px}}
 @media (max-height:480px) and (orientation:landscape){.sj-top{top:6px;padding:4px 6px 4px 8px}.sj-brand img:first-child{height:28px}.sj-brand img:last-child{height:15px}.sj-go{padding:9px 13px}}
 
-.sj-bar{top:0}
-
-.sj-top-spacer{display:none}
+/* The header is a permanent solid white bar (never the floating transparent/glass look), and
+   the film stage starts just below it. */
+:root{--hh:64px}
+.sj-top{left:0;right:0;top:0;height:var(--hh);padding:0 28px;border-radius:0;border:0;border-bottom:1px solid rgba(20,22,70,.12);background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 6px 24px rgba(0,0,20,.22)}
+.sj-top nav a,.sj-login,.sj-mlink{color:#141a4a}
+.sj-top nav a:hover{color:#141a4a;background:rgba(74,53,232,.1)}
+.sj-top nav a[aria-current]{color:#fff}
+.sj-login{border-color:rgba(74,53,232,.35)}.sj-login:hover{border-color:var(--v1)}
+.sj-portrait.sj-infilm .sj-top{opacity:1;pointer-events:auto}
+#sj-stage,.sj-shade{top:var(--hh)}
+.sj-bar{top:calc(var(--hh) - 3px)}
+@media (max-width:1080px) and (min-width:861px){.sj-top{left:0;right:0;padding:0 18px}}
+@media (max-width:860px){:root{--hh:52px}.sj-top{left:0;right:0;top:0;padding:0 12px;background:#fff}}
+@media (max-height:480px) and (orientation:landscape){:root{--hh:44px}.sj-top{top:0;padding:0 12px}}
 
 /* ============ THE FILM: seven explained steps ============ */
 #sj-story{position:relative;z-index:2}
