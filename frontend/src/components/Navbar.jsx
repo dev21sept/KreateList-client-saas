@@ -1,37 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Menu, X, ChevronRight } from 'lucide-react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
+// Always a solid white bar - matches the home page's own nav (which isn't this component; Home
+// is a fully self-contained page with its own header) so every other page in the app reads as
+// one consistent site instead of a transparent-until-scrolled nav on some pages only.
 const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const location = useLocation();
   const reduceMotion = useReducedMotion();
-
-  // On the home page, the nav waits for the hero video's 2-second auto-intro to finish, then
-  // fades in together with the hero's left/right content. Every other page shows it immediately.
-  const isHome = location.pathname === '/';
-  const [navRevealed, setNavRevealed] = useState(!isHome || reduceMotion);
-
-  useEffect(() => {
-    if (!isHome || reduceMotion) {
-      setNavRevealed(true);
-      return;
-    }
-    setNavRevealed(false);
-    const timer = setTimeout(() => setNavRevealed(true), 2000);
-    return () => clearTimeout(timer);
-  }, [isHome, reduceMotion]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const navLinks = [
     { name: 'Features', href: '/features', isHash: false },
@@ -42,14 +20,10 @@ const Navbar = () => {
 
   return (
     <motion.nav
-      initial={isHome && !reduceMotion ? { opacity: 0, y: -16 } : { opacity: 1, y: 0 }}
-      animate={navRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: -16 }}
+      initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -16 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0 : 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/80 backdrop-blur-lg shadow-sm py-3'
-          : 'bg-transparent py-5'
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm py-3"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
