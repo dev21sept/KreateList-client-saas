@@ -467,8 +467,8 @@ const Home = () => {
           <a href="#sj-faq" data-sj-nav>FAQ</a>
         </nav>
         <a className="sj-mlink" href="#sj-pricing" data-sj-nav>Pricing</a>
-        <Link className="sj-login" to="/login">Log in</Link>
-        <Link className="sj-go" to="/signup">Get started free</Link>
+        <a className="sj-login" href="https://app.elister.ai/login" target="_blank" rel="noopener">Log in</a>
+        <a className="sj-go" href="https://app.elister.ai/signup" target="_blank" rel="noopener">Get started free</a>
       </header>
 
       {/* ============ THE FILM: seven explained steps ============ */}
@@ -523,7 +523,7 @@ const Home = () => {
           ))}
 
           <div id="sj-end" className="sj-fx">
-            <Link className="sj-btn" style={{ pointerEvents: 'auto', fontSize: 15, letterSpacing: '.14em', padding: '20px 36px' }} to="/signup">GET STARTED FREE</Link>
+            <a className="sj-btn" style={{ pointerEvents: 'auto', fontSize: 15, letterSpacing: '.14em', padding: '20px 36px' }} href="https://app.elister.ai/signup" target="_blank" rel="noopener">GET STARTED FREE</a>
             <small>Keep scrolling for features and pricing &darr;</small>
           </div>
         </div>
@@ -728,7 +728,7 @@ const Home = () => {
                 <div className="sj-for">{plan.forTags.map((t) => <span key={t}>{t}</span>)}</div>
                 <div className="sj-lab">KEY FEATURES</div>
                 <ul><li><b>{plan.credits}</b></li>{plan.features.map((f) => <li key={f}>{f}</li>)}</ul>
-                <Link className="sj-btn" to="/signup">Get started &rarr;</Link>
+                <a className="sj-btn" href="https://app.elister.ai/signup" target="_blank" rel="noopener">Get started &rarr;</a>
               </Reveal>
             ))}
           </div>
@@ -754,9 +754,9 @@ const Home = () => {
           <RevealHead><h2>You Find It. Snap It. <span className="sj-gt">Let AI Sell It.</span></h2></RevealHead>
           <Reveal style={{ maxWidth: 520 }}><p>Create your free account in under a minute. No credit card required, cancel anytime.</p></Reveal>
           <Reveal>
-            <Link className="sj-btn" to="/signup" style={{ fontSize: 15, letterSpacing: '.14em', padding: '21px 38px' }}>GET STARTED FREE</Link>
+            <a className="sj-btn" href="https://app.elister.ai/signup" target="_blank" rel="noopener" style={{ fontSize: 15, letterSpacing: '.14em', padding: '21px 38px' }}>GET STARTED FREE</a>
           </Reveal>
-          <Reveal style={{ fontSize: 15 }}><p>Already have an account? <Link to="/login" style={{ color: '#fff' }}>Log in</Link></p></Reveal>
+          <Reveal style={{ fontSize: 15 }}><p>Already have an account? <a href="https://app.elister.ai/login" target="_blank" rel="noopener" style={{ color: '#fff' }}>Log in</a></p></Reveal>
         </section>
       </main>
 
@@ -764,8 +764,8 @@ const Home = () => {
         <span>&copy; 2026 Elister.ai by Kreatelist Infotech Private Limited.</span>
         <span>Support: <a href="mailto:support@elister.ai">support@elister.ai</a> &middot; response within 24 hours</span>
         <nav className="sj-legal" aria-label="Account and policies">
-          <Link to="/login">Log in</Link>
-          <Link to="/signup">Sign up</Link>
+          <a href="https://app.elister.ai/login" target="_blank" rel="noopener">Log in</a>
+          <a href="https://app.elister.ai/signup" target="_blank" rel="noopener">Sign up</a>
           <Link to="/privacy-policy">Privacy policy</Link>
           <Link to="/terms-conditions">Terms &amp; conditions</Link>
           <Link to="/refund-policy">Refund policy</Link>
