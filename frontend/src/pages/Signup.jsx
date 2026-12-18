@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Eye, EyeOff, Lock, Mail, User, Phone, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -10,6 +10,7 @@ import Button from '../components/ui/Button';
 const Signup = () => {
   const { signup, verifyOtp, resendOtp } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const reduceMotion = useReducedMotion();
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -26,8 +27,30 @@ const Signup = () => {
     phone: '',
     password: '',
     confirmPassword: '',
+    referralCode: '',
     terms: false
   });
+
+  React.useEffect(() => {
+    try {
+      const saved = localStorage.getItem('elister_affiliate_code');
+      if (saved) setFormData(prev => ({ ...prev, referralCode: saved }));
+    } catch (e) {}
+  }, []);
+
+  // Pre-fills from the home page's hero lead-capture form (?firstName=&email=), so that card is a
+  // real handoff into signup, not just decorative.
+  React.useEffect(() => {
+    const firstName = searchParams.get('firstName');
+    const email = searchParams.get('email');
+    if (firstName || email) {
+      setFormData(prev => ({
+        ...prev,
+        ...(firstName ? { firstName } : {}),
+        ...(email ? { email } : {})
+      }));
+    }
+  }, [searchParams]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -54,7 +77,8 @@ const Signup = () => {
         lastName: formData.lastName,
         email: formData.email,
         phone: formData.phone,
-        password: formData.password
+        password: formData.password,
+        affiliateCode: formData.referralCode.trim()
       });
 
       if (data.verificationRequired) {
@@ -288,6 +312,20 @@ const Signup = () => {
                   className="input-field pl-12"
                 />
               </div>
+            </div>
+
+            {/* Referral Code */}
+            <div className="space-y-2">
+              <label className="text-sm font-semibold text-slate-700 ml-1">Referral Code (Optional)</label>
+              <input
+                type="text"
+                name="referralCode"
+                value={formData.referralCode}
+                onChange={handleChange}
+                placeholder="e.g. RAMAYALI"
+                className="input-field"
+                style={{ textTransform: 'uppercase' }}
+              />
             </div>
 
             {/* Password */}

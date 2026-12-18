@@ -1,3 +1,4 @@
+import PlatformLogo from '../components/PlatformLogo';
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -95,7 +96,7 @@ const Orders = () => {
 
   const loadCachedOrders = () => {
     try {
-      const raw = localStorage.getItem('elister_cached_orders_v5');
+      const raw = localStorage.getItem('elister_cached_orders_v6');
       if (!raw) return null;
       const parsed = JSON.parse(raw);
       return parsed?.data !== undefined ? parsed.data : parsed;
@@ -106,7 +107,7 @@ const Orders = () => {
 
   const saveCachedOrders = (data) => {
     try {
-      localStorage.setItem('elister_cached_orders_v5', JSON.stringify({ data, ts: Date.now() }));
+      localStorage.setItem('elister_cached_orders_v6', JSON.stringify({ data, ts: Date.now() }));
     } catch {}
   };
 
@@ -557,7 +558,7 @@ const Orders = () => {
                 }`}
               >
                 {plat.icon ? (
-                  <img src={plat.icon} alt={plat.label} className="w-4 h-4 object-contain shrink-0" />
+                  <PlatformLogo src={plat.icon} alt={plat.label} className="w-4 h-4 shrink-0" />
                 ) : (
                   <Package className="w-4 h-4 text-slate-400" />
                 )}

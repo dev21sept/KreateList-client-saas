@@ -343,7 +343,11 @@ const Listings = () => {
       }
     } catch (error) {
       console.error(`Error syncing ${selectedChannel} inventory:`, error);
-      toast.error(`Failed to sync inventory from ${selectedChannel}.`);
+      if (error.response?.status === 409) {
+        toast.info(error.response?.data?.message || `A ${selectedChannel} sync is already running. Please wait for it to finish.`);
+      } else {
+        toast.error(`Failed to sync inventory from ${selectedChannel}.`);
+      }
     } finally {
       setSyncing(false);
     }

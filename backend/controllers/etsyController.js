@@ -1,4 +1,5 @@
 const axios = require('axios');
+const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const Listing = require('../models/Listing');
 const Product = require('../models/Product');
@@ -55,6 +56,15 @@ function extractBrand(title) {
 }
 
 const etsyService = require('../services/etsyService');
+const { cleanupPlatformDisconnect } = require('../services/platformDisconnectService');
+// Lazy-required where used: backgroundSyncService itself requires this controller
+// (for syncEtsyInventory), so a top-level require here would be circular.
+function triggerPostConnectSync(userId) {
+  require('../services/backgroundSyncService').runBackgroundInventorySyncCycle([userId])
+    .catch(e => console.error('[Etsy Controller] Post-connect sync failed:', e.message));
+  require('../services/adaptiveAnalysisOrchestrator').runFullAccountAnalysis(userId)
+    .catch(e => console.error('[Etsy Controller] Post-connect Adaptive AI analysis failed:', e.message));
+}
 
 exports.etsyConnect = async (req, res) => {
   try {
@@ -84,7 +94,11 @@ exports.etsyConnect = async (req, res) => {
     const redirectUri = process.env.ETSY_REDIRECT_URI || `${finalProtocol}://${host}/api/etsy/callback`;
 
     const scopes = 'listings_w listings_r shops_r';
-    const state = req.user.id;
+    const state = jwt.sign(
+      { userId: req.user.id, purpose: 'etsy-oauth' },
+      process.env.JWT_SECRET,
+      { expiresIn: '10m' }
+    );
 
     const authUrl = `https://www.etsy.com/oauth/connect?` +
       `response_type=code&` +
@@ -111,7 +125,11 @@ exports.etsyCallback = async (req, res) => {
   }
 
   try {
-    const user = await User.findById(state);
+    const decodedState = jwt.verify(state, process.env.JWT_SECRET);
+    if (decodedState.purpose !== 'etsy-oauth') {
+      throw new Error('Invalid OAuth state.');
+    }
+    const user = await User.findById(decodedState.userId);
     if (!user) {
       return res.redirect(`${frontendUrl}/integrations?error=user_not_found&channel=etsy`);
     }
@@ -154,6 +172,8 @@ exports.etsyCallback = async (req, res) => {
     user.etsyCodeVerifier = undefined; // clear it
     await user.save();
 
+    triggerPostConnectSync(user._id);
+
     res.redirect(`${frontendUrl}/integrations?success=true&channel=etsy`);
   } catch (err) {
     console.error('[Etsy Controller] Callback OAuth error:', err.response?.data || err.message);
@@ -177,6 +197,7 @@ exports.etsyDisconnect = async (req, res) => {
       refreshToken: '',
       tokenExpires: null
     };
+    await cleanupPlatformDisconnect(req.user.id, 'etsy');
     await user.save();
 
     res.status(200).json({ success: true, message: 'Etsy account disconnected successfully.' });
@@ -323,7 +344,7 @@ exports.etsyPublish = async (req, res) => {
             user: req.user.id,
             title: prod.title,
             description: prod.description || prod.title,
-            sku: prod.sku || `KL${Date.now()}`,
+            sku: prod.sku || '',
             brand: prod.brand || '',
             size: prod.size || '',
             color: prod.color || '',

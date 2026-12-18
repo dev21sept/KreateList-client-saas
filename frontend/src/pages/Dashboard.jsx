@@ -1,3 +1,4 @@
+import PlatformLogo from '../components/PlatformLogo';
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
@@ -35,12 +36,12 @@ const saveCache = (key, data) => {
 const Dashboard = () => {
   const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
-  const [statsData, setStatsData] = useState(() => loadCached('dash_stats_v5'));
-  const [recentActivity, setRecentActivity] = useState(() => loadCached('dash_activity_v5') || []);
+  const [statsData, setStatsData] = useState(() => loadCached('dash_stats_v6'));
+  const [recentActivity, setRecentActivity] = useState(() => loadCached('dash_activity_v6') || []);
   const [user, setUser] = useState(() => loadCached('elister_user') || null);
-  const [ebayStatus, setEbayStatus] = useState(() => loadCached('dash_ebay_v5') || null);
-  const [tokenInfo, setTokenInfo] = useState(() => loadCached('dash_token_v5') || null);
-  const [loading, setLoading] = useState(() => !loadCached('dash_stats_v5'));
+  const [ebayStatus, setEbayStatus] = useState(() => loadCached('dash_ebay_v6') || null);
+  const [tokenInfo, setTokenInfo] = useState(() => loadCached('dash_token_v6') || null);
+  const [loading, setLoading] = useState(() => !loadCached('dash_stats_v6'));
   const [pieMode, setPieMode] = useState('fetched'); // 'fetched' or 'listed'
   const [pieTimeframe, setPieTimeframe] = useState('allTime'); // 'weekly', 'monthly', 'yearly', 'allTime'
 
@@ -88,14 +89,14 @@ const Dashboard = () => {
         if (ebayData) setEbayStatus(ebayData);
         if (tokenData) setTokenInfo(tokenData);
 
-        if (stats) saveCache('dash_stats_v5', stats);
-        if (activity) saveCache('dash_activity_v5', activity);
+        if (stats) saveCache('dash_stats_v6', stats);
+        if (activity) saveCache('dash_activity_v6', activity);
         if (userData) {
-          saveCache('dash_user_v5', userData);
+          saveCache('dash_user_v6', userData);
           saveCache('elister_user', userData);
         }
-        if (ebayData) saveCache('dash_ebay_v5', ebayData);
-        if (tokenData) saveCache('dash_token_v5', tokenData);
+        if (ebayData) saveCache('dash_ebay_v6', ebayData);
+        if (tokenData) saveCache('dash_token_v6', tokenData);
       } catch (error) {
         console.error("Error fetching dashboard data:", error);
       } finally {
@@ -324,7 +325,7 @@ const Dashboard = () => {
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <div className="flex items-center gap-2.5">
                       <div className="w-9 h-9 rounded-xl bg-slate-50 border border-slate-100 p-1.5 flex items-center justify-center shrink-0 shadow-2xs">
-                        <img src={plat.logo} alt={plat.name} className="w-full h-full object-contain" />
+                        <PlatformLogo src={plat.logo} alt={plat.name} className="w-full h-full" />
                       </div>
                       <div>
                         <h4 className="text-xs font-black text-slate-800">{plat.name}</h4>
@@ -515,7 +516,7 @@ const Dashboard = () => {
                 <div key={conn.name} className="flex items-center justify-between p-3 bg-slate-50/60 rounded-2xl border border-slate-100 hover:border-indigo-100 transition-all select-none">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 bg-white rounded-xl shadow-2xs border border-slate-150 p-1 flex items-center justify-center shrink-0">
-                      <img src={conn.logo} alt={conn.name} className="w-full h-full object-contain" />
+                      <PlatformLogo src={conn.logo} alt={conn.name} className="w-full h-full" />
                     </div>
                     <div>
                       <p className="text-xs font-black text-slate-800">{conn.name}</p>

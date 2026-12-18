@@ -1,0 +1,119 @@
+/* Scroll-film landing page styles - scoped under body.sj-page / .sj-root so nothing here can
+   leak into the rest of the app (dashboard, auth pages, etc). All custom class names use an
+   "sj-" prefix for the same reason: this page intentionally reuses very generic words (card,
+   btn, wrap, lead...) that could otherwise collide with something else in the app later. */
+:root{--ink:#04061a;--glass:rgba(9,12,44,.72);--line:rgba(160,155,255,.24);--sjtext:#fff;--muted:#b9bbe4;--v1:#4a35e8;--v2:#a53bff;--blue:#3b6bff;--ok:#3be0a0;--display:Poppins,"Segoe UI",system-ui,sans-serif;--sjbody:Inter,"Segoe UI",system-ui,sans-serif}
+
+body.sj-page{background:var(--ink);overflow-x:clip}
+.sj-root{color:var(--sjtext);font-family:var(--sjbody);-webkit-font-smoothing:antialiased}
+.sj-root h1,.sj-root h2,.sj-root h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance}
+.sj-gt{background:linear-gradient(100deg,#8aa2ff,#c777ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
+.sj-btn{display:inline-block;font:600 14px/1 var(--display);letter-spacing:.06em;color:#fff;text-decoration:none;background:linear-gradient(110deg,var(--v1),var(--v2));border-radius:99px;padding:17px 28px;border:0;cursor:pointer}
+.sj-root a:focus-visible,.sj-root button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.sj-root *,.sj-root *::before,.sj-root *::after{animation:none!important;transition:none!important}}
+
+#sj-stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--ink)}
+#sj-bg{position:absolute;inset:-8%;width:116%;height:116%;filter:blur(40px) brightness(.55) saturate(1.25)}
+#sj-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform;background:#04061a}
+#sj-veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:var(--ink);opacity:0}
+.sj-shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(4,6,26,.5),transparent 15%)}
+
+.sj-bar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:40;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--v2))}
+.sj-top{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:26px;padding:16px 30px;background:transparent;transition:background .3s ease,box-shadow .3s ease}
+.sj-scrolled .sj-top{background:#fff;box-shadow:0 2px 16px rgba(16,24,64,.08)}
+.sj-brand{display:flex;align-items:center;text-decoration:none;margin-right:auto;background:rgba(255,255,255,.92);border-radius:14px;padding:6px 12px;box-shadow:0 6px 20px rgba(0,0,0,.12);transition:background .3s ease,box-shadow .3s ease,padding .3s ease}
+.sj-brand img{height:34px;display:block}
+.sj-scrolled .sj-brand{background:transparent;box-shadow:none;padding:6px 0}
+.sj-top nav{display:flex;gap:24px}
+.sj-top nav a{font:500 13px/1 var(--display);letter-spacing:.05em;color:#e3e3fa;text-decoration:none;transition:color .3s ease}
+.sj-top nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
+.sj-scrolled .sj-top nav a{color:#1b2033}
+.sj-scrolled .sj-top nav a:hover{color:#4a73c2}
+.sj-go{font:600 13px/1 var(--display);letter-spacing:.05em;color:#0b1030;text-decoration:none;background:#fff;border-radius:99px;padding:13px 20px;white-space:nowrap;transition:background .3s ease,color .3s ease}
+.sj-scrolled .sj-go{background:linear-gradient(110deg,#4a73c2,#8db9f0);color:#fff}
+@media (max-width:860px){.sj-top{padding:12px 16px;gap:10px}.sj-top nav{display:none}.sj-brand img{height:26px}.sj-go{padding:10px 14px;font-size:12px}}
+
+#sj-story{position:relative;z-index:2}
+#sj-copy{position:fixed;inset:0;z-index:10;pointer-events:none}
+.sj-col{position:absolute;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:.5vh;font:600 clamp(44px,10.5vh,120px)/1 var(--display);color:#fff;text-shadow:0 6px 40px rgba(0,0,12,.55)}
+.sj-col.sj-l{left:4.2vw}.sj-col.sj-r{right:4.2vw}.sj-col span{display:block;opacity:0}
+.sj-intro{position:absolute;left:0;right:0;bottom:8.5vh;text-align:center;padding:0 16vw}
+.sj-intro h1{font-weight:300;font-size:clamp(22px,2.6vw,40px);line-height:1.2;text-shadow:0 3px 24px rgba(0,0,12,.85);color:#fff}
+.sj-intro h1 b{font-weight:600}
+.sj-intro p{color:#fff;font-size:clamp(14px,1.15vw,17px);margin-top:8px;text-shadow:0 2px 18px rgba(0,0,12,.9);line-height:1.5}
+.sj-cue{position:absolute;left:50%;bottom:2.6vh;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font:600 11px/1 var(--display);letter-spacing:.22em;text-transform:uppercase;color:#fff}
+.sj-cue i{width:20px;height:32px;border-radius:11px;border:1.5px solid rgba(255,255,255,.85);position:relative;display:block;font-style:normal}
+.sj-cue i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:sj-wheel 1.6s ease-in-out infinite}
+@keyframes sj-wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(11px);opacity:0}100%{opacity:0}}
+.sj-exp{position:absolute;left:50%;bottom:2.4vh;transform:translateX(-50%);width:min(980px,92vw);display:flex;align-items:center;gap:18px;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:13px 20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0}
+.sj-exp .sj-n{flex:none;font:600 11px/1 var(--display);letter-spacing:.16em;color:#0b1030;background:#fff;border-radius:99px;padding:8px 12px;white-space:nowrap}
+.sj-exp b{font:600 clamp(15px,1.25vw,19px)/1.25 var(--display);white-space:nowrap;color:#fff}
+.sj-exp span{font-size:clamp(13px,1vw,15px);line-height:1.45;color:#d6d7f3}
+.sj-chips{position:absolute;left:0;right:0;bottom:19vh;display:flex;justify-content:center;gap:10px}
+.sj-chips i{font:600 12px/1 var(--display);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:10px 16px;background:rgba(4,6,26,.4);opacity:0}
+#sj-end{position:absolute;left:0;right:0;bottom:5vh;text-align:center;opacity:0}
+#sj-end small{display:block;margin-top:14px;font:500 12px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:#fff}
+#sj-load{position:fixed;right:30px;bottom:20px;z-index:20;font:500 11px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:#fff;transition:opacity .6s}
+.sj-rail{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:4px;transition:opacity .4s}
+.sj-rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:6px 2px;font:500 11px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.sj-rail button span{opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;background:rgba(4,6,26,.9);padding:6px 10px;border-radius:8px}
+.sj-rail button i{width:3px;height:20px;border-radius:2px;background:rgba(255,255,255,.4);transition:all .3s;display:block}
+.sj-rail button:hover span,.sj-rail button:focus-visible span{opacity:1;transform:none}
+.sj-rail button.sj-on i{background:#fff;height:32px}
+@media (max-width:860px){
+  /* The big decorative FIND/IT, SNAP/IT letters and the independently-absolute-positioned
+     bands for chips/intro/exp (each guessed at its own vh offset) visually collided on real
+     phone screens. On mobile, drop the decorative letters and stack the actual captions in one
+     normal-flow column instead - elements in normal flow can never overlap each other, which is
+     what guarantees this regardless of exact scroll timing. */
+  .sj-col{display:none}
+  .sj-rail{display:none}
+  #sj-load{right:16px}
+  #sj-copy{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:10px;padding:0 5vw 4vh;inset:auto 0 0 0;height:auto}
+  .sj-chips,#sj-end{position:static;left:auto;right:auto;bottom:auto;transform:none!important;width:auto;margin:0}
+  .sj-chips{justify-content:flex-start;flex-wrap:wrap}
+  /* The step explainer boxes AND the "Step 1/Step 2..." intro captions duplicate captions
+     already baked into the promo footage itself on the mobile cut - showing both overlapped
+     visibly. */
+  .sj-exp,.sj-intro{display:none!important}
+  #sj-end{text-align:left}
+}
+
+#sj-more{position:relative;z-index:5;background:#fff;color:#1b2033}
+.sj-wrap{max-width:1200px;margin:0 auto;padding:13vh 6vw 3vh}
+.sj-eb{font:600 12px/1 var(--display);letter-spacing:.22em;text-transform:uppercase;color:#4a73c2;background:#E9E8F8;display:inline-flex;align-items:center;padding:6px 14px;border-radius:99px}
+.sj-wrap>h2,.sj-hd h2{font-weight:800;font-size:clamp(28px,3.6vw,42px);line-height:1.1;margin:16px 0 14px;color:#1b2033;font-family:var(--display)}
+.sj-lead{font-size:clamp(15px,1.2vw,18px);max-width:720px;color:#5b6178}
+.sj-hd{text-align:center}.sj-hd .sj-lead{margin:0 auto}
+.sj-card{background:#fff;border:1px solid #e7e9f3;border-radius:20px;padding:26px;box-shadow:0 1px 3px rgba(16,24,64,.05)}
+.sj-card h3{font:700 18px/1.3 var(--display);margin:0 0 8px;color:#1b2033}
+.sj-card p{font-size:14px;color:#5b6178}
+.sj-sw{display:inline-flex;margin-top:26px;background:#eef1fa;border:1px solid #e3e6f3;border-radius:99px;padding:5px}
+.sj-sw button{all:unset;cursor:pointer;font:600 14px/1 var(--display);padding:12px 22px;border-radius:99px;color:#5b6178}
+.sj-sw button[aria-pressed=true]{background:linear-gradient(110deg,#4a73c2,#8db9f0);color:#fff}
+.sj-sw em{font-style:normal;font-size:11px;letter-spacing:.08em;color:#0f9f6e;margin-left:6px}
+.sj-sw button[aria-pressed=true] em{color:#dffff0}
+.sj-who{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.sj-who span{font:500 12px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:#5b6178;width:100%;text-align:center}
+.sj-who button{all:unset;cursor:pointer;font:600 14px/1 var(--display);padding:12px 18px;border-radius:14px;border:1px solid #e3e6f3;background:#fff}
+.sj-who button[aria-pressed=true]{border-color:#4a73c2;background:#eef3fc}
+.sj-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px;align-items:start}
+.sj-plan{position:relative;padding:30px 28px;transition:transform .35s,border-color .35s,box-shadow .35s}
+.sj-plan.sj-rec{border-color:#8db9f0;box-shadow:0 25px 80px -20px rgba(74,115,194,.35)}
+.sj-plan.sj-pick{transform:translateY(-10px) scale(1.02);border-color:#4a73c2}
+.sj-plan .sj-badge{position:absolute;right:22px;top:-14px;font:600 11px/1 var(--display);letter-spacing:.16em;background:linear-gradient(110deg,#4a73c2,#8db9f0);border-radius:99px;padding:9px 14px;color:#fff}
+.sj-plan h3{font:700 15px/1 var(--display);letter-spacing:.14em;margin:0}
+.sj-price{font:700 54px/1 var(--display);margin:14px 0 4px;font-variant-numeric:tabular-nums}
+.sj-price small{font:500 15px/1 var(--sjbody);color:#5b6178;margin-left:4px}
+.sj-for{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 6px}
+.sj-for span{font:600 12px/1 var(--display);padding:7px 10px;border-radius:8px;background:#eef1fa;color:#2a3156}
+.sj-plan .sj-lab{font:600 11px/1 var(--display);letter-spacing:.18em;color:#8992b0;margin-top:20px}
+.sj-plan ul{list-style:none;display:flex;flex-direction:column;gap:11px;margin-top:14px}
+.sj-plan li{position:relative;padding-left:28px;font-size:14px;line-height:1.5;color:#394066}
+.sj-plan li::before{content:"✓";position:absolute;left:0;top:0;color:#0f9f6e;font-weight:700}
+.sj-plan .sj-btn{display:block;text-align:center;margin-top:24px}
+.sj-plan:not(.sj-rec) .sj-btn{background:#eef1fa;color:#1b2033}
+.sj-note{text-align:center;font-size:14px;margin-top:22px;color:#5b6178}
+@media (max-width:860px){.sj-plans{grid-template-columns:1fr}.sj-wrap{padding:10vh 5vw 2vh}.sj-plan.sj-pick{transform:none}}
+
+.sj-faq2-a{overflow:hidden;transition:max-height .25s ease}

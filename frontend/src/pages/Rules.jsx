@@ -8,8 +8,6 @@ import {
   RefreshCw,
   Save,
   Search,
-  ChevronRight,
-  GripVertical,
   CheckCircle2,
   X,
   List as ListIcon,
@@ -28,7 +26,9 @@ import {
   Tag,
   AlertTriangle,
   CheckCheck,
-  Wand2
+  Wand2,
+  DollarSign,
+  Percent
 } from 'lucide-react';
 import { ruleService, ebayService } from '../services/api';
 import { useNotification } from '../context/NotificationContext';
@@ -38,6 +38,60 @@ import Modal from '../components/ui/Modal';
 import EmptyState from '../components/ui/EmptyState';
 import { LoadingState } from '../components/ui/LoadingState';
 import { Badge } from '../components/ui/Badge';
+
+// Sample market data for the AI Pricing Strategy live preview, same spirit as SAMPLE_PRODUCTS below -
+// clearly illustrative numbers until real comp data is wired in, never presented as a real sale/listing.
+const SAMPLE_MARKET_DATA = {
+  sold_comps: { mid: 49.99, top: 64.99, bottom: 36.00, count: 245, range: 'Last 90 days' },
+  active_listings: { mid: 54.99, top: 72.00, bottom: 39.99, count: 32, range: 'Currently active' }
+};
+
+/**
+ * Mercari's real prepaid-label carrier rates by weight tier, same table used when actually creating
+ * a Mercari listing (CreateMercariListing.jsx) - so the Free Shipping estimate here is a real Mercari
+ * rate, not an arbitrary guessed dollar amount.
+ */
+function getMercariCarrierOptions({ lbs = 0, oz = 0, fitsShoebox = true, length = 0, width = 0, height = 0 } = {}) {
+  const totalOz = (Number(lbs) || 0) * 16 + (Number(oz) || 0);
+  const isLarge = !fitsShoebox && (length >= 15 || width >= 15 || height >= 15 || (length * width * height) >= 3375);
+
+  if (isLarge) {
+    return [
+      { carrier: 'UPS Ground', weightText: '5 lb', price: '11.50' },
+      { carrier: 'FedEx Ground', weightText: '5 lb', price: '11.50' }
+    ];
+  }
+
+  const options = [];
+  if (totalOz <= 4) options.push({ carrier: 'USPS Ground Advantage', weightText: '4 oz', price: '4.30' });
+  else if (totalOz <= 8) options.push({ carrier: 'USPS Ground Advantage', weightText: '8 oz', price: '4.99' });
+  else if (totalOz <= 12) options.push({ carrier: 'USPS Ground Advantage', weightText: '12 oz', price: '5.40' });
+  else if (totalOz <= 16) options.push({ carrier: 'USPS Ground Advantage', weightText: '1 lb', price: '7.48' });
+  else if (totalOz <= 32) options.push({ carrier: 'USPS Ground Advantage', weightText: '2 lb', price: '8.50' });
+
+  if (totalOz <= 16) options.push({ carrier: 'UPS Ground Saver', weightText: '1 lb', price: '7.20' });
+  else if (totalOz <= 32) options.push({ carrier: 'UPS Ground Saver', weightText: '2 lb', price: '7.97' });
+
+  if (totalOz <= 48) options.push({ carrier: 'FedEx Ground Economy', weightText: '3 lb', price: '8.99' });
+
+  if (totalOz <= 80) options.push({ carrier: 'UPS Ground', weightText: '5 lb', price: '11.50' });
+  else options.push({ carrier: 'UPS Ground', weightText: `${Math.max(5, Math.ceil(totalOz / 16))} lb`, price: '15.00' });
+
+  return options;
+}
+
+/** Smallest price with the requested ending that is >= the pre-ending amount - never rounds down. */
+function applyPriceEnding(amount, type, customEnding) {
+  if (!Number.isFinite(amount)) return 0;
+  const dollars = Math.floor(amount);
+  const targetCents = type === '99' ? 99
+    : type === '50' ? 50
+    : type === '00' ? 0
+    : Math.min(99, Math.max(0, Math.round(Number(customEnding) || 0)));
+  let candidate = dollars + targetCents / 100;
+  if (candidate < amount - 0.0001) candidate += 1;
+  return Math.round(candidate * 100) / 100;
+}
 
 // Sample datasets for real-time live preview simulation
 const SAMPLE_PRODUCTS = [
@@ -125,6 +179,314 @@ const SAMPLE_PRODUCTS = [
       'Material': 'High-Pile Silken Fleece',
       'Pattern': 'Solid',
       'Condition': 'Pre-Owned Excellent',
+      'Size word with Size': 'Size L',
+      'Size': 'L'
+    }
+  },
+  {
+    id: 'dress',
+    name: "Women's Midi Dress",
+    badge: "Dresses",
+    data: {
+      'Brand': 'Free People',
+      'Gender / Department': 'Womens',
+      'Gender': 'Womens',
+      'Color': 'Floral Multicolor',
+      'SEO Keywords': 'Boho Summer Flowy',
+      'Key Features': 'Smocked Waist Pockets',
+      'Product Style': 'Boho Floral Midi',
+      'Product Type': 'Midi Dress',
+      'Item Type': 'A-Line Dress',
+      'Model / Series': 'Sundrenched',
+      'Material': 'Rayon Blend',
+      'Pattern': 'Floral',
+      'Condition': 'Pre-Owned Excellent',
+      'Size word with Size': 'Size S',
+      'Size': 'S'
+    }
+  },
+  {
+    id: 'jeans',
+    name: "Men's Straight Leg Jeans",
+    badge: "Denim / Jeans",
+    data: {
+      'Brand': "Levi's",
+      'Gender / Department': 'Mens',
+      'Gender': 'Mens',
+      'Color': 'Medium Wash Blue',
+      'SEO Keywords': 'Classic Denim Casual',
+      'Key Features': 'Five Pocket Stretch',
+      'Product Style': '505 Regular Fit',
+      'Product Type': 'Straight Leg Jeans',
+      'Item Type': 'Denim Pants',
+      'Model / Series': '505',
+      'Material': 'Cotton Denim',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Good',
+      'Size word with Size': 'Size 34x32',
+      'Size': '34x32'
+    }
+  },
+  {
+    id: 'sweater',
+    name: "Women's Cardigan Sweater",
+    badge: "Sweaters / Knitwear",
+    data: {
+      'Brand': 'J.Crew',
+      'Gender / Department': 'Womens',
+      'Gender': 'Womens',
+      'Color': 'Cream',
+      'SEO Keywords': 'Cozy Soft Knit',
+      'Key Features': 'Button Front Ribbed Cuffs',
+      'Product Style': 'Chunky Knit Cardigan',
+      'Product Type': 'Cardigan',
+      'Item Type': 'Sweater',
+      'Model / Series': 'Classic',
+      'Material': 'Wool Blend',
+      'Pattern': 'Cable Knit',
+      'Condition': 'Pre-Owned Like New',
+      'Size word with Size': 'Size M',
+      'Size': 'M'
+    }
+  },
+  {
+    id: 'activewear',
+    name: "Women's Yoga Leggings",
+    badge: "Activewear",
+    data: {
+      'Brand': 'Lululemon',
+      'Gender / Department': 'Womens',
+      'Gender': 'Womens',
+      'Color': 'Black',
+      'SEO Keywords': 'High Waist Squat Proof',
+      'Key Features': 'Four Way Stretch Pocket',
+      'Product Style': 'Align High-Rise',
+      'Product Type': 'Leggings',
+      'Item Type': 'Yoga Pants',
+      'Model / Series': 'Align',
+      'Material': 'Nulu Fabric',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Excellent',
+      'Size word with Size': 'Size 6',
+      'Size': '6'
+    }
+  },
+  {
+    id: 'handbag',
+    name: "Women's Leather Tote Bag",
+    badge: "Handbags / Purses",
+    data: {
+      'Brand': 'Coach',
+      'Gender / Department': 'Womens',
+      'Gender': 'Womens',
+      'Color': 'Saddle Brown',
+      'SEO Keywords': 'Designer Everyday Carry',
+      'Key Features': 'Zip Top Interior Pockets',
+      'Product Style': 'Signature Pebble Leather',
+      'Product Type': 'Tote Bag',
+      'Item Type': 'Handbag',
+      'Model / Series': 'Willow',
+      'Material': 'Genuine Leather',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Excellent',
+      'Size word with Size': 'One Size',
+      'Size': 'OS'
+    }
+  },
+  {
+    id: 'jewelry',
+    name: "Women's Sterling Silver Necklace",
+    badge: "Jewelry",
+    data: {
+      'Brand': 'Pandora',
+      'Gender / Department': 'Womens',
+      'Gender': 'Womens',
+      'Color': 'Silver',
+      'SEO Keywords': 'Dainty Everyday Gift',
+      'Key Features': 'Adjustable Chain Pendant',
+      'Product Style': 'Dainty Pendant',
+      'Product Type': 'Necklace',
+      'Item Type': 'Pendant Necklace',
+      'Model / Series': 'Moments',
+      'Material': 'Sterling Silver',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Like New',
+      'Size word with Size': 'One Size',
+      'Size': 'OS'
+    }
+  },
+  {
+    id: 'boots',
+    name: "Women's Ankle Boots",
+    badge: "Boots",
+    data: {
+      'Brand': 'Steve Madden',
+      'Gender / Department': 'Womens',
+      'Gender': 'Womens',
+      'Color': 'Black',
+      'SEO Keywords': 'Fall Winter Chic',
+      'Key Features': 'Block Heel Side Zip',
+      'Product Style': 'Western Ankle Bootie',
+      'Product Type': 'Ankle Boots',
+      'Item Type': 'Booties',
+      'Model / Series': 'Rebel',
+      'Material': 'Faux Leather',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Good',
+      'Size word with Size': 'Size 8',
+      'Size': '8'
+    }
+  },
+  {
+    id: 'kids',
+    name: "Boys Graphic T-Shirt",
+    badge: "Kids Clothing",
+    data: {
+      'Brand': 'Carter’s',
+      'Gender / Department': 'Boys',
+      'Gender': 'Boys',
+      'Color': 'Blue',
+      'SEO Keywords': 'Everyday Playwear',
+      'Key Features': 'Crew Neck Short Sleeve',
+      'Product Style': 'Dinosaur Graphic',
+      'Product Type': 'T-Shirt',
+      'Item Type': 'Graphic Tee',
+      'Model / Series': 'Everyday',
+      'Material': 'Cotton',
+      'Pattern': 'Graphic Print',
+      'Condition': 'Pre-Owned Good',
+      'Size word with Size': 'Size 5T',
+      'Size': '5T'
+    }
+  },
+  {
+    id: 'blazer',
+    name: "Men's Blazer",
+    badge: "Suits / Blazers",
+    data: {
+      'Brand': 'Calvin Klein',
+      'Gender / Department': 'Mens',
+      'Gender': 'Mens',
+      'Color': 'Navy Blue',
+      'SEO Keywords': 'Business Formal Office',
+      'Key Features': 'Two Button Notch Lapel',
+      'Product Style': 'Slim Fit Suit Jacket',
+      'Product Type': 'Blazer',
+      'Item Type': 'Suit Jacket',
+      'Model / Series': 'Slim Fit',
+      'Material': 'Wool Blend',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Excellent',
+      'Size word with Size': 'Size 40R',
+      'Size': '40R'
+    }
+  },
+  {
+    id: 'skirt',
+    name: "Women's Pleated Skirt",
+    badge: "Skirts",
+    data: {
+      'Brand': 'Zara',
+      'Gender / Department': 'Womens',
+      'Gender': 'Womens',
+      'Color': 'Olive Green',
+      'SEO Keywords': 'Office Casual Flowy',
+      'Key Features': 'Elastic Waist Midi Length',
+      'Product Style': 'Pleated Midi Skirt',
+      'Product Type': 'Skirt',
+      'Item Type': 'Midi Skirt',
+      'Model / Series': 'Basic',
+      'Material': 'Polyester',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Like New',
+      'Size word with Size': 'Size M',
+      'Size': 'M'
+    }
+  },
+  {
+    id: 'swimwear',
+    name: "Women's One Piece Swimsuit",
+    badge: "Swimwear",
+    data: {
+      'Brand': 'Speedo',
+      'Gender / Department': 'Womens',
+      'Gender': 'Womens',
+      'Color': 'Black',
+      'SEO Keywords': 'Athletic Pool Beach',
+      'Key Features': 'Racerback Chlorine Resistant',
+      'Product Style': 'Athletic One Piece',
+      'Product Type': 'Swimsuit',
+      'Item Type': 'One Piece',
+      'Model / Series': 'Endurance',
+      'Material': 'Nylon Spandex',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Good',
+      'Size word with Size': 'Size 10',
+      'Size': '10'
+    }
+  },
+  {
+    id: 'belt',
+    name: "Men's Leather Belt",
+    badge: "Accessories / Belts",
+    data: {
+      'Brand': 'Fossil',
+      'Gender / Department': 'Mens',
+      'Gender': 'Mens',
+      'Color': 'Brown',
+      'SEO Keywords': 'Classic Everyday Casual',
+      'Key Features': 'Reversible Buckle',
+      'Product Style': 'Reversible Leather Belt',
+      'Product Type': 'Belt',
+      'Item Type': 'Leather Belt',
+      'Model / Series': 'Classic',
+      'Material': 'Genuine Leather',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Good',
+      'Size word with Size': 'Size 34',
+      'Size': '34'
+    }
+  },
+  {
+    id: 'watch',
+    name: "Men's Chronograph Watch",
+    badge: "Watches",
+    data: {
+      'Brand': 'Fossil',
+      'Gender / Department': 'Mens',
+      'Gender': 'Mens',
+      'Color': 'Silver',
+      'SEO Keywords': 'Classic Gift Formal',
+      'Key Features': 'Stainless Steel Chronograph',
+      'Product Style': 'Classic Chronograph',
+      'Product Type': 'Watch',
+      'Item Type': 'Wrist Watch',
+      'Model / Series': 'Grant',
+      'Material': 'Stainless Steel',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Excellent',
+      'Size word with Size': 'One Size',
+      'Size': 'OS'
+    }
+  },
+  {
+    id: 'sweatpants',
+    name: "Men's Sweatpants",
+    badge: "Loungewear",
+    data: {
+      'Brand': 'Nike',
+      'Gender / Department': 'Mens',
+      'Gender': 'Mens',
+      'Color': 'Gray',
+      'SEO Keywords': 'Comfy Loungewear Casual',
+      'Key Features': 'Elastic Waist Drawstring',
+      'Product Style': 'Tapered Jogger',
+      'Product Type': 'Sweatpants',
+      'Item Type': 'Joggers',
+      'Model / Series': 'Club Fleece',
+      'Material': 'Cotton Blend Fleece',
+      'Pattern': 'Solid',
+      'Condition': 'Pre-Owned Good',
       'Size word with Size': 'Size L',
       'Size': 'L'
     }
@@ -304,8 +666,21 @@ const SearchableDropdown = ({ value, onSelect, options = [], placeholder = 'Sele
   );
 };
 
+const ToggleSwitch = ({ checked, onChange }) => (
+  <button
+    type="button"
+    role="switch"
+    aria-checked={checked}
+    onClick={() => onChange(!checked)}
+    className={`relative w-10 h-6 rounded-full transition-colors shrink-0 cursor-pointer ${checked ? 'bg-indigo-600' : 'bg-slate-200'}`}
+  >
+    <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-transform ${checked ? 'translate-x-4' : 'translate-x-0'}`} />
+  </button>
+);
+
 const Rules = () => {
   const { toast, confirm } = useNotification();
+  const sequenceScrollRef = useRef(null);
   const [rules, setRules] = useState([]);
   const [showRuleList, setShowRuleList] = useState(false);
   const [ruleName, setRuleName] = useState('');
@@ -334,6 +709,81 @@ const Rules = () => {
   // Weight & Dimensions State
   const [packageWeight, setPackageWeight] = useState({ lbs: 0, oz: 0 });
   const [packageDimensions, setPackageDimensions] = useState({ length: 0, width: 0, height: 0 });
+
+  // AI Pricing Strategy State
+  const [priceEndingType, setPriceEndingType] = useState('99');
+  const [customEnding, setCustomEnding] = useState('');
+  const [marketSource, setMarketSource] = useState('sold_comps');
+  const [marketPosition, setMarketPosition] = useState('mid');
+  const [pricingMarketplace, setPricingMarketplace] = useState('ebay');
+  const [offersEnabled, setOffersEnabled] = useState(false);
+  const [offerType, setOfferType] = useState('percentage');
+  const [offerValue, setOfferValue] = useState(15);
+  const [freeShippingEnabled, setFreeShippingEnabled] = useState(false);
+  const [estimatedShippingCost, setEstimatedShippingCost] = useState(8);
+  const [mercariShippingCarrier, setMercariShippingCarrier] = useState('');
+  const [promotionEnabled, setPromotionEnabled] = useState(false);
+  const [promotionRate, setPromotionRate] = useState(5);
+
+  // Mercari's real carrier rates for the package weight/dimensions already set in the Weight &
+  // Dimensions section above - reused here instead of asking for the same weight twice.
+  const mercariCarrierOptions = useMemo(() => getMercariCarrierOptions({
+    lbs: packageWeight.lbs,
+    oz: packageWeight.oz,
+    fitsShoebox: !(packageDimensions.length || packageDimensions.width || packageDimensions.height),
+    length: packageDimensions.length,
+    width: packageDimensions.width,
+    height: packageDimensions.height
+  }), [packageWeight, packageDimensions]);
+
+  // Live price preview from the sample market data above, following the exact calculation order from
+  // the Pricing Rule Engine spec: base -> offer room -> shipping recovery -> promotion recovery -> ending.
+  const pricePreview = useMemo(() => {
+    const base = SAMPLE_MARKET_DATA[marketSource][marketPosition];
+    const sourceLabel = marketSource === 'sold_comps' ? 'Sold Comps' : 'Active Listings';
+    const positionLabel = marketPosition.charAt(0).toUpperCase() + marketPosition.slice(1);
+    const steps = [{ label: `Base Price (${sourceLabel} - ${positionLabel})`, value: base }];
+
+    let amount = base;
+    if (offersEnabled) {
+      const before = amount;
+      if (offerType === 'percentage') {
+        const rate = Math.min(Math.max(Number(offerValue) || 0, 0), 95) / 100;
+        amount = amount / (1 - rate);
+      } else {
+        amount = amount + (Number(offerValue) || 0);
+      }
+      steps.push({ label: `Offer Room (${offerType === 'percentage' ? `${offerValue}%` : `$${offerValue}`})`, value: amount - before });
+    }
+
+    if (freeShippingEnabled) {
+      const isMercari = pricingMarketplace === 'mercari';
+      const selectedCarrier = isMercari ? mercariCarrierOptions.find(c => c.carrier === mercariShippingCarrier) : null;
+      const cost = isMercari ? Number(selectedCarrier?.price || 0) : (Number(estimatedShippingCost) || 0);
+      amount += cost;
+      steps.push({ label: isMercari ? `Shipping Cost (Mercari ${selectedCarrier?.carrier || ''})` : 'Shipping Cost', value: cost });
+    }
+
+    if (promotionEnabled) {
+      const before = amount;
+      const rate = Math.min(Math.max(Number(promotionRate) || 0, 0), 95) / 100;
+      amount = amount / (1 - rate);
+      steps.push({ label: `Promotion Recovery (${promotionRate}%)`, value: amount - before });
+    }
+
+    const preEnding = amount;
+    const final = applyPriceEnding(preEnding, priceEndingType, customEnding);
+    return { base, steps, preEnding, final };
+  }, [marketSource, marketPosition, offersEnabled, offerType, offerValue, freeShippingEnabled, estimatedShippingCost, pricingMarketplace, mercariShippingCarrier, mercariCarrierOptions, promotionEnabled, promotionRate, priceEndingType, customEnding]);
+
+  // Keep the selected Mercari carrier valid as the package weight/dimensions (Section 5) change -
+  // same auto-pick behavior as the real Mercari listing form.
+  useEffect(() => {
+    if (pricingMarketplace !== 'mercari' || mercariCarrierOptions.length === 0) return;
+    if (!mercariCarrierOptions.some(c => c.carrier === mercariShippingCarrier)) {
+      setMercariShippingCarrier(mercariCarrierOptions[0].carrier);
+    }
+  }, [pricingMarketplace, mercariCarrierOptions, mercariShippingCarrier]);
 
   const [ebayPolicies, setEbayPolicies] = useState({
     fulfillment: [],
@@ -402,6 +852,23 @@ const Rules = () => {
 
   const removeFieldFromSequence = (field) => {
     setTitleSequence(titleSequence.filter(f => f !== field));
+  };
+
+  // Auto-scrolls the Active Sequence row while dragging a chip near its left/right edge, so a chip
+  // can still be dragged all the way to the other end even when the row is wider than the screen
+  // and has its own scrollbar - otherwise the drag gesture has no way to reach past what's visible.
+  const handleSequenceDragScroll = (event, info) => {
+    const container = sequenceScrollRef.current;
+    if (!container) return;
+    const rect = container.getBoundingClientRect();
+    const edge = 60;
+    const maxSpeed = 16;
+    const x = info.point.x;
+    if (x < rect.left + edge) {
+      container.scrollLeft -= maxSpeed * ((rect.left + edge - x) / edge);
+    } else if (x > rect.right - edge) {
+      container.scrollLeft += maxSpeed * ((x - (rect.right - edge)) / edge);
+    }
   };
 
   const applyPreset = (preset) => {
@@ -514,6 +981,19 @@ const Rules = () => {
     setLocationKey('');
     setPackageWeight({ lbs: 0, oz: 0 });
     setPackageDimensions({ length: 0, width: 0, height: 0 });
+    setPriceEndingType('99');
+    setCustomEnding('');
+    setMarketSource('sold_comps');
+    setMarketPosition('mid');
+    setPricingMarketplace('ebay');
+    setOffersEnabled(false);
+    setOfferType('percentage');
+    setOfferValue(15);
+    setFreeShippingEnabled(false);
+    setEstimatedShippingCost(8);
+    setMercariShippingCarrier('');
+    setPromotionEnabled(false);
+    setPromotionRate(5);
     setEditingId(null);
   };
 
@@ -537,6 +1017,19 @@ const Rules = () => {
     setLocationKey(rule.locationKey || '');
     setPackageWeight(rule.packageWeight || { lbs: 0, oz: 0 });
     setPackageDimensions(rule.packageDimensions || { length: 0, width: 0, height: 0 });
+    setPriceEndingType(rule.priceEndingType || '99');
+    setCustomEnding(rule.customEnding || '');
+    setMarketSource(rule.marketSource || 'sold_comps');
+    setMarketPosition(rule.marketPosition || 'mid');
+    setPricingMarketplace(rule.pricingMarketplace || 'ebay');
+    setOffersEnabled(!!rule.offersEnabled);
+    setOfferType(rule.offerType || 'percentage');
+    setOfferValue(rule.offerValue ?? 15);
+    setFreeShippingEnabled(!!rule.freeShippingEnabled);
+    setEstimatedShippingCost(rule.estimatedShippingCost ?? 8);
+    setMercariShippingCarrier(rule.mercariShippingCarrier || '');
+    setPromotionEnabled(!!rule.promotionEnabled);
+    setPromotionRate(rule.promotionRate ?? 5);
     setEditingId(rule._id || rule.id);
     setShowRuleList(false);
   };
@@ -573,7 +1066,22 @@ const Rules = () => {
       returnPolicyId,
       locationKey,
       packageWeight,
-      packageDimensions
+      packageDimensions,
+      priceEndingType,
+      customEnding: priceEndingType === 'custom' ? Number(customEnding) || 0 : 0,
+      marketSource,
+      marketPosition,
+      pricingMarketplace,
+      offersEnabled,
+      offerType,
+      offerValue: Number(offerValue) || 0,
+      freeShippingEnabled,
+      estimatedShippingCost: pricingMarketplace === 'mercari'
+        ? Number(mercariCarrierOptions.find(c => c.carrier === mercariShippingCarrier)?.price || 0)
+        : (Number(estimatedShippingCost) || 0),
+      mercariShippingCarrier: pricingMarketplace === 'mercari' ? mercariShippingCarrier : '',
+      promotionEnabled,
+      promotionRate: Number(promotionRate) || 0
     };
 
     try {
@@ -662,69 +1170,51 @@ const Rules = () => {
                   <Zap size={18} className="text-amber-500" /> Title Construction & Live Preview
                 </label>
                 <p className="text-slate-400 text-xs font-medium mt-0.5">
-                  Drag and drop tokens to order your listing titles. See how your titles format with real product samples.
+                  Click attributes below to add them, then drag to put them in order. See how your titles format with real product samples.
                 </p>
               </div>
               <Badge variant="indigo" className="self-start sm:self-auto">Drag & Drop Enabled</Badge>
             </div>
 
             {/* LIVE DYNAMIC EXAMPLE PREVIEW WIDGET */}
-            <div className="bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950 rounded-3xl p-6 sm:p-7 text-white shadow-xl shadow-slate-900/10 border border-slate-800 space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+            <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200 space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-2.5 w-2.5 relative">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                   </span>
-                  <span className="text-xs font-black uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                    <Eye size={14} className="text-indigo-400" /> Live Simulated Title Output
+                  <span className="text-xs font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                    <Eye size={14} className="text-indigo-500" /> Live Simulated Title Output
                   </span>
                 </div>
 
-                {/* Sample Product Switcher */}
-                <div className="flex items-center flex-wrap gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
-                  <span className="text-[10px] font-bold text-slate-400 px-2 uppercase">Sample:</span>
-                  {SAMPLE_PRODUCTS.map((prod, idx) => (
-                    <button
-                      key={prod.id}
-                      type="button"
-                      onClick={() => setSelectedSampleIndex(idx)}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
-                        selectedSampleIndex === idx
-                          ? 'bg-indigo-600 text-white shadow-sm'
-                          : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-                      }`}
-                    >
-                      {prod.badge}
-                    </button>
-                  ))}
+                {/* Sample Product Switcher - searchable dropdown over common resale categories */}
+                <div className="flex items-center gap-2 w-full sm:w-64">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase shrink-0">Sample:</span>
+                  <SearchableDropdown
+                    value={SAMPLE_PRODUCTS[selectedSampleIndex]?.id}
+                    onSelect={(id) => {
+                      const idx = SAMPLE_PRODUCTS.findIndex(p => p.id === id);
+                      if (idx >= 0) setSelectedSampleIndex(idx);
+                    }}
+                    options={SAMPLE_PRODUCTS.map(p => ({ id: p.id, label: p.badge }))}
+                    placeholder="Select a category..."
+                  />
                 </div>
               </div>
 
-              {/* Main Simulated Title Output */}
-              <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 relative group">
+              {/* Main Simulated Title Output - plain text, exactly as it would appear as a real
+                  eBay/Poshmark title. The field/value breakdown lives in the Active Sequence chips
+                  below instead of repeating here. */}
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 relative group">
                 {titleSequence.length === 0 ? (
-                  <div className="py-4 text-center text-slate-500 text-sm font-medium italic">
+                  <div className="py-4 text-center text-slate-400 text-sm font-medium italic">
                     Select attributes below to generate the live example title...
                   </div>
                 ) : (
-                  <div className="space-y-3">
-                    <div className="text-base sm:text-lg font-bold text-slate-100 tracking-tight leading-relaxed select-all">
-                      {simulatedTitle}
-                    </div>
-                    
-                    {/* Token Breakdown Pills */}
-                    <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/60">
-                      {previewTokens.map((t, idx) => (
-                        <span
-                          key={idx}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700/60 text-[11px] font-semibold text-slate-300"
-                        >
-                          <span className="text-slate-400 text-[10px] uppercase font-bold">{t.field}:</span>
-                          <span className="text-indigo-300 font-bold">{t.value}</span>
-                        </span>
-                      ))}
-                    </div>
+                  <div className="text-base sm:text-lg font-bold text-slate-800 tracking-tight leading-relaxed select-all">
+                    {simulatedTitle}
                   </div>
                 )}
 
@@ -732,10 +1222,10 @@ const Rules = () => {
                   <button
                     type="button"
                     onClick={handleCopyTitle}
-                    className="absolute top-4 right-4 p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl border border-slate-700 transition-all opacity-80 group-hover:opacity-100"
+                    className="absolute top-4 right-4 p-2 bg-white hover:bg-slate-100 text-slate-500 hover:text-slate-800 rounded-xl border border-slate-200 transition-all opacity-80 group-hover:opacity-100 shadow-sm"
                     title="Copy simulated title"
                   >
-                    {copiedTitle ? <CheckCheck size={15} className="text-emerald-400" /> : <Copy size={15} />}
+                    {copiedTitle ? <CheckCheck size={15} className="text-emerald-500" /> : <Copy size={15} />}
                   </button>
                 )}
               </div>
@@ -746,22 +1236,22 @@ const Rules = () => {
                   <span className="text-slate-400 font-medium">Character Length:</span>
                   <span className={`font-black px-2 py-0.5 rounded-md ${
                     isOverLimit
-                      ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
+                      ? 'bg-rose-50 text-rose-600 border border-rose-200'
                       : isNearLimit
-                      ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                      : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                      ? 'bg-amber-50 text-amber-600 border border-amber-200'
+                      : 'bg-emerald-50 text-emerald-600 border border-emerald-200'
                   }`}>
                     {charLength} / 80 Chars
                   </span>
                   {isOverLimit && (
-                    <span className="text-rose-400 text-[11px] font-bold flex items-center gap-1">
+                    <span className="text-rose-500 text-[11px] font-bold flex items-center gap-1">
                       <AlertTriangle size={13} /> Exceeds 80 char eBay / Poshmark limit
                     </span>
                   )}
                 </div>
 
                 <div className="text-[11px] text-slate-400 font-medium">
-                  Testing with: <strong className="text-slate-200">{currentSample.name}</strong> ({currentSample.data.Brand})
+                  Testing with: <strong className="text-slate-600">{currentSample.name}</strong> ({currentSample.data.Brand})
                 </div>
               </div>
             </div>
@@ -777,45 +1267,57 @@ const Rules = () => {
                 </span>
               </div>
 
-              <div className="min-h-[90px] p-5 bg-slate-50/70 rounded-2xl border-2 border-dashed border-slate-200 relative">
-                <Reorder.Group 
-                  axis="x" 
-                  values={titleSequence} 
-                  onReorder={setTitleSequence}
-                  className="flex flex-wrap gap-2.5"
-                >
-                  {titleSequence.length === 0 && (
-                    <div className="absolute inset-0 flex items-center justify-center text-slate-400 text-xs font-semibold italic">
-                      Click any attribute button below to start assembling your title sequence...
-                    </div>
-                  )}
-                  <AnimatePresence>
-                    {titleSequence.map((field, idx) => (
-                      <Reorder.Item
-                        key={field}
-                        value={field}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.8 }}
-                        className="px-3.5 py-2 bg-white border border-slate-200 rounded-xl shadow-sm flex items-center gap-2 cursor-grab active:cursor-grabbing hover:border-indigo-400 hover:shadow-md transition-all group"
-                      >
-                        <span className="w-5 h-5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-black flex items-center justify-center">
-                          {idx + 1}
-                        </span>
-                        <GripVertical size={14} className="text-slate-300 group-hover:text-slate-500" />
-                        <span className="text-xs font-black text-slate-700">{field}</span>
-                        <button
-                          type="button"
-                          onClick={() => removeFieldFromSequence(field)}
-                          className="ml-1 p-1 text-slate-300 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-all cursor-pointer"
-                          title="Remove from sequence"
+              <div className="min-h-[70px] p-3 bg-slate-50/70 rounded-2xl border-2 border-dashed border-slate-200 relative">
+                {titleSequence.length === 0 ? (
+                  <div className="flex items-center justify-center h-full text-slate-400 text-xs font-semibold italic py-5">
+                    Click any attribute button below to start assembling your title sequence...
+                  </div>
+                ) : (
+                  /* A single row that scrolls sideways instead of wrapping onto a second line - drag
+                     position stays correct no matter how many attributes are picked (wrapping onto
+                     multiple rows is what broke drag positions before), and it stays compact instead
+                     of growing a full row of height per attribute. Drag any chip straight to either
+                     end to move it there in one motion. */
+                  <Reorder.Group
+                    ref={sequenceScrollRef}
+                    axis="x"
+                    values={titleSequence}
+                    onReorder={setTitleSequence}
+                    className="flex flex-nowrap gap-2 overflow-x-auto pb-1"
+                  >
+                    <AnimatePresence>
+                      {titleSequence.map((field, idx) => (
+                        <Reorder.Item
+                          key={field}
+                          value={field}
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          onDrag={handleSequenceDragScroll}
+                          className="pl-2.5 pr-1.5 py-1.5 bg-white border border-slate-200 rounded-xl shadow-sm flex items-center gap-1.5 cursor-grab active:cursor-grabbing hover:border-indigo-400 hover:shadow-md transition-colors shrink-0"
                         >
-                          <X size={13} />
-                        </button>
-                      </Reorder.Item>
-                    ))}
-                  </AnimatePresence>
-                </Reorder.Group>
+                          <span className="w-4.5 h-4.5 rounded-full bg-slate-100 text-slate-500 text-[9px] font-black flex items-center justify-center shrink-0">
+                            {idx + 1}
+                          </span>
+                          <span className="text-xs font-black text-slate-700 whitespace-nowrap">
+                            {field}
+                            {previewTokens[idx]?.value && (
+                              <span className="text-indigo-600 font-bold">: {previewTokens[idx].value}</span>
+                            )}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => removeFieldFromSequence(field)}
+                            className="p-0.5 text-slate-300 hover:text-rose-500 hover:bg-rose-50 rounded-md transition-all cursor-pointer shrink-0"
+                            title="Remove from sequence"
+                          >
+                            <X size={13} />
+                          </button>
+                        </Reorder.Item>
+                      ))}
+                    </AnimatePresence>
+                  </Reorder.Group>
+                )}
               </div>
             </div>
 
@@ -853,13 +1355,13 @@ const Rules = () => {
                 Add Attributes to Sequence
               </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {ATTRIBUTE_CATEGORIES.map((cat) => (
-                  <div key={cat.category} className="bg-slate-50/60 rounded-2xl p-4 border border-slate-100 space-y-2.5">
-                    <div className="text-[11px] font-black text-slate-600 uppercase tracking-wider">
+                  <div key={cat.category} className="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
+                    <div className="text-[11px] font-black text-slate-500 uppercase tracking-wider">
                       {cat.category}
                     </div>
-                    <div className="space-y-1.5">
+                    <div className="space-y-2">
                       {cat.fields.map((f) => {
                         const isSelected = titleSequence.includes(f.name);
                         return (
@@ -868,18 +1370,18 @@ const Rules = () => {
                             type="button"
                             onClick={() => addFieldToSequence(f.name)}
                             disabled={isSelected}
-                            className={`w-full text-left p-2.5 rounded-xl border text-xs font-bold transition-all flex items-center justify-between gap-2 ${
+                            className={`w-full text-left p-3 rounded-xl border text-sm font-bold transition-all flex items-center justify-between gap-2 ${
                               isSelected
-                                ? 'bg-indigo-50 border-indigo-200 text-indigo-700 opacity-60 cursor-not-allowed'
-                                : 'bg-white border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-600 hover:shadow-sm'
+                                ? 'bg-indigo-50 border-indigo-200 text-indigo-700 opacity-70 cursor-not-allowed'
+                                : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-indigo-400 hover:bg-white hover:text-indigo-600 hover:shadow-sm'
                             }`}
                           >
                             <div className="min-w-0">
                               <div className="truncate">{f.name}</div>
-                              <div className="text-[9px] font-normal text-slate-400 truncate">{f.example}</div>
+                              <div className="text-[10px] font-normal text-slate-400 truncate mt-0.5">{f.example}</div>
                             </div>
                             <span className="shrink-0">
-                              {isSelected ? <Check size={14} className="text-indigo-600" /> : <Plus size={14} />}
+                              {isSelected ? <Check size={16} className="text-indigo-600" /> : <Plus size={16} />}
                             </span>
                           </button>
                         );
@@ -909,10 +1411,10 @@ const Rules = () => {
                   }}
                   className="flex-1 h-11 px-4 bg-white border border-slate-200 rounded-xl text-xs font-bold focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10 outline-none transition-all shadow-sm"
                 />
-                <button 
+                <button
                   type="button"
                   onClick={handleAddCustomField}
-                  className="h-11 px-6 bg-slate-900 text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition-all flex items-center gap-1.5 shadow-md shrink-0"
+                  className="h-11 px-6 bg-indigo-600 text-white text-xs font-bold rounded-xl hover:bg-indigo-700 transition-all flex items-center gap-1.5 shadow-sm shrink-0"
                 >
                   <Plus size={14} /> Add Tag
                 </button>
@@ -1117,6 +1619,292 @@ const Rules = () => {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+
+          {/* Section 6: AI Pricing Strategy */}
+          <div className="pt-8 border-t border-slate-100 space-y-5">
+            <div>
+              <label className="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center">
+                <DollarSign size={16} className="mr-2 text-emerald-600 shrink-0" /> AI Pricing Strategy
+              </label>
+              <p className="text-[11px] font-bold text-slate-400 mt-1 ml-[26px]">Configure how eLister AI calculates the perfect price for your listings.</p>
+            </div>
+
+            {/* 1. Price Ending */}
+            <div className="bg-slate-50 rounded-2xl border border-slate-100 p-4 space-y-3">
+              <div className="flex items-center gap-2.5">
+                <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <p className="text-xs font-black text-slate-700">Price Ending Rule</p>
+                  <p className="text-[10px] font-bold text-slate-400">Choose how the final price should end.</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 pl-[30px]">
+                {['99', '50', '00'].map(opt => (
+                  <button
+                    key={opt}
+                    type="button"
+                    onClick={() => setPriceEndingType(opt)}
+                    className={`px-4 py-2 rounded-xl text-xs font-black border transition-all cursor-pointer ${priceEndingType === opt ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-200'}`}
+                  >
+                    .{opt}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => setPriceEndingType('custom')}
+                  className={`px-4 py-2 rounded-xl text-xs font-black border transition-all cursor-pointer ${priceEndingType === 'custom' ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-200'}`}
+                >
+                  Custom
+                </button>
+                {priceEndingType === 'custom' && (
+                  <div className="relative">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">.</span>
+                    <input
+                      type="number"
+                      min="0"
+                      max="99"
+                      value={customEnding}
+                      onChange={(e) => setCustomEnding(e.target.value)}
+                      placeholder="95"
+                      className="w-20 h-9 pl-5 pr-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none"
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* 2. Market Price Strategy */}
+            <div className="bg-slate-50 rounded-2xl border border-slate-100 p-4 space-y-3">
+              <div className="flex items-center gap-2.5">
+                <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <p className="text-xs font-black text-slate-700">Market Price Strategy</p>
+                  <p className="text-[10px] font-bold text-slate-400">Choose which market data to use and where to position your price.</p>
+                </div>
+              </div>
+              <div className="pl-[30px] space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setMarketSource('sold_comps')}
+                    className={`text-left p-3.5 rounded-xl border-2 transition-all cursor-pointer ${marketSource === 'sold_comps' ? 'border-indigo-500 bg-indigo-50/60' : 'border-slate-200 bg-white hover:border-indigo-200'}`}
+                  >
+                    <p className="text-xs font-black text-slate-800 flex items-center gap-1.5">
+                      Sold Comp Prices {marketSource === 'sold_comps' && <CheckCircle2 size={13} className="text-indigo-600" />}
+                    </p>
+                    <p className="text-[10px] font-bold text-slate-400 mt-0.5">Prices of similar items that have actually sold.</p>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMarketSource('active_listings')}
+                    className={`text-left p-3.5 rounded-xl border-2 transition-all cursor-pointer ${marketSource === 'active_listings' ? 'border-indigo-500 bg-indigo-50/60' : 'border-slate-200 bg-white hover:border-indigo-200'}`}
+                  >
+                    <p className="text-xs font-black text-slate-800 flex items-center gap-1.5">
+                      Active Listing Prices {marketSource === 'active_listings' && <CheckCircle2 size={13} className="text-indigo-600" />}
+                    </p>
+                    <p className="text-[10px] font-bold text-slate-400 mt-0.5">Current asking prices of competitors.</p>
+                  </button>
+                </div>
+
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-wider ml-1">Select Pricing Position</p>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { k: 'bottom', label: 'Bottom', sub: '25th Percentile' },
+                    { k: 'mid', label: 'Mid', sub: '50th Percentile' },
+                    { k: 'top', label: 'Top', sub: '75th Percentile' }
+                  ].map(opt => (
+                    <button
+                      key={opt.k}
+                      type="button"
+                      onClick={() => setMarketPosition(opt.k)}
+                      className={`p-3 rounded-xl border-2 text-center transition-all cursor-pointer ${marketPosition === opt.k ? 'border-indigo-500 bg-indigo-50/60' : 'border-slate-200 bg-white hover:border-indigo-200'}`}
+                    >
+                      <p className="text-xs font-black text-slate-800">{opt.label}</p>
+                      <p className="text-[9px] font-bold text-slate-400 mt-0.5">{opt.sub}</p>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2 text-[10.5px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-xl px-3 py-2">
+                  <CheckCheck size={13} className="shrink-0" />
+                  <span>
+                    Sample analysis: {SAMPLE_MARKET_DATA[marketSource].count} {marketSource === 'sold_comps' ? 'sold comps' : 'active listings'} ({SAMPLE_MARKET_DATA[marketSource].range}) - Median ${SAMPLE_MARKET_DATA[marketSource].mid.toFixed(2)}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* 3. Room for Offers */}
+            <div className="bg-slate-50 rounded-2xl border border-slate-100 p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">3</span>
+                  <div>
+                    <p className="text-xs font-black text-slate-700">Room for Offers</p>
+                    <p className="text-[10px] font-bold text-slate-400">Add extra margin to allow for buyer negotiations.</p>
+                  </div>
+                </div>
+                <ToggleSwitch checked={offersEnabled} onChange={setOffersEnabled} />
+              </div>
+              {offersEnabled && (
+                <div className="pl-[30px] flex flex-wrap items-center gap-3">
+                  <div className="flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1">
+                    <button
+                      type="button"
+                      onClick={() => setOfferType('percentage')}
+                      className={`px-3 py-1.5 rounded-lg text-[11px] font-black transition-all cursor-pointer ${offerType === 'percentage' ? 'bg-indigo-600 text-white' : 'text-slate-500'}`}
+                    >
+                      Percentage
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setOfferType('fixed')}
+                      className={`px-3 py-1.5 rounded-lg text-[11px] font-black transition-all cursor-pointer ${offerType === 'fixed' ? 'bg-indigo-600 text-white' : 'text-slate-500'}`}
+                    >
+                      Fixed Amount
+                    </button>
+                  </div>
+                  <div className="relative">
+                    {offerType === 'fixed' && <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">$</span>}
+                    <input
+                      type="number"
+                      min="0"
+                      value={offerValue}
+                      onChange={(e) => setOfferValue(e.target.value)}
+                      className={`w-28 h-9 pr-7 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none ${offerType === 'fixed' ? 'pl-6' : 'pl-3'}`}
+                    />
+                    {offerType === 'percentage' && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">%</span>}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* 4. Free Shipping */}
+            <div className="bg-slate-50 rounded-2xl border border-slate-100 p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">4</span>
+                  <div>
+                    <p className="text-xs font-black text-slate-700">Free Shipping</p>
+                    <p className="text-[10px] font-bold text-slate-400">Include shipping cost in the price for the selected marketplace.</p>
+                  </div>
+                </div>
+                <ToggleSwitch checked={freeShippingEnabled} onChange={setFreeShippingEnabled} />
+              </div>
+              {freeShippingEnabled && (
+                <div className="pl-[30px] flex flex-wrap items-end gap-3">
+                  <div className="space-y-1.5">
+                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-wider ml-1">Marketplace</label>
+                    <div className="relative">
+                      <Truck size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <select
+                        value={pricingMarketplace}
+                        onChange={(e) => setPricingMarketplace(e.target.value)}
+                        className="h-9 pl-8 pr-8 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none appearance-none cursor-pointer"
+                      >
+                        <option value="ebay">eBay</option>
+                        <option value="poshmark">Poshmark</option>
+                        <option value="mercari">Mercari</option>
+                        <option value="etsy">Etsy</option>
+                      </select>
+                      <ChevronDown size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    </div>
+                  </div>
+                  {pricingMarketplace === 'mercari' ? (
+                    <div className="space-y-1.5 w-full">
+                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-wider ml-1">
+                        Mercari Shipping Rate (from Package Weight & Dimensions above)
+                      </label>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        {mercariCarrierOptions.map(opt => (
+                          <button
+                            key={opt.carrier}
+                            type="button"
+                            onClick={() => setMercariShippingCarrier(opt.carrier)}
+                            className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${mercariShippingCarrier === opt.carrier ? 'border-indigo-500 bg-indigo-50/60' : 'border-slate-200 bg-white hover:border-indigo-200'}`}
+                          >
+                            <p className="text-[11px] font-black text-slate-800 leading-tight">{opt.carrier}</p>
+                            <div className="flex items-center justify-between mt-1">
+                              <span className="text-[9px] font-bold text-slate-400 uppercase">Up to {opt.weightText}</span>
+                              <span className="text-xs font-extrabold text-slate-800">${opt.price}</span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="space-y-1.5">
+                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-wider ml-1">Estimated Shipping Cost</label>
+                      <div className="relative">
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">$</span>
+                        <input
+                          type="number"
+                          min="0"
+                          value={estimatedShippingCost}
+                          onChange={(e) => setEstimatedShippingCost(e.target.value)}
+                          className="w-28 h-9 pl-6 pr-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none"
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* 5. Cover Promotion Charges */}
+            <div className="bg-slate-50 rounded-2xl border border-slate-100 p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">5</span>
+                  <div>
+                    <p className="text-xs font-black text-slate-700">Cover Promotion Charges</p>
+                    <p className="text-[10px] font-bold text-slate-400">Recover the cost of promoted listings.</p>
+                  </div>
+                </div>
+                <ToggleSwitch checked={promotionEnabled} onChange={setPromotionEnabled} />
+              </div>
+              {promotionEnabled && (
+                <div className="pl-[30px] space-y-1.5">
+                  <label className="text-[9px] font-black text-slate-400 uppercase tracking-wider ml-1">Promotion Rate</label>
+                  <div className="relative w-28">
+                    <Percent size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <input
+                      type="number"
+                      min="0"
+                      max="95"
+                      value={promotionRate}
+                      onChange={(e) => setPromotionRate(e.target.value)}
+                      className="w-full h-9 pl-8 pr-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* AI Price Preview */}
+            <div className="bg-gradient-to-br from-indigo-600 to-violet-600 rounded-2xl p-5 text-white space-y-3 shadow-sm">
+              <div className="flex items-center justify-between">
+                <p className="text-[10px] font-black uppercase tracking-wider text-indigo-100">AI Price Preview (sample)</p>
+                <span className="flex items-center gap-1.5 text-[10px] font-black text-indigo-100">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Live Preview
+                </span>
+              </div>
+              <p className="text-3xl font-black">${pricePreview.final.toFixed(2)}</p>
+              <div className="space-y-1 pt-2 border-t border-white/15">
+                {pricePreview.steps.map((s, i) => (
+                  <div key={i} className="flex justify-between text-[11px] font-bold text-indigo-100">
+                    <span>{s.label}</span>
+                    <span>${s.value.toFixed(2)}</span>
+                  </div>
+                ))}
+                <div className="flex justify-between text-[11px] font-black text-white pt-1.5 mt-1 border-t border-white/15">
+                  <span>Pre-Ending Price</span>
+                  <span>${pricePreview.preEnding.toFixed(2)}</span>
+                </div>
+              </div>
+              <p className="text-[10px] font-bold text-indigo-100/80 pt-1">Calculated from sample market data shown above - real comps will populate once connected.</p>
             </div>
           </div>
 

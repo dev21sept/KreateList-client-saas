@@ -4,6 +4,9 @@ const Product = require('../models/Product');
 const { scrapeDepopShop } = require('../services/externalImportService');
 const { publishToDepop } = require('../services/backendPublishService');
 const { loginToDepopInteractive } = require('../services/depopLoginService');
+const { runBackgroundInventorySyncCycle } = require('../services/backgroundSyncService');
+const { runFullAccountAnalysis } = require('../services/adaptiveAnalysisOrchestrator');
+const { cleanupPlatformDisconnect } = require('../services/platformDisconnectService');
 
 async function resolveDepopUsernameViaPuppeteer(accessToken) {
   let browser = null;
@@ -121,9 +124,7 @@ exports.depopConnect = async (req, res) => {
         accessToken: '',
         connectedAt: null
       };
-      // Clean up local product drafts imported from Depop
-      await Product.deleteMany({ user: req.user.id, source: 'depop' });
-      await Listing.deleteMany({ user: req.user.id, platform: 'depop', depopListingId: { $exists: true, $ne: '' } });
+      await cleanupPlatformDisconnect(req.user.id, 'depop');
       await user.save();
       return res.status(200).json({
         success: true,
@@ -182,6 +183,13 @@ exports.depopConnect = async (req, res) => {
 
     await user.save();
 
+    runBackgroundInventorySyncCycle([user._id]).catch(e =>
+      console.error('[Depop Controller] Post-connect sync failed:', e.message)
+    );
+    runFullAccountAnalysis(user._id).catch(e =>
+      console.error('[Depop Controller] Post-connect Adaptive AI analysis failed:', e.message)
+    );
+
     res.status(200).json({
       success: true,
       message: 'Depop account connected successfully!',
@@ -221,6 +229,13 @@ exports.depopConnectInteractive = async (req, res) => {
     };
 
     await user.save();
+
+    runBackgroundInventorySyncCycle([user._id]).catch(e =>
+      console.error('[Depop Controller] Post-connect sync failed:', e.message)
+    );
+    runFullAccountAnalysis(user._id).catch(e =>
+      console.error('[Depop Controller] Post-connect Adaptive AI analysis failed:', e.message)
+    );
 
     res.status(200).json({
       success: true,
@@ -688,8 +703,7 @@ function mapRawDepopProduct(item) {
     }
   }
   
-  const customSku = item.sku || item.skuCode || item.sku_code || item.supplierSku || item.supplier_sku;
-  const generatedSku = customSku || `D-${depopId || Date.now().toString().substring(8)}`;
+  const generatedSku = item.sku || item.skuCode || item.sku_code || item.supplierSku || item.supplier_sku || '';
   
   return {
     title: title.trim(),

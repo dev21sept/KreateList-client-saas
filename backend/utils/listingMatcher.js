@@ -5,6 +5,8 @@
  * 2. Marketplace sales & orders reconciliation (Auto-Delist / Sold Tracker)
  */
 
+const { modelNumbersCompatible } = require('../services/mergeMatcher');
+
 const STOP_WORDS = new Set([
   'a', 'about', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'for', 'from',
   'has', 'he', 'in', 'is', 'it', 'its', 'of', 'on', 'that', 'the', 'to',
@@ -380,6 +382,12 @@ function isStrictMatch(itemA, itemB, minTitleScore = 0.88) {
   const bA = extractBrand(itemA.brand || titleA);
   const bB = extractBrand(itemB.brand || titleB);
   if (bA && bB && bA !== bB) {
+    return false;
+  }
+
+  // 6b. Style/Model Number Guard - "Levi's 529 Straight Leg" vs "Levi's 517 Bootcut" share brand,
+  // generic size and most other words, but a differing 3-digit style number means a different item.
+  if (!modelNumbersCompatible(titleA, titleB)) {
     return false;
   }
 

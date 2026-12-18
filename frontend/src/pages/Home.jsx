@@ -1,985 +1,777 @@
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Zap,
-  Shield,
-  BarChart3,
-  Rocket,
-  Check,
-  ArrowRight,
-  Sparkles,
-  RefreshCw,
-  Sliders,
-  Layers,
-  ShoppingBag,
-  Clock,
-  CheckCircle2,
-  AlertTriangle,
-  ChevronLeft,
-  ChevronRight,
-  TrendingUp,
-  Cpu,
-  Globe2,
-  ExternalLink,
-  Laptop
-} from 'lucide-react';
-import { Link, useSearchParams, useNavigate } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import Lenis from 'lenis';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import CountUp from '../components/CountUp';
+import './Home.filmScroll.css';
+
+// ============ Film chapters: ported 1:1 from the "eLister AI immersive site" build ============
+const DUR = 52;
+const START = [0, 3.63, 6.1, 15.1, 21.1, 29.1, 39.6, 46.5, DUR];
+const VH = [150, 300, 240, 180, 220, 250, 190, 130];
+const NAMES = ['Find it', 'Snap it', 'AI listing', 'Review', 'Cross-list', 'Dashboard', 'The sale', 'eLister AI'];
+const TOT = VH.reduce((a, b) => a + b, 0);
+const CUM = VH.reduce((acc, v) => { acc.push(acc[acc.length - 1] + v / TOT); return acc; }, [0]);
+
+const clampN = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const P = (t, a, b) => clampN((t - a) / (b - a));
+const fadeP = (t, a, b, c, d) => Math.min(P(t, a, b), 1 - P(t, c, d));
+const timeAt = (p) => {
+  let i = 0;
+  while (i < 7 && p > CUM[i + 1]) i++;
+  return START[i] + (START[i + 1] - START[i]) * P(p, CUM[i], CUM[i + 1]);
+};
+
+// Three films, one timeline: 16:9 full HD (with a small preview first) for wide desktop
+// windows, a lighter 16:9 for phones held sideways, and the 9:16 film whenever the window is
+// portrait. Turning the phone swaps films on the same frame.
+const FILE = { p: '/film_p.mp4', hd: '/film.mp4', m: '/film_m.mp4', v: '/film_v.mp4' };
+const EST = { p: 4.2e6, hd: 28.3e6, m: 10e6, v: 8e6 };
+
+const Reveal = ({ children, className = '', style: styleProp, as: Tag = 'div', ...rest }) => {
+  const ref = useRef(null);
+  const [shown, setShown] = useState(false);
+  const reduceMotion = useReducedMotion();
+  useEffect(() => {
+    if (reduceMotion) { setShown(true); return; }
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) { setShown(true); io.disconnect(); }
+    }, { threshold: 0.12 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [reduceMotion]);
+  return (
+    <Tag
+      ref={ref}
+      className={className}
+      style={{
+        ...styleProp,
+        opacity: shown ? 1 : 0,
+        transform: shown ? 'none' : 'translateY(60px) rotateX(18deg)',
+        transformOrigin: '50% 100%',
+        transition: reduceMotion ? 'none' : 'opacity .9s cubic-bezier(.22,.9,.32,1), transform .9s cubic-bezier(.22,.9,.32,1)'
+      }}
+      {...rest}
+    >
+      {children}
+    </Tag>
+  );
+};
+
+const RevealHead = ({ children, className = '' }) => {
+  const ref = useRef(null);
+  const [shown, setShown] = useState(false);
+  const reduceMotion = useReducedMotion();
+  useEffect(() => {
+    if (reduceMotion) { setShown(true); return; }
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) { setShown(true); io.disconnect(); }
+    }, { threshold: 0.1 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [reduceMotion]);
+  return (
+    <div
+      ref={ref}
+      className={className}
+      style={{
+        opacity: shown ? 1 : 0,
+        transform: shown ? 'none' : 'translateY(34px)',
+        transition: reduceMotion ? 'none' : 'opacity .8s ease, transform .8s ease'
+      }}
+    >
+      {children}
+    </div>
+  );
+};
 
 const Home = () => {
-  const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
   const reduceMotion = useReducedMotion();
 
-  // Hero Slider Active Slide Index
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(true);
+  const rootRef = useRef(null);
+  const stageRef = useRef(null);
+  const trackRef = useRef(null);
+  const barRef = useRef(null);
+  const loadRef = useRef(null);
+  const railWrapRef = useRef(null);
+  const nextRef = useRef(null);
+  const tapRef = useRef(null);
+  const turnRef = useRef(null);
+  const plogoRef = useRef(null);
+  const introRefs = useRef([null, null, null]);
+  const expRefs = useRef([null, null, null, null, null]);
+  const chipRefs = useRef([null, null, null, null]);
+  const colSpanRefs = useRef({});
+  const cueRef = useRef(null);
+  const scrimRef = useRef(null);
+  const veilRef = useRef(null);
+
+  const [billingYearly, setBillingYearly] = useState(false);
+  const [personaIdx, setPersonaIdx] = useState(null);
+  const [vol, setVol] = useState(200);
+  const [liteSnapCount, setLiteSnapCount] = useState(0); // 0 = not in lite mode
 
   useEffect(() => {
-    const code = searchParams.get('code');
-    const error = searchParams.get('error');
-    if (code || error) {
-      console.log('Detected eBay callback params on Home page, forwarding to /ebay-callback...');
-      navigate(`/ebay-callback${window.location.search}`, { replace: true });
-    }
-  }, [searchParams, navigate]);
+    document.body.classList.add('sj-page');
+    return () => document.body.classList.remove('sj-page');
+  }, []);
 
-  // Platforms definition
-  const platforms = [
-    {
-      name: 'eBay',
-      logo: '/ebay.png',
-      status: 'Live & Active',
-      isLive: true,
-      desc: 'Full 2-way sync, automated inventory import, live listing publishing & real-time sold tracking.',
-      features: ['Auto-import inventory', '1-Click cross-publish', 'Instant sold detection', 'Smart fee calculation'],
-      accent: 'border-blue-200 bg-blue-50/50 hover:border-blue-400'
-    },
-    {
-      name: 'Poshmark',
-      logo: '/poshmark.png',
-      status: 'Coming Soon',
-      isLive: false,
-      desc: 'High-speed closet share, automated cross-listing, and smart price drop automation.',
-      features: ['Closet auto-sync', 'Offer to likers sync', 'Real-time delist guard', 'Brand auto-mapping'],
-      accent: 'border-rose-200 bg-rose-50/50 hover:border-rose-400'
-    },
-    {
-      name: 'Mercari',
-      logo: '/mercari.png',
-      status: 'Coming Soon',
-      isLive: false,
-      desc: 'Instant 1-click import, automatic listing promoter, and zero-delay sold item removal.',
-      features: ['Direct store sync', 'Promote & drop engine', 'Double-sale prevention', 'Category mapping'],
-      accent: 'border-red-200 bg-red-50/50 hover:border-red-400'
-    },
-    {
-      name: 'Etsy',
-      logo: '/etsy.png',
-      status: 'Coming Soon',
-      isLive: false,
-      desc: 'Seamless multi-shop integration for vintage, handmade, and unique marketplace listings.',
-      features: ['Multi-shop connection', 'Tag & keyword AI', 'Inventory deduplication', 'Stock level matching'],
-      accent: 'border-amber-200 bg-amber-50/50 hover:border-amber-400'
-    },
-    {
-      name: 'Amazon',
-      logo: '/amazon.png',
-      status: 'Coming Soon',
-      isLive: false,
-      desc: 'ASIN catalog matching, automated FBA/FBM inventory balance, and high-velocity order tracking.',
-      features: ['ASIN match lookup', 'FBM stock guard', 'Price markup formulas', 'Multi-channel balance'],
-      accent: 'border-yellow-200 bg-yellow-50/50 hover:border-yellow-400'
-    },
-    {
-      name: 'Depop',
-      logo: '/depop.png',
-      status: 'Coming Soon',
-      isLive: false,
-      desc: 'Gen-Z streetwear and fashion listing synchronization with auto-refresh and bundle features.',
-      features: ['Streetwear tagger', 'Fast image optimizer', 'Instant cross-delist', 'Mobile push alerts'],
-      accent: 'border-red-200 bg-red-50/50 hover:border-red-400'
-    },
-  ];
+  const colSpanRef = (a, side, k) => (el) => {
+    if (el) colSpanRefs.current[`${a}|${side}|${k}`] = el;
+  };
 
-  // Hero interactive slides
-  const heroSlides = [
-    {
-      id: 'matrix',
-      tag: 'Omnichannel Matrix',
-      title: '1-Click Master Cross-Listing Matrix',
-      subtitle: 'Create a listing once. Publish to eBay, Poshmark, Mercari, Etsy, Amazon, and Depop simultaneously in seconds.',
-      badge: 'Multi-Channel Engine',
-      badgeColor: 'bg-indigo-500/10 text-indigo-700 border-indigo-200',
-      icon: Layers,
-      previewComponent: (
-        <div className="bg-slate-900 rounded-2xl p-5 md:p-7 text-white shadow-2xl border border-slate-800 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-            <div className="flex items-center space-x-2">
-              <span className="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
-              <span className="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
-              <span className="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
-              <span className="text-xs font-mono text-slate-400 ml-2">Master Product #8942</span>
-            </div>
-            <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-medium">
-              Synced to 6 Channels
-            </span>
-          </div>
-
-          <div className="flex items-center space-x-4 bg-slate-800/80 p-3.5 rounded-xl border border-slate-700/60">
-            <div className="w-14 h-14 bg-slate-700 rounded-lg flex items-center justify-center font-bold text-slate-300 text-lg">
-              👟
-            </div>
-            <div className="flex-1 min-w-0">
-              <h4 className="text-sm font-semibold text-white truncate">Nike Air Jordan 1 Retro High OG - Chicago</h4>
-              <p className="text-xs text-slate-400">Master SKU: <span className="font-mono text-indigo-300">NK-AJ1-002</span> | Qty: 1</p>
-            </div>
-            <div className="text-right">
-              <div className="text-base font-bold text-emerald-400">$185.00</div>
-              <div className="text-[10px] text-slate-400">Target Profit: +38%</div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-3 gap-2 text-xs">
-            <div className="bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/40 flex items-center justify-between">
-              <div className="flex items-center space-x-2">
-                <img src="/ebay.png" alt="eBay" className="w-5 h-5 object-contain" />
-                <span className="font-medium text-slate-200">eBay</span>
-              </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono">LIVE</span>
-            </div>
-
-            <div className="bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/40 flex items-center justify-between">
-              <div className="flex items-center space-x-2">
-                <img src="/poshmark.png" alt="Poshmark" className="w-5 h-5 object-contain" />
-                <span className="font-medium text-slate-200">Poshmark</span>
-              </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">READY</span>
-            </div>
-
-            <div className="bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/40 flex items-center justify-between">
-              <div className="flex items-center space-x-2">
-                <img src="/mercari.png" alt="Mercari" className="w-5 h-5 object-contain" />
-                <span className="font-medium text-slate-200">Mercari</span>
-              </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">READY</span>
-            </div>
-
-            <div className="bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/40 flex items-center justify-between">
-              <div className="flex items-center space-x-2">
-                <img src="/etsy.png" alt="Etsy" className="w-5 h-5 object-contain" />
-                <span className="font-medium text-slate-200">Etsy</span>
-              </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">READY</span>
-            </div>
-
-            <div className="bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/40 flex items-center justify-between">
-              <div className="flex items-center space-x-2">
-                <img src="/amazon.png" alt="Amazon" className="w-5 h-5 object-contain" />
-                <span className="font-medium text-slate-200">Amazon</span>
-              </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">READY</span>
-            </div>
-
-            <div className="bg-slate-800/60 p-2.5 rounded-lg border border-slate-700/40 flex items-center justify-between">
-              <div className="flex items-center space-x-2">
-                <img src="/depop.png" alt="Depop" className="w-5 h-5 object-contain" />
-                <span className="font-medium text-slate-200">Depop</span>
-              </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">READY</span>
-            </div>
-          </div>
-        </div>
-      )
-    },
-    {
-      id: 'delist',
-      tag: 'Zero Double-Selling',
-      title: '24/7 Sold Tracker & Auto-Delist Guard',
-      subtitle: 'When an item sells on eBay or any marketplace, Elister instantly detects it and automatically delists it across all other stores in under 60 seconds.',
-      badge: 'Zero Risk Protection',
-      badgeColor: 'bg-emerald-500/10 text-emerald-700 border-emerald-200',
-      icon: Shield,
-      previewComponent: (
-        <div className="bg-slate-900 rounded-2xl p-5 md:p-7 text-white shadow-2xl border border-slate-800 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-            <div className="flex items-center space-x-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping inline-block"></span>
-              <span className="text-xs font-mono text-emerald-300">Live Sold Event Triggered</span>
-            </div>
-            <span className="text-xs px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-              Auto-Delisting in Action
-            </span>
-          </div>
-
-          <div className="bg-emerald-950/40 border border-emerald-800/60 p-3.5 rounded-xl flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-full bg-emerald-600/30 flex items-center justify-center text-emerald-400 font-bold">
-                ✓
-              </div>
-              <div>
-                <div className="text-xs font-medium text-emerald-200">ITEM SOLD ON EBAY</div>
-                <div className="text-sm font-bold text-white">Vintage Leather Bomber Jacket - L</div>
-              </div>
-            </div>
-            <span className="text-xs font-mono font-bold text-emerald-400">$142.50</span>
-          </div>
-
-          <div className="space-y-2 text-xs">
-            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/50">
-              <div className="flex items-center space-x-2">
-                <img src="/poshmark.png" alt="Poshmark" className="w-5 h-5 object-contain" />
-                <span>Poshmark Listing #PM-4819</span>
-              </div>
-              <span className="text-rose-400 font-medium flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" /> Auto-Delisted (0.8s)
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/50">
-              <div className="flex items-center space-x-2">
-                <img src="/mercari.png" alt="Mercari" className="w-5 h-5 object-contain" />
-                <span>Mercari Listing #MC-9021</span>
-              </div>
-              <span className="text-rose-400 font-medium flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" /> Auto-Delisted (1.1s)
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/50">
-              <div className="flex items-center space-x-2">
-                <img src="/etsy.png" alt="Etsy" className="w-5 h-5 object-contain" />
-                <span>Etsy Listing #ET-3301</span>
-              </div>
-              <span className="text-rose-400 font-medium flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" /> Auto-Delisted (1.4s)
-              </span>
-            </div>
-          </div>
-        </div>
-      )
-    },
-    {
-      id: 'vision',
-      tag: 'Vision AI Multimodal',
-      title: 'Photo to Live Listing in 1.2 Seconds',
-      subtitle: 'Upload product photos. Our custom Vision AI scans the item, extracts brand, condition, category, item specifics, and crafts SEO-optimized descriptions.',
-      badge: 'Next-Gen AI',
-      badgeColor: 'bg-violet-500/10 text-violet-700 border-violet-200',
-      icon: Sparkles,
-      previewComponent: (
-        <div className="bg-slate-900 rounded-2xl p-5 md:p-7 text-white shadow-2xl border border-slate-800 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-            <div className="flex items-center space-x-2">
-              <Sparkles className="w-4 h-4 text-violet-400" />
-              <span className="text-xs font-mono text-violet-300">Vision AI Extraction Engine</span>
-            </div>
-            <span className="text-xs font-mono text-slate-400">Confidence: 99.4%</span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
-              <div className="text-[10px] text-slate-400 uppercase font-mono mb-1">Generated SEO Title</div>
-              <div className="text-xs font-semibold text-slate-100 line-clamp-2">
-                Apple MacBook Pro 14" M3 Pro 18GB 512GB Space Black Pristine Condition
-              </div>
-            </div>
-            <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
-              <div className="text-[10px] text-slate-400 uppercase font-mono mb-1">Recommended Pricing</div>
-              <div className="text-xs font-semibold text-emerald-400">
-                $1,499.00 <span className="text-slate-400 text-[10px] font-normal">(Avg sold: $1,475)</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-slate-800/60 p-3 rounded-xl border border-slate-700/60 space-y-2">
-            <div className="text-[10px] text-slate-400 uppercase font-mono">Extracted Item Specifics</div>
-            <div className="flex flex-wrap gap-1.5">
-              <span className="text-[11px] px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">Brand: Apple</span>
-              <span className="text-[11px] px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">Model: M3 Pro</span>
-              <span className="text-[11px] px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">RAM: 18GB</span>
-              <span className="text-[11px] px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">SSD: 512GB</span>
-              <span className="text-[11px] px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">Color: Space Black</span>
-            </div>
-          </div>
-        </div>
-      )
-    },
-    {
-      id: 'sync',
-      tag: 'Continuous Background Sync',
-      title: '30-Minute Automated Inventory Sync',
-      subtitle: 'Our intelligent server-side background worker polls your inventory every 30 minutes, fuzzy-deduplicates active items, and keeps stock balances accurate.',
-      badge: 'Automated 24/7',
-      badgeColor: 'bg-blue-500/10 text-blue-700 border-blue-200',
-      icon: RefreshCw,
-      previewComponent: (
-        <div className="bg-slate-900 rounded-2xl p-5 md:p-7 text-white shadow-2xl border border-slate-800 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-            <div className="flex items-center space-x-2">
-              <RefreshCw className="w-4 h-4 text-blue-400 animate-spin" />
-              <span className="text-xs font-mono text-blue-300">30-Min Background Poller</span>
-            </div>
-            <span className="text-xs px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
-              Next Sync: 14m 20s
-            </span>
-          </div>
-
-          <div className="space-y-2 text-xs">
-            <div className="flex items-center justify-between p-3 rounded-xl bg-slate-800/80 border border-slate-700">
-              <div className="flex items-center space-x-3">
-                <span className="text-lg">🔄</span>
-                <div>
-                  <div className="font-semibold text-white">Full Inventory Re-Verification</div>
-                  <div className="text-[10px] text-slate-400">Comparing active items across all linked marketplaces</div>
-                </div>
-              </div>
-              <span className="text-emerald-400 font-mono font-bold">100% Synced</span>
-            </div>
-
-            <div className="flex items-center justify-between p-3 rounded-xl bg-slate-800/80 border border-slate-700">
-              <div className="flex items-center space-x-3">
-                <span className="text-lg">🧠</span>
-                <div>
-                  <div className="font-semibold text-white">Fuzzy Match Deduplication</div>
-                  <div className="text-[10px] text-slate-400">Merging multi-store duplicate products into unified Master Items</div>
-                </div>
-              </div>
-              <span className="text-indigo-400 font-mono font-bold">Auto-Merged</span>
-            </div>
-          </div>
-        </div>
-      )
-    },
-    {
-      id: 'rules',
-      tag: 'Smart Pricing Rules',
-      title: 'Automated Platform Pricing & Fee Compensation',
-      subtitle: 'Apply dynamic markups per channel to offset commission fees (e.g. +12% on Poshmark, +5% on Mercari) so your profit margins stay protected.',
-      badge: 'Margin Maximizer',
-      badgeColor: 'bg-amber-500/10 text-amber-700 border-amber-200',
-      icon: Sliders,
-      previewComponent: (
-        <div className="bg-slate-900 rounded-2xl p-5 md:p-7 text-white shadow-2xl border border-slate-800 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-            <div className="flex items-center space-x-2">
-              <Sliders className="w-4 h-4 text-amber-400" />
-              <span className="text-xs font-mono text-amber-300">Custom Business Rules Engine</span>
-            </div>
-            <span className="text-xs text-slate-400">Base Price: $100.00</span>
-          </div>
-
-          <div className="space-y-2 text-xs">
-            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/60">
-              <div className="flex items-center space-x-2">
-                <img src="/ebay.png" alt="eBay" className="w-5 h-5 object-contain" />
-                <span className="font-medium text-slate-200">eBay Rule (Standard)</span>
-              </div>
-              <span className="font-mono text-emerald-400 font-semibold">$100.00 (0% Markup)</span>
-            </div>
-
-            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/60">
-              <div className="flex items-center space-x-2">
-                <img src="/poshmark.png" alt="Poshmark" className="w-5 h-5 object-contain" />
-                <span className="font-medium text-slate-200">Poshmark Rule (20% Fee Offset)</span>
-              </div>
-              <span className="font-mono text-emerald-400 font-semibold">$120.00 (+20%)</span>
-            </div>
-
-            <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/70 border border-slate-700/60">
-              <div className="flex items-center space-x-2">
-                <img src="/mercari.png" alt="Mercari" className="w-5 h-5 object-contain" />
-                <span className="font-medium text-slate-200">Mercari Rule (10% Fee Offset)</span>
-              </div>
-              <span className="font-mono text-emerald-400 font-semibold">$110.00 (+10%)</span>
-            </div>
-          </div>
-        </div>
-      )
-    }
-  ];
-
-  // Auto-play slider interval
   useEffect(() => {
-    if (!autoPlay) return;
-    const interval = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 5500);
-    return () => clearInterval(interval);
-  }, [autoPlay, heroSlides.length]);
+    const root = rootRef.current;
+    const stage = stageRef.current;
+    if (!root || !stage) return undefined;
 
-  const currentSlideData = heroSlides[activeSlide];
+    const coarse = matchMedia('(pointer:coarse)').matches;
+    const lite = coarse || window.innerWidth <= 860;
+    root.classList.toggle('sj-lite', lite);
+    root.classList.toggle('sj-coarse', coarse);
+    if (lite) setLiteSnapCount(8);
 
-  const fadeUp = (delay = 0) => ({
-    initial: reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-80px' },
-    transition: { duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : delay },
-  });
+    const still = reduceMotion;
+
+    // The video stage is managed entirely outside React (videos get created/swapped/removed by
+    // the adaptive loader below), so it must never be part of React's own virtual DOM - if it
+    // were, any unrelated re-render elsewhere on the page (FAQ, pricing, platform switch) would
+    // make React's reconciler wipe out whatever video element this code had appended.
+    stage.innerHTML = '';
+    const canvas = document.createElement('canvas');
+    canvas.id = 'sj-bg';
+    canvas.width = 64;
+    canvas.height = 36;
+    stage.appendChild(canvas);
+    let video = document.createElement('video');
+    video.className = 'sj-film';
+    video.muted = true;
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.setAttribute('muted', '');
+    video.preload = 'auto';
+    stage.appendChild(video);
+
+    const bx = canvas.getContext('2d');
+    let ready = false;
+    let portrait = false;
+    let PL = { hh: 0, Hs: window.innerHeight, fh: window.innerWidth * 16 / 9, bt: 60, sf: 1, logo: false };
+
+    let lenis = null;
+    if (!still && !lite) lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+
+    let lastW = 0;
+    let VHPX = window.innerHeight / 100;
+    const setVh = () => {
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
+      VHPX = window.innerHeight / 100;
+      root.style.setProperty('--vh', VHPX + 'px');
+      const tr = trackRef.current;
+      if (!tr) return;
+      if (lite) {
+        tr.style.height = '';
+      } else {
+        tr.style.height = (TOT + 100) * VHPX + 'px';
+      }
+    };
+    setVh();
+    window.addEventListener('resize', setVh);
+
+    const blobs = {};
+    let curKey = '';
+    let loadSeq = 0;
+    const fetchBlob = async (src, est, onp) => {
+      const r = await fetch(src);
+      if (!r.ok) throw new Error('film fetch failed');
+      const len = +r.headers.get('content-length') || est;
+      const rd = r.body.getReader();
+      const parts = [];
+      let got = 0;
+      for (;;) {
+        const { done, value } = await rd.read();
+        if (done) break;
+        parts.push(value);
+        got += value.length;
+        onp(Math.min(99, Math.round((got / len) * 100)));
+      }
+      return URL.createObjectURL(new Blob(parts, { type: 'video/mp4' }));
+    };
+    const getBlob = (k, label) => blobs[k] || (blobs[k] = fetchBlob(FILE[k], EST[k], (p) => {
+      if (loadRef.current) loadRef.current.textContent = `${label} ${p}%`;
+    }).catch(() => { blobs[k] = null; return FILE[k]; }));
+
+    const showFilm = (k) => getBlob(k, 'Loading film').then((url) => new Promise((resolve) => {
+      const nv = document.createElement('video');
+      nv.muted = true;
+      nv.playsInline = true;
+      nv.setAttribute('playsinline', '');
+      nv.setAttribute('muted', '');
+      nv.preload = 'auto';
+      nv.className = 'sj-film';
+      nv.style.visibility = 'hidden';
+      video.after(nv);
+      nv.src = url;
+      nv.addEventListener('loadeddata', () => {
+        nv.addEventListener('seeked', () => {
+          nv.style.cssText = video.style.cssText;
+          nv.style.visibility = 'visible';
+          const old = video;
+          video = nv;
+          curKey = k;
+          ready = true;
+          cur = -1;
+          setTimeout(() => old.remove(), 120);
+          resolve();
+        }, { once: true });
+        nv.currentTime = Math.max(0.02, head);
+      }, { once: true });
+      nv.load();
+    }));
+
+    async function loadFilm() {
+      const k = portrait ? 'v' : (lite ? 'm' : 'hd');
+      if (k === curKey && !loadSeq) return;
+      const seq = ++loadSeq;
+      if (loadRef.current) loadRef.current.style.opacity = 1;
+      if (k === 'hd' && !blobs.hd) {
+        if (curKey !== 'p') { await showFilm('p'); if (seq !== loadSeq) return; }
+        if (loadRef.current) { loadRef.current.style.opacity = 0.6; loadRef.current.textContent = 'Sharpening to HD'; }
+        await getBlob('hd', 'Sharpening to HD');
+        if (seq !== loadSeq) return;
+      }
+      if (k !== curKey) await showFilm(k);
+      if (seq === loadSeq) { if (loadRef.current) loadRef.current.style.opacity = 0; loadSeq = 0; }
+    }
+
+    const trackLen = () => (trackRef.current?.offsetHeight || 0) - VHPX * 100;
+    const go = (y) => (lenis ? lenis.scrollTo(y, { duration: 1.5 }) : window.scrollTo({ top: y, behavior: 'smooth' }));
+
+    let blocked = false;
+    const play = () => {
+      const p = video.play();
+      if (p && p.catch) p.then(() => { blocked = false; tapRef.current?.classList.remove('sj-on'); }).catch(() => { blocked = true; tapRef.current?.classList.add('sj-on'); });
+    };
+    const touchUnlock = () => {
+      if (lite) { if (blocked) play(); return; }
+      const p = video.play();
+      if (p && p.then) p.then(() => video.pause()).catch(() => {});
+    };
+    window.addEventListener('touchstart', touchUnlock, { once: true, passive: true });
+
+    const railButtons = railWrapRef.current ? [...railWrapRef.current.querySelectorAll('button[data-rail]')] : [];
+    railButtons.forEach((b, i) => {
+      b.addEventListener('click', () => go((lite ? i * VHPX * 100 : (i === 7 ? 0.995 : CUM[i] + (i ? 0.012 : 0)) * trackLen())));
+    });
+
+    const navLinks = [...root.querySelectorAll('[data-sj-nav]')];
+    const navHandlers = navLinks.map((a) => {
+      const handler = (e) => {
+        e.preventDefault();
+        const id = a.getAttribute('href');
+        if (id === '#sj-story') { go(0); return; }
+        const targetEl = document.querySelector(id);
+        go(targetEl ? targetEl.getBoundingClientRect().top + window.scrollY - 40 : 0);
+      };
+      a.addEventListener('click', handler);
+      return { a, handler };
+    });
+
+    const secIds = ['sj-story', 'sj-what', 'sj-markets', 'sj-pricing', 'sj-faq'];
+    const sectionEls = secIds.map((id) => document.getElementById(id));
+    const markNav = () => {
+      let k = 0;
+      sectionEls.forEach((s, i) => { if (s && s.getBoundingClientRect().top < window.innerHeight * 0.4) k = i; });
+      navLinks.forEach((a, i) => (i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    };
+    window.addEventListener('scroll', markNav, { passive: true });
+    markNav();
+
+    const colEls = Object.keys(colSpanRefs.current)
+      .map((key) => ({ key, el: colSpanRefs.current[key] }))
+      .filter((x) => x.el);
+    colEls.forEach(({ key, el }) => {
+      const [a, side, k] = key.split('|');
+      el.style.setProperty('--k', +k + (side === 'r' ? 3 : 0));
+    });
+
+    let mx = 0, my = 0, tx = 0, ty = 0;
+    const pointerMove = (e) => { tx = (e.clientX / window.innerWidth) * 2 - 1; ty = (e.clientY / window.innerHeight) * 2 - 1; };
+    if (!coarse && !still) window.addEventListener('pointermove', pointerMove, { passive: true });
+
+    let lastCh = -1;
+    const on = (el, v) => { if (!el) return; if (el._on !== v) { el._on = v; el.classList.toggle('sj-on', v); } };
+    const inside = (t, a, b) => t >= a && t < b;
+
+    function resize() {
+      const was = portrait;
+      portrait = window.innerWidth / window.innerHeight < 1;
+      root.classList.toggle('sj-portrait', portrait);
+      const hh = root.querySelector('.sj-top')?.offsetHeight || 0;
+      const W = window.innerWidth, Hs = window.innerHeight - hh, fh = W * 16 / 9, bh = fh * 0.3219;
+      const av = Hs - bh;
+      const bt = Math.round(av < 280 ? Math.max(10, av * 0.12) : Math.min(av * 0.34, 170));
+      PL = { hh, Hs, fh, bt, sf: Math.max(1, Hs / fh), logo: bt >= 76 };
+      root.style.setProperty('--vt', hh + bt + 'px');
+      root.style.setProperty('--vb', hh + bt + bh + 'px');
+      if (plogoRef.current) {
+        plogoRef.current.style.top = hh + 'px';
+        plogoRef.current.style.height = bt + 'px';
+        if (plogoRef.current.firstChild) plogoRef.current.firstChild.style.height = Math.max(40, Math.min(bt - 22, 96)) + 'px';
+      }
+      if (was !== portrait || !curKey) loadFilm();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    let head = 0, prev = performance.now(), cur = -1, bgN = 0;
+
+    function overlays(t, past) {
+      const ch = START.slice(0, 8).reduce((c, s, i) => (t >= s - 0.05 ? i : c), 0);
+      const gone = past > 0.12;
+      if (ch !== lastCh) { lastCh = ch; railButtons.forEach((b, i) => b.classList.toggle('sj-on', i === ch)); }
+
+      colEls.forEach(({ key, el }) => {
+        const [aStr] = key.split('|');
+        const a = +aStr;
+        on(el.closest('.sj-col') || el.parentElement, inside(t, START[a] + (a ? 0.18 : 1.0), START[a + 1] - 0.3));
+      });
+
+      on(introRefs.current[0], t < 0.75);
+      on(introRefs.current[1], inside(t, 1.0, START[1] - 0.3));
+      on(introRefs.current[2], inside(t, START[1] + 0.18, START[2] - 0.3));
+      chipRefs.current.forEach((c, k) => on(c, inside(t, START[1] + 0.5 + k * 0.42, START[2] - 0.3)));
+      on(cueRef.current, t < 0.25);
+      on(scrimRef.current, t < START[2] - (portrait ? 0.03 : 0.2));
+      expRefs.current.forEach((c, idx) => { const i = idx + 2; on(c, inside(t, START[i] + 0.3, START[i + 1] - 0.3)); });
+      on(document.getElementById('sj-end'), t > DUR - 2.4 && !gone);
+      if (plogoRef.current) plogoRef.current.classList.toggle('sj-on', portrait && PL.logo && !gone && t >= START[2] - 0.02 && t < START[7]);
+      root.classList.toggle('sj-infilm', !gone);
+      if (turnRef.current) turnRef.current.style.opacity = gone ? 0 : 1;
+      if (railWrapRef.current) railWrapRef.current.classList.toggle('sj-hide', gone);
+
+      const f = portrait ? 0 : Math.min(P(t, START[2] - 0.35, START[2] + 0.35), 1 - P(t, START[7] - 0.4, START[7] + 0.5));
+      const ui = t >= START[2] - 0.02;
+      video.style.clipPath = portrait && ui ? 'inset(28.98% 0 38.83% 0)' : 'none';
+      if (portrait) {
+        video.style.transform = ui
+          ? `translate3d(0,${(PL.bt - PL.fh * 0.2898).toFixed(1)}px,0)`
+          : `translate3d(0,${((PL.Hs - PL.fh * PL.sf) / 2).toFixed(1)}px,0) scale(${PL.sf.toFixed(4)})`;
+      } else {
+        video.style.transform = `perspective(1800px) translate3d(0,${(-4.2 * f).toFixed(2)}%,0) rotateY(${(mx * 2.4 * f).toFixed(3)}deg) rotateX(${(-my * 1.6 * f).toFixed(3)}deg) scale(${(1 - 0.13 * f).toFixed(4)})`;
+      }
+      video.style.borderRadius = 22 * f + 'px';
+      if (!portrait) video.style.boxShadow = f > 0.02 ? `0 0 0 1.5px rgba(160,150,255,${0.55 * f}),0 40px 120px rgba(60,40,255,${0.5 * f})` : 'none';
+      if (veilRef.current) veilRef.current.style.opacity = P(past, 0.05, 0.75) * (coarse ? 0.93 : 0.86);
+      if (!coarse) video.style.filter = past > 0.05 ? `blur(${P(past, 0.05, 0.75) * 10}px)` : '';
+      if (barRef.current) {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        barRef.current.style.transform = `scaleX(${clampN(window.scrollY / Math.max(1, docH))})`;
+      }
+    }
+
+    let rafId = null;
+    let destroyed = false;
+    function tick(now) {
+      if (destroyed) return;
+      const dt = Math.min((now - prev) / 1000, 0.05);
+      prev = now;
+      if (lenis) lenis.raf(now);
+
+      if (lite) {
+        const H = VHPX * 100;
+        const ch = clampN(Math.round(window.scrollY / H), 0, 7);
+        const past = Math.max(0, (window.scrollY - 7 * H) / H);
+        const endT = (ch === 7 ? DUR : START[ch + 1]) - 0.07;
+        if (ready) {
+          if (ch !== cur) { cur = ch; video.currentTime = START[ch] + 0.03; if (past < 0.5) play(); }
+          if (!video.paused && (video.currentTime >= endT || past > 0.5)) video.pause();
+          bgN += 1;
+          if (bgN % 10 === 0) { try { bx.drawImage(video, 0, 0, 64, 36); } catch (e) { /* not enough data yet */ } }
+        }
+        const vt = ready ? video.currentTime : START[ch];
+        head = clampN(vt, START[ch] + 0.03, (ch === 7 ? DUR : START[ch + 1]) - 0.36);
+        overlays(head, past);
+        if (nextRef.current) {
+          nextRef.current.classList.toggle('sj-on', past < 0.15);
+          const label = nextRef.current.querySelector('span');
+          if (label) label.textContent = ch < 7 ? 'Next step' : 'Features & pricing';
+          nextRef.current.dataset.to = ch + 1;
+        }
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+
+      mx += (tx - mx) * 0.06;
+      my += (ty - my) * 0.06;
+      const L = trackLen();
+      const target = timeAt(clampN(window.scrollY / Math.max(1, L))) * (DUR - 0.05) / DUR;
+      const past = Math.max(0, (window.scrollY - L) / window.innerHeight);
+      head += (target - head) * (still ? 1 : 1 - Math.exp(-dt * 9));
+      if (Math.abs(target - head) < 0.004) head = target;
+      if (ready && !video.seeking && Math.abs(video.currentTime - head) > 0.02) video.currentTime = head;
+      if (ready) { try { bx.drawImage(video, 0, 0, 64, 36); } catch (e) { /* not enough data yet */ } }
+      overlays(head, past);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    video.addEventListener('loadeddata', function onFirstLoad() {
+      ready = true;
+    }, { once: true });
+    loadFilm();
+    rafId = requestAnimationFrame(tick);
+
+    if (nextRef.current) nextRef.current.onclick = () => go((+(nextRef.current.dataset.to) || 1) * VHPX * 100);
+    if (tapRef.current) tapRef.current.onclick = play;
+
+    return () => {
+      destroyed = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      if (lenis) lenis.destroy();
+      window.removeEventListener('resize', setVh);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('scroll', markNav);
+      window.removeEventListener('touchstart', touchUnlock);
+      if (!coarse && !still) window.removeEventListener('pointermove', pointerMove);
+      navHandlers.forEach(({ a, handler }) => a.removeEventListener('click', handler));
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduceMotion]);
+
+  // Volume calculator: items/month -> hours by hand, and the plan with enough AI credits.
+  const PLAN_TIERS = [['Basic', 500], ['Pro', 3000], ['Enterprise', 10000]];
+  const calcHours = (vol * 15) / 60;
+  const calcPlanIdx = vol <= 500 ? 0 : vol <= 3000 ? 1 : 2;
 
   return (
-    <div className="pt-20 space-y-24 bg-white text-slate-800 selection:bg-indigo-500 selection:text-white">
-      
-      {/* 1. HERO SECTION WITH INTERACTIVE SLIDER */}
-      <section className="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24">
-        {/* Ambient Gradient Backgrounds */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 pointer-events-none">
-          <div className="absolute top-[-5%] left-[-10%] w-[45%] h-[45%] bg-indigo-300/20 blur-[130px] rounded-full"></div>
-          <div className="absolute top-[20%] right-[-10%] w-[35%] h-[35%] bg-violet-300/20 blur-[130px] rounded-full"></div>
-          <div className="absolute bottom-[-10%] left-[20%] w-[30%] h-[30%] bg-blue-200/20 blur-[120px] rounded-full"></div>
-        </div>
+    <div ref={rootRef} className="sj-root">
+      <div id="sj-stage" ref={stageRef} aria-hidden="true" />
+      <div className="sj-shade" />
+      <div id="sj-scrim" ref={scrimRef} />
+      <div id="sj-veil" ref={veilRef} />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Hero Header */}
-          <div className="text-center max-w-4xl mx-auto space-y-5">
-            <motion.div
-              initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.4 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-indigo-50 border border-indigo-200/80 text-indigo-700 shadow-sm"
-            >
-              <Sparkles className="w-4 h-4 text-indigo-600 animate-pulse" />
-              <span>All-In-One AI Multi-Channel Cross-Listing & Auto-Delist Suite</span>
-            </motion.div>
+      <div className="sj-bar" ref={barRef} />
+      <header className="sj-top">
+        <Link className="sj-brand" to="/" aria-label="eLister AI">
+          <img src="/mark_light.png" alt="" />
+          <img src="/word_light.png" alt="elister.ai" />
+        </Link>
+        <nav aria-label="Sections">
+          <a href="#sj-story" data-sj-nav>How it works</a>
+          <a href="#sj-what" data-sj-nav>What you get</a>
+          <a href="#sj-markets" data-sj-nav>Marketplaces</a>
+          <a href="#sj-pricing" data-sj-nav>Pricing</a>
+          <a href="#sj-faq" data-sj-nav>FAQ</a>
+        </nav>
+        <a className="sj-mlink" href="#sj-pricing" data-sj-nav>Pricing</a>
+        <a className="sj-login" href="https://app.elister.ai/login" target="_blank" rel="noopener">Log in</a>
+        <a className="sj-go" href="https://app.elister.ai/signup" target="_blank" rel="noopener">Get started free</a>
+      </header>
 
-            <motion.h1
-              initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.5, delay: 0.1 }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12]"
-            >
-              List Across Every Marketplace.<br />
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600">
-                Zero Double-Sales. 100% Automated.
-              </span>
-            </motion.h1>
-
-            <motion.p
-              initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.5, delay: 0.2 }}
-              className="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed"
-            >
-              The ultimate eCommerce powerhouse for high-volume resellers. Generate listings in seconds with Vision AI, sync inventory across eBay, Poshmark, Mercari, Etsy, Amazon, and Depop, and let our background engine auto-delist sold items 24/7.
-            </motion.p>
-
-            {/* Hero CTAs */}
-            <motion.div
-              initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.5, delay: 0.3 }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2"
-            >
-              <Link
-                to="/register"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transform hover:-translate-y-0.5 transition-all duration-200"
-              >
-                <span>Start Free Trial</span>
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Link>
-
-              <Link
-                to="/pricing"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200/90 shadow-sm hover:border-slate-300 transition-all duration-200"
-              >
-                <span>View Pricing Plans</span>
-              </Link>
-            </motion.div>
-
-            {/* Trust badge */}
-            <div className="pt-2 flex items-center justify-center gap-6 text-xs sm:text-sm text-slate-500">
-              <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-500" /> No credit card required</span>
-              <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-500" /> Free 10 AI listings</span>
-              <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-500" /> 24/7 Sold Protection</span>
-            </div>
+      {/* ============ THE FILM: seven explained steps ============ */}
+      <section id="sj-story" aria-label="How eLister works, in seven steps">
+        <div id="sj-copy">
+          <div className="sj-col sj-l" data-a="0">
+            {['F', 'I', 'N', 'D'].map((ch, k) => <span key={k} ref={colSpanRef(0, 'l', k)}>{ch}</span>)}
+          </div>
+          <div className="sj-col sj-r" data-a="0">
+            {['I', 'T'].map((ch, k) => <span key={k} ref={colSpanRef(0, 'r', k)}>{ch}</span>)}
+          </div>
+          <div className="sj-col sj-l" data-a="1">
+            {['S', 'N', 'A', 'P'].map((ch, k) => <span key={k} ref={colSpanRef(1, 'l', k)}>{ch}</span>)}
+          </div>
+          <div className="sj-col sj-r" data-a="1">
+            {['I', 'T'].map((ch, k) => <span key={k} ref={colSpanRef(1, 'r', k)}>{ch}</span>)}
           </div>
 
-          {/* INTERACTIVE HERO SLIDER */}
-          <div 
-            className="mt-14 max-w-5xl mx-auto"
-            onMouseEnter={() => setAutoPlay(false)}
-            onMouseLeave={() => setAutoPlay(true)}
-          >
-            {/* Slider Navigation Tabs */}
-            <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
-              {heroSlides.map((slide, idx) => {
-                const IconComponent = slide.icon;
-                const isSelected = idx === activeSlide;
-                return (
-                  <button
-                    key={slide.id}
-                    onClick={() => setActiveSlide(idx)}
-                    className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
-                      isSelected
-                        ? 'bg-slate-900 text-white shadow-md shadow-slate-900/10 scale-105'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900'
-                    }`}
-                  >
-                    <IconComponent className={`w-4 h-4 ${isSelected ? 'text-indigo-400' : 'text-slate-500'}`} />
-                    <span>{slide.tag}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Slide Body Card */}
-            <div className="relative bg-slate-950 rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl border border-slate-800 text-white overflow-hidden">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                {/* Left: Info Text */}
-                <div className="lg:col-span-6 space-y-4">
-                  <div className="flex items-center gap-2">
-                    <span className={`text-xs px-3 py-1 rounded-full font-bold border ${currentSlideData.badgeColor}`}>
-                      {currentSlideData.badge}
-                    </span>
-                    <span className="text-xs text-slate-400 font-mono">Slide {activeSlide + 1} of {heroSlides.length}</span>
-                  </div>
-
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-                    {currentSlideData.title}
-                  </h3>
-
-                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                    {currentSlideData.subtitle}
-                  </p>
-
-                  <div className="pt-2 flex items-center gap-4">
-                    <Link
-                      to="/register"
-                      className="inline-flex items-center gap-2 text-sm font-bold text-indigo-400 hover:text-indigo-300 group"
-                    >
-                      <span>Explore this feature</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Right: Dynamic Interactive Preview */}
-                <div className="lg:col-span-6">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={currentSlideData.id}
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -20 }}
-                      transition={{ duration: 0.35 }}
-                    >
-                      {currentSlideData.previewComponent}
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </div>
-
-              {/* Slider Controls Bottom */}
-              <div className="flex items-center justify-between mt-6 pt-4 border-t border-slate-800/80 text-xs text-slate-400">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span>Interactive Live Engine Demo</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => setActiveSlide((prev) => (prev === 0 ? heroSlides.length - 1 : prev - 1))}
-                    className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
-                    aria-label="Previous Slide"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => setActiveSlide((prev) => (prev + 1) % heroSlides.length)}
-                    className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
-                    aria-label="Next Slide"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
+          <div className="sj-intro sj-fx sj-on" data-i="0" ref={(el) => (introRefs.current[0] = el)}>
+            <h1>You find it. Snap it. <b>Let AI sell it.</b></h1>
+            <p>eLister lists your finds for you. Scroll to follow one jacket from the thrift rack to the sale.</p>
           </div>
-        </div>
-      </section>
-
-      {/* 2. PLATFORMS ECOSYSTEM GRID (eBay Live + Coming Soon) */}
-      <section className="py-12 bg-slate-50 border-y border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider bg-indigo-100/60 px-3 py-1 rounded-full">
-              Omnichannel Marketplace Hub
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Connect Every Major Marketplace
-            </h2>
-            <p className="text-slate-600 text-base sm:text-lg">
-              Manage your entire reselling empire from a unified master hub. eBay is fully live with 2-way sync, with 5 major channels unlocking soon.
-            </p>
+          <div className="sj-intro sj-fx" data-i="1" ref={(el) => (introRefs.current[1] = el)}>
+            <h1>Step 1. <b>Source it.</b></h1>
+            <p>A Levi&apos;s Sherpa Trucker on the thrift rack. Sourcing is the one job eLister leaves to you.</p>
+          </div>
+          <div className="sj-intro sj-fx" data-i="2" ref={(el) => (introRefs.current[2] = el)}>
+            <h1>Step 2. <b>Snap a few photos.</b></h1>
+            <p>Front, collar, label. No typing: eLister&apos;s Vision AI works from the pictures.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {platforms.map((p, idx) => (
-              <motion.div
-                key={p.name}
-                {...fadeUp(idx * 0.08)}
-                className={`bg-white rounded-2xl p-6 border transition-all duration-300 shadow-sm hover:shadow-md flex flex-col justify-between ${
-                  p.isLive 
-                    ? 'border-indigo-300 ring-2 ring-indigo-500/20 shadow-indigo-100' 
-                    : 'border-slate-200/80 hover:border-slate-300'
-                }`}
-              >
-                <div className="space-y-4">
-                  {/* Platform Header */}
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-12 h-12 rounded-xl bg-slate-100 p-2 flex items-center justify-center border border-slate-200/60">
-                        <img src={p.logo} alt={p.name} className="w-full h-full object-contain" />
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900">{p.name}</h3>
-                        <span className="text-xs text-slate-400">Marketplace Integration</span>
-                      </div>
-                    </div>
-
-                    <div>
-                      {p.isLive ? (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                          Live & Active
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                          <Clock className="w-3 h-3 text-amber-600" />
-                          Coming Soon
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {p.desc}
-                  </p>
-
-                  {/* Feature checklist */}
-                  <div className="pt-2 border-t border-slate-100 space-y-1.5">
-                    {p.features.map((feat, fIdx) => (
-                      <div key={fIdx} className="flex items-center text-xs text-slate-600 gap-2">
-                        <Check className={`w-3.5 h-3.5 ${p.isLive ? 'text-emerald-600' : 'text-slate-400'}`} />
-                        <span>{feat}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-5 mt-4 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-xs font-medium text-slate-500">
-                    {p.isLive ? 'Full API & Delist Active' : 'Joining ecosystem soon'}
-                  </span>
-                  {p.isLive ? (
-                    <Link
-                      to="/login"
-                      className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"
-                    >
-                      <span>Connect Now</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </Link>
-                  ) : (
-                    <span className="text-xs font-semibold text-slate-400">In Development</span>
-                  )}
-                </div>
-              </motion.div>
+          <div className="sj-chips" id="sj-chips">
+            {['Front', 'Collar', 'Label', 'Details'].map((label, i) => (
+              <i key={label} className="sj-fx" ref={(el) => (chipRefs.current[i] = el)}>{label}</i>
             ))}
           </div>
+
+          <div className="sj-cue sj-fx sj-on" id="sj-cue" ref={cueRef}><i /><span>{liteSnapCount ? 'Swipe up' : 'Scroll'}</span></div>
+
+          {[
+            { c: 2, n: 'STEP 3 OF 7', b: 'AI writes the listing', s: 'Title, description, category, item specifics and a suggested price, written from your photos in seconds.' },
+            { c: 3, n: 'STEP 4 OF 7', b: 'You stay in control', s: 'Fix anything, save it as a draft or publish. Nothing goes live until you approve it.' },
+            { c: 4, n: 'STEP 5 OF 7', b: 'Cross-listed in one click', s: "The same item goes to every store you've connected, formatted for each marketplace." },
+            { c: 5, n: 'STEP 6 OF 7', b: 'Your whole inventory in one place', s: 'Active listings per marketplace, drafts, scheduled and failed items, and your AI credits.' },
+            { c: 6, n: 'STEP 7 OF 7', b: 'Sold once, delisted everywhere', s: 'The 24/7 Sold Tracker pulls the item from your other stores in under 60 seconds, so you never double-sell.' }
+          ].map((exp, i) => (
+            <div key={exp.n} className="sj-exp sj-fx" data-c={exp.c} ref={(el) => (expRefs.current[i] = el)}>
+              <span className="sj-n">{exp.n}</span>
+              <b>{exp.b}</b>
+              <span>{exp.s}</span>
+            </div>
+          ))}
+
+          <div id="sj-end" className="sj-fx">
+            <a className="sj-btn" style={{ pointerEvents: 'auto', fontSize: 15, letterSpacing: '.14em', padding: '20px 36px' }} href="https://app.elister.ai/signup" target="_blank" rel="noopener">GET STARTED FREE</a>
+            <small>Keep scrolling for features and pricing &darr;</small>
+          </div>
+        </div>
+        <button type="button" id="sj-tap" className="sj-fx" ref={tapRef}>&#9654; Play this step</button>
+        <button type="button" id="sj-next" className="sj-fx sj-on" data-to="1" ref={nextRef}><span>Next step</span> &darr;</button>
+        <nav className="sj-rail" ref={railWrapRef} aria-label="Film chapters">
+          {NAMES.map((n, i) => (
+            <button key={n} type="button" data-rail aria-label={`Go to step ${i + 1}: ${n}`}>
+              <span>{String(i + 1).padStart(2, '0')} {n}</span>
+              <i />
+            </button>
+          ))}
+        </nav>
+        <div id="sj-track" ref={trackRef}>
+          {liteSnapCount > 0 && Array.from({ length: liteSnapCount }).map((_, i) => <div key={i} className="sj-snap" />)}
         </div>
       </section>
+      <div id="sj-load" ref={loadRef}>Loading film</div>
+      <div id="sj-plogo" ref={plogoRef}><img src="/logo_dark.png" alt="" /></div>
+      <a id="sj-vcta" href="#sj-pricing" data-sj-nav aria-label="Get started free" />
+      <div id="sj-turn" ref={turnRef}>Turn your phone sideways for full screen</div>
 
-      {/* 3. CORE PLATFORM CAPABILITIES - WHAT'S HAPPENING IN ELISTER */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider bg-indigo-50 px-3 py-1 rounded-full">
-            Under The Hood
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Everything Happening Inside Elister.ai
-          </h2>
-          <p className="text-slate-600 text-base sm:text-lg">
-            A comprehensive, autonomous operating system built specifically to eliminate tedious reseller manual labor.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {/* Card 1 */}
-          <motion.div {...fadeUp(0.1)} className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
-            <div className="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5 font-bold">
-              <Layers className="w-6 h-6" />
-            </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Master Cross-Listing Hub</h3>
-            <p className="text-sm text-slate-600 leading-relaxed mb-4">
-              Maintain one single master catalog. Edit title, photos, price, or description once, and push updates to multiple linked stores instantly.
-            </p>
-            <ul className="text-xs text-slate-500 space-y-2">
-              <li className="flex items-center gap-2">✓ Unified Master SKU management</li>
-              <li className="flex items-center gap-2">✓ Multi-marketplace status tracking</li>
-              <li className="flex items-center gap-2">✓ 1-Click bulk publishing</li>
-            </ul>
-          </motion.div>
-
-          {/* Card 2 */}
-          <motion.div {...fadeUp(0.2)} className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5 font-bold">
-              <Shield className="w-6 h-6" />
-            </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Instant Auto-Delisting</h3>
-            <p className="text-sm text-slate-600 leading-relaxed mb-4">
-              Never cancel an order or get penalized for out-of-stock items again. The second an item sells anywhere, it is automatically removed elsewhere.
-            </p>
-            <ul className="text-xs text-slate-500 space-y-2">
-              <li className="flex items-center gap-2">✓ Sub-60 second sold detection</li>
-              <li className="flex items-center gap-2">✓ Zero double-selling guarantee</li>
-              <li className="flex items-center gap-2">✓ Audit logs & auto-delist history</li>
-            </ul>
-          </motion.div>
-
-          {/* Card 3 */}
-          <motion.div {...fadeUp(0.3)} className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
-            <div className="w-12 h-12 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center mb-5 font-bold">
-              <Sparkles className="w-6 h-6" />
-            </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Vision AI Generator</h3>
-            <p className="text-sm text-slate-600 leading-relaxed mb-4">
-              Upload photos and let AI analyze the product visually. Automatically fills brand, model, specifics, item condition, and SEO-friendly titles.
-            </p>
-            <ul className="text-xs text-slate-500 space-y-2">
-              <li className="flex items-center gap-2">✓ Multimodal vision analysis</li>
-              <li className="flex items-center gap-2">✓ Marketplace category auto-matcher</li>
-              <li className="flex items-center gap-2">✓ Competitive market pricing estimate</li>
-            </ul>
-          </motion.div>
-
-          {/* Card 4 */}
-          <motion.div {...fadeUp(0.4)} className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
-            <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-5 font-bold">
-              <RefreshCw className="w-6 h-6" />
-            </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">30-Min Automated Sync</h3>
-            <p className="text-sm text-slate-600 leading-relaxed mb-4">
-              Hands-free background cron workers run every 30 minutes, keeping your master inventory perfectly balanced across all connected accounts.
-            </p>
-            <ul className="text-xs text-slate-500 space-y-2">
-              <li className="flex items-center gap-2">✓ Automated scheduled syncs</li>
-              <li className="flex items-center gap-2">✓ Smart duplicate detection & merge</li>
-              <li className="flex items-center gap-2">✓ Real-time status re-verification</li>
-            </ul>
-          </motion.div>
-
-          {/* Card 5 */}
-          <motion.div {...fadeUp(0.5)} className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
-            <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5 font-bold">
-              <Sliders className="w-6 h-6" />
-            </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Smart Rules & Fee Adjuster</h3>
-            <p className="text-sm text-slate-600 leading-relaxed mb-4">
-              Set automated business formulas: automatically add +15% on high-fee platforms, round up prices to .99, or auto-apply shipping policies.
-            </p>
-            <ul className="text-xs text-slate-500 space-y-2">
-              <li className="flex items-center gap-2">✓ Channel-specific pricing markups</li>
-              <li className="flex items-center gap-2">✓ Automated shipping & return rules</li>
-              <li className="flex items-center gap-2">✓ Smart inventory thresholds</li>
-            </ul>
-          </motion.div>
-
-          {/* Card 6 */}
-          <motion.div {...fadeUp(0.6)} className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all">
-            <div className="w-12 h-12 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center mb-5 font-bold">
-              <Laptop className="w-6 h-6" />
-            </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Browser Extension Importer</h3>
-            <p className="text-sm text-slate-600 leading-relaxed mb-4">
-              Import active listings directly from your browser with our companion extension. Scrapes photos, specs, and details in one click.
-            </p>
-            <ul className="text-xs text-slate-500 space-y-2">
-              <li className="flex items-center gap-2">✓ 1-Click web listing scraper</li>
-              <li className="flex items-center gap-2">✓ Instant import to Master Catalog</li>
-              <li className="flex items-center gap-2">✓ Fast draft creation</li>
-            </ul>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* 4. COMPARISON: THE OLD WAY VS ELISTER.AI */}
-      <section className="py-16 bg-slate-900 text-white rounded-3xl max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
-          <span className="text-xs font-bold text-indigo-400 uppercase tracking-wider bg-indigo-500/20 px-3 py-1 rounded-full border border-indigo-500/30">
-            Why Resellers Switch
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Stop Wasting 20+ Hours Every Week
-          </h2>
-          <p className="text-slate-400 text-base sm:text-lg">
-            See how Elister transforms the chaotic manual reselling grind into a streamlined autopilot machine.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Old Way */}
-          <div className="bg-slate-800/60 p-6 sm:p-8 rounded-2xl border border-rose-500/20 space-y-4">
-            <div className="flex items-center space-x-2 text-rose-400 font-bold text-lg">
-              <AlertTriangle className="w-5 h-5" />
-              <span>The Old Manual Way</span>
-            </div>
-            <ul className="space-y-3 text-sm text-slate-300">
-              <li className="flex items-start gap-2.5">
-                <span className="text-rose-400 font-bold">✕</span>
-                <span>Copy-pasting titles, images, and descriptions into 4 different apps manually.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="text-rose-400 font-bold">✕</span>
-                <span>Constant fear of double-selling when an item sells while you're asleep or away.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="text-rose-400 font-bold">✕</span>
-                <span>Account penalties and defects due to out-of-stock order cancellations.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="text-rose-400 font-bold">✕</span>
-                <span>Writing item descriptions and looking up category codes for 15 minutes per item.</span>
-              </li>
-            </ul>
+      {/* ============ DETAILS: what eLister is, what you get, pricing ============ */}
+      <main id="sj-more">
+        <section className="sj-wrap" id="sj-what">
+          <div className="sj-eb">Built for resellers</div>
+          <h2>Less time listing. <span className="sj-gt">More time sourcing.</span></h2>
+          <p className="sj-lead">eLister is your AI-powered reselling assistant. Its Adaptive AI learns how you list and writes new listings the way you would, in seconds with Vision AI. Cross-list across platforms, manage inventory from one dashboard, and auto-delist items the instant they sell.</p>
+          <div className="sj-facts">
+            <span>Free trial with 10 AI listings</span><span>No credit card required</span><span>24/7 sold protection</span><span>Set up in about 2 minutes</span>
           </div>
+          <div className="sj-g5">
+            <Reveal className="sj-card sj-tool sj-main">
+              <div className="sj-ic"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 00-4 4v1a4 4 0 00-3 6.500A3.500 3.500 0 008.500 21H12V3zM12 3a4 4 0 014 4v1a4 4 0 013 6.500A3.500 3.500 0 0115.500 21H12" /></svg></div>
+              <h3>Adaptive AI that lists like you</h3>
+              <p>eLister learns your listing pattern from the listings you write and edit, then creates every new listing the way you would yourself. Your buyers see your style, not a generic AI one.</p>
+              <ul>
+                <li>Picks up your title structure and keywords.</li>
+                <li>Matches your tone and description layout.</li>
+                <li>Gets closer to your style with every edit you make.</li>
+              </ul>
+            </Reveal>
+            <Reveal className="sj-card">
+              <div className="sj-ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3" /><circle cx="12" cy="13" r="3.5" /><path d="M8 6l1.5-2.5h5L16 6" /></svg></div>
+              <h3>Vision AI listings</h3>
+              <p>Upload photos and get a professional, keyword-rich listing: title, description, category and item specifics.</p>
+            </Reveal>
+            <Reveal className="sj-card">
+              <div className="sj-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5" /><circle cx="4.5" cy="6" r="2" /><circle cx="19.5" cy="6" r="2" /><circle cx="4.5" cy="18" r="2" /><circle cx="19.5" cy="18" r="2" /><path d="M10 10.5L6 7.3M14 10.5l4-3.2M10 13.5l-4 3.2M14 13.5l4 3.2" /></svg></div>
+              <h3>Cross-listing from one catalog</h3>
+              <p>Create an item once in your Master Catalog, then cross-list it to your connected marketplaces with one click.</p>
+            </Reveal>
+            <Reveal className="sj-card">
+              <div className="sj-ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /><path d="M9 12l2 2 4-4" /></svg></div>
+              <h3>Zero double-selling</h3>
+              <p>When an item sells on any marketplace, the Sold Tracker detects it and delists it on all your other stores in under 60 seconds.</p>
+            </Reveal>
+            <Reveal className="sj-card">
+              <div className="sj-ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5" /></svg></div>
+              <h3>Continuous background sync</h3>
+              <p>Inventory stays in step across your stores around the clock, including while you&apos;re asleep or out sourcing.</p>
+            </Reveal>
+            <Reveal className="sj-card">
+              <div className="sj-ic"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7" /></svg></div>
+              <h3>Smart pricing rules</h3>
+              <p>Pricing recommendations and rules help you price each item to sell, with smart fee calculation built in.</p>
+            </Reveal>
+          </div>
+        </section>
 
-          {/* Elister Way */}
-          <div className="bg-indigo-950/40 p-6 sm:p-8 rounded-2xl border border-indigo-500/40 space-y-4 shadow-xl">
-            <div className="flex items-center space-x-2 text-emerald-400 font-bold text-lg">
-              <CheckCircle2 className="w-5 h-5" />
-              <span>The Elister.ai Autopilot Way</span>
+        <section className="sj-wrap" id="sj-markets">
+          <div className="sj-eb">Omnichannel marketplace hub</div>
+          <h2>Connect every major <span className="sj-gt">marketplace.</span></h2>
+          <p className="sj-lead">Manage your whole reselling business from one hub. eBay has full 2-way sync: automated inventory import, live listing publishing and real-time sold tracking.</p>
+          <div className="sj-mk">
+            <Reveal>eBay<small>Live &amp; active</small></Reveal>
+            <Reveal>Poshmark<small>Live &amp; active</small></Reveal>
+            <Reveal>Mercari<small>Live &amp; active</small></Reveal>
+            <Reveal>Etsy<small>Live &amp; active</small></Reveal>
+            <Reveal className="sj-soon">Amazon<small>Coming soon</small></Reveal>
+            <Reveal className="sj-soon">Depop<small>Coming soon</small></Reveal>
+          </div>
+          <div className="sj-two">
+            <Reveal className="sj-card sj-old">
+              <h3 style={{ marginTop: 0 }}>The old manual way</h3>
+              <ul>
+                <li>Copy-pasting titles, images and descriptions into four different apps.</li>
+                <li>Constant fear of double-selling when an item sells while you&apos;re asleep or away.</li>
+                <li>Account penalties and defects from out-of-stock order cancellations.</li>
+                <li>About 15 minutes per item writing descriptions and looking up category codes.</li>
+              </ul>
+            </Reveal>
+            <Reveal className="sj-card sj-new">
+              <h3 style={{ marginTop: 0 }}>The eLister way</h3>
+              <ul>
+                <li>Create once in the Master Catalog and cross-list with one click.</li>
+                <li>The 24/7 Sold Tracker auto-delists across all stores in under 60 seconds.</li>
+                <li>Protect your seller metrics and keep your Top-Rated status.</li>
+                <li>Vision AI creates a professional listing from your photos in seconds.</li>
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+
+        <section className="sj-wrap" id="sj-tools">
+          <div className="sj-eb">Built for growing eBay sellers</div>
+          <h2>The tools that remove the <span className="sj-gt">manual work.</span></h2>
+          <div className="sj-g4">
+            <Reveal className="sj-card sj-tool">
+              <h3 style={{ marginTop: 0 }}>Smart Rule Engine &amp; templates</h3>
+              <p>Reusable templates set your title syntax, condition notes and shipping settings once.</p>
+              <ul><li>Drag-and-drop title structure with dynamic attributes and keywords.</li><li>Saved package weight and dimension presets.</li></ul>
+            </Reveal>
+            <Reveal className="sj-card sj-tool">
+              <h3 style={{ marginTop: 0 }}>eBay category lookup</h3>
+              <p>Always match eBay&apos;s official categories and item aspects, without searching for them.</p>
+              <ul><li>Category autocomplete straight from eBay.</li><li>Required and optional item aspects fetched automatically.</li></ul>
+            </Reveal>
+            <Reveal className="sj-card sj-tool">
+              <h3 style={{ marginTop: 0 }}>AI Listing Optimizer</h3>
+              <p>Optimize titles and descriptions from your product images and prompt presets.</p>
+              <ul><li>Descriptions written for your audience in seconds.</li><li>Copy checked against SEO standards to rank higher in search.</li></ul>
+            </Reveal>
+            <Reveal className="sj-card sj-tool">
+              <h3 style={{ marginTop: 0 }}>Bulk publishing &amp; drafts</h3>
+              <p>Create drafts, run a final check, then publish in batches through secure eBay sign-in.</p>
+              <ul><li>Edit SKU, category and specifics before going live.</li><li>Track Draft, Scheduled, Published and Failed on the dashboard.</li></ul>
+            </Reveal>
+          </div>
+          <RevealHead className="sj-hd" style={{ marginTop: '11vh' }}>
+            <div className="sj-eb">Quick setup</div><h2>Up and running in <span className="sj-gt">three steps.</span></h2>
+          </RevealHead>
+          <div className="sj-steps3">
+            <Reveal className="sj-card"><span className="sj-num">1</span><h3>Connect your stores</h3><p>Link eBay and your other marketplaces. eLister imports your existing inventory.</p></Reveal>
+            <Reveal className="sj-card"><span className="sj-num">2</span><h3>Snap and approve</h3><p>Upload photos, let Vision AI write the listing, then review it and publish everywhere.</p></Reveal>
+            <Reveal className="sj-card"><span className="sj-num">3</span><h3>Sell without double-selling</h3><p>When it sells, eLister delists it from your other stores and updates your inventory.</p></Reveal>
+          </div>
+        </section>
+
+        <section className="sj-wrap" id="sj-calc">
+          <div className="sj-eb">Do the maths for your shop</div>
+          <h2>How much do you <span className="sj-gt">list a month?</span></h2>
+          <Reveal className="sj-card sj-calc">
+            <label htmlFor="sj-vol">Items you list each month: <b>{vol.toLocaleString('en-US')}</b></label>
+            <input
+              type="range" id="sj-vol" min="20" max="10000" step="10" value={vol}
+              onChange={(e) => setVol(+e.target.value)}
+            />
+            <div className="sj-outs">
+              <div>
+                <small>LISTING BY HAND</small>
+                <b>{calcHours < 10 ? calcHours.toFixed(1) : Math.round(calcHours).toLocaleString('en-US')} hours</b>
+                <span>a month, at about 15 minutes an item to write the description and look up the category.</span>
+              </div>
+              <div>
+                <small>PLAN WITH ENOUGH AI CREDITS</small>
+                <b>{PLAN_TIERS[calcPlanIdx][0]}</b>
+                <span>{PLAN_TIERS[calcPlanIdx][1].toLocaleString('en-US')} AI listing credits a month, if each listing uses one credit.</span>
+                <button
+                  type="button" className="sj-btn" style={{ marginTop: 14, padding: '13px 20px' }}
+                  onClick={() => {
+                    setPersonaIdx(calcPlanIdx);
+                    const el = document.getElementById('sj-pricing');
+                    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+                  }}
+                >
+                  Show this plan
+                </button>
+              </div>
             </div>
-            <ul className="space-y-3 text-sm text-slate-200">
-              <li className="flex items-start gap-2.5">
-                <span className="text-emerald-400 font-bold">✓</span>
-                <span>Create once in Master Catalog and cross-list to all 6 marketplaces with 1 click.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="text-emerald-400 font-bold">✓</span>
-                <span>24/7 background Sold Tracker auto-delists across all stores in under 60 seconds.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="text-emerald-400 font-bold">✓</span>
-                <span>Protect seller metrics and maintain 100% Top-Rated status effortlessly.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="text-emerald-400 font-bold">✓</span>
-                <span>Vision AI creates professional, keyword-stuffed listings from photos in 1.2s.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
+          </Reveal>
+        </section>
 
-      {/* 5. STATS COUNTER */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <div className="text-3xl sm:text-4xl font-extrabold text-indigo-600 mb-1">
-              <CountUp value={100} duration={1.5} />k+
+        <section className="sj-wrap" id="sj-pricing">
+          <RevealHead className="sj-hd">
+            <div className="sj-eb">Pricing</div>
+            <h2>Pick the plan that fits <span className="sj-gt">your volume.</span></h2>
+            <p className="sj-lead">Every plan includes AI listing creation, cross-listing and delisting. Start with a free trial of 10 AI listings, no credit card required.</p>
+            <div>
+              <div className="sj-sw" role="group" aria-label="Billing period">
+                <button type="button" aria-pressed={!billingYearly} onClick={() => setBillingYearly(false)}>Monthly</button>
+                <button type="button" aria-pressed={billingYearly} onClick={() => setBillingYearly(true)}>Yearly<em>SAVE 5%</em></button>
+              </div>
             </div>
-            <div className="text-xs sm:text-sm font-semibold text-slate-600">Listings Synced</div>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <div className="text-3xl sm:text-4xl font-extrabold text-emerald-600 mb-1">
-              &lt;<CountUp value={60} duration={1.5} />s
+            <div className="sj-who" role="group" aria-label="Find your plan">
+              <span>Select your profile to find your plan</span>
+              {['Small reseller / side hustler', 'Growing store / full-time reseller', 'Agency / high-volume business'].map((label, i) => (
+                <button key={label} type="button" aria-pressed={personaIdx === i} onClick={() => setPersonaIdx((prev) => (prev === i ? null : i))}>{label}</button>
+              ))}
             </div>
-            <div className="text-xs sm:text-sm font-semibold text-slate-600">Auto-Delist Speed</div>
+          </RevealHead>
+          <div className="sj-plans">
+            {[
+              { name: 'BASIC', m: 79, y: 75, rec: false, forTags: ['Small resellers', 'Beginners', 'Side hustlers'], credits: '500 AI listing credits/month', features: ['AI-powered listing creation', 'Image-based product recognition', 'SEO-optimized titles and descriptions', 'Smart category and item specifics', 'Cross-listing and delisting', 'Listing dashboard and management', 'Basic inventory tracking', 'eBay integration', 'Standard support'] },
+              { name: 'PRO', m: 149, y: 141, rec: true, forTags: ['Growing stores', 'Full-time resellers', 'Multi-account sellers'], credits: '3,000 AI listing credits/month', features: ['Everything in Basic', 'Advanced AI listing optimization', 'Bulk listing creation', 'Multi-marketplace management', 'Cross-listing and delisting', 'Inventory synchronization', 'Smart pricing recommendations', 'Automated listing workflows', 'Advanced inventory management', 'Priority support'] },
+              { name: 'ENTERPRISE', m: 349, y: 331, rec: false, forTags: ['Agencies', 'Large teams', 'High-volume businesses'], credits: '10,000 AI listing credits/month', features: ['Everything in Pro', 'Advanced multi-store management', 'Bulk cross-listing and delisting', 'Advanced inventory synchronization', 'Custom automation workflows', 'Advanced pricing intelligence', 'Business performance insights', 'AI-powered business assistance', 'Dedicated account support'] }
+            ].map((plan, i) => (
+              <Reveal key={plan.name} className={`sj-card sj-plan ${plan.rec ? 'sj-rec' : ''} ${personaIdx === i ? 'sj-pick' : ''}`}>
+                {plan.rec && <div className="sj-badge">RECOMMENDED</div>}
+                <h3>{plan.name}</h3>
+                <div className="sj-price">$<b>{billingYearly ? plan.y : plan.m}</b><small>/mo</small></div>
+                <div className="sj-for">{plan.forTags.map((t) => <span key={t}>{t}</span>)}</div>
+                <div className="sj-lab">KEY FEATURES</div>
+                <ul><li><b>{plan.credits}</b></li>{plan.features.map((f) => <li key={f}>{f}</li>)}</ul>
+                <a className="sj-btn" href="https://app.elister.ai/signup" target="_blank" rel="noopener">Get started &rarr;</a>
+              </Reveal>
+            ))}
           </div>
+          <p className="sj-note">Prices in US dollars, as listed on elister.ai. The free trial includes 10 AI listings and full auto-delist protection.</p>
+        </section>
 
-          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <div className="text-3xl sm:text-4xl font-extrabold text-violet-600 mb-1">
-              <CountUp value={99} duration={1.5} />.9%
-            </div>
-            <div className="text-xs sm:text-sm font-semibold text-slate-600">Double-Sale Prevention</div>
+        <section className="sj-wrap" id="sj-faq">
+          <RevealHead className="sj-hd">
+            <div className="sj-eb">Questions resellers ask</div>
+            <h2>Before you <span className="sj-gt">sign up.</span></h2>
+          </RevealHead>
+          <div className="sj-faq-list">
+            <Reveal as="div" className="sj-card"><details><summary>Do I need a credit card to try it?</summary><p>No. The free trial needs no credit card and includes 10 AI listings and full auto-delist protection.</p></details></Reveal>
+            <Reveal className="sj-card"><details><summary>Which marketplaces does eLister work with?</summary><p>eBay, Poshmark, Mercari and Etsy are live. eBay has full 2-way sync, with inventory import, live publishing and real-time sold tracking. Amazon and Depop are listed as coming soon.</p></details></Reveal>
+            <Reveal className="sj-card"><details><summary>What happens when an item sells?</summary><p>The 24/7 Sold Tracker detects the sale and delists the item from your other stores in under 60 seconds, so the same item can&apos;t sell twice.</p></details></Reveal>
+            <Reveal className="sj-card"><details><summary>Can I check a listing before it goes live?</summary><p>Yes. Listings are saved as drafts first. You can edit the SKU, category and item specifics, then publish one at a time or in batches.</p></details></Reveal>
+            <Reveal className="sj-card"><details><summary>I already have listings on eBay. Do I start over?</summary><p>No. Connecting eBay imports your existing inventory into eLister automatically.</p></details></Reveal>
           </div>
+        </section>
 
-          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <div className="text-3xl sm:text-4xl font-extrabold text-blue-600 mb-1">
-              <CountUp value={10} duration={1.5} />x
-            </div>
-            <div className="text-xs sm:text-sm font-semibold text-slate-600">Faster Listing Workflow</div>
-          </div>
-        </div>
-      </section>
+        <section id="sj-fin">
+          <Reveal as="img" src="/logo_dark.png" alt="eLister AI" />
+          <RevealHead><h2>You Find It. Snap It. <span className="sj-gt">Let AI Sell It.</span></h2></RevealHead>
+          <Reveal style={{ maxWidth: 520 }}><p>Create your free account in under a minute. No credit card required, cancel anytime.</p></Reveal>
+          <Reveal>
+            <a className="sj-btn" href="https://app.elister.ai/signup" target="_blank" rel="noopener" style={{ fontSize: 15, letterSpacing: '.14em', padding: '21px 38px' }}>GET STARTED FREE</a>
+          </Reveal>
+          <Reveal style={{ fontSize: 15 }}><p>Already have an account? <a href="https://app.elister.ai/login" target="_blank" rel="noopener" style={{ color: '#fff' }}>Log in</a></p></Reveal>
+        </section>
+      </main>
 
-      {/* 6. HOW IT WORKS - 3 SIMPLE STEPS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider bg-indigo-50 px-3 py-1 rounded-full">
-            Quick Setup
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            How Elister Works in 3 Steps
-          </h2>
-          <p className="text-slate-600 text-base">
-            Get your stores connected and automated in less than two minutes.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm relative">
-            <div className="text-3xl font-extrabold text-indigo-200 mb-3">01</div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Connect Your Accounts</h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Authorize your eBay store and connect your reselling accounts in one secure click via official OAuth.
-            </p>
-          </div>
-
-          <div className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm relative">
-            <div className="text-3xl font-extrabold text-indigo-200 mb-3">02</div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Import & Generate with AI</h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Import existing listings or snap new photos. Vision AI formats titles, item specifics, and descriptions automatically.
-            </p>
-          </div>
-
-          <div className="bg-white p-7 rounded-2xl border border-slate-200/90 shadow-sm relative">
-            <div className="text-3xl font-extrabold text-indigo-200 mb-3">03</div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Sit Back & Sell</h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Elister synchronizes stock every 30 minutes and auto-delists items across all other platforms the instant they sell.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. PRE-FOOTER FINAL CTA */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-950 text-white p-8 sm:p-12 lg:p-16 shadow-2xl border border-indigo-800/40 text-center space-y-6">
-          <div className="max-w-3xl mx-auto space-y-4">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-              Ready to Scale Your Reselling Business on Autopilot?
-            </h2>
-            <p className="text-base sm:text-lg text-indigo-200 max-w-2xl mx-auto">
-              Join hundreds of high-volume sellers saving 20+ hours a week. Start your 14-day free trial today.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <Link
-              to="/register"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-indigo-950 bg-white hover:bg-indigo-50 shadow-lg hover:shadow-white/20 transform hover:-translate-y-0.5 transition-all duration-200"
-            >
-              <span>Get Started Free</span>
-              <ArrowRight className="w-5 h-5 ml-2 text-indigo-900" />
-            </Link>
-
-            <Link
-              to="/login"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-semibold text-white bg-indigo-800/40 hover:bg-indigo-800/60 border border-indigo-500/30 transition-all duration-200"
-            >
-              <span>Sign In to Dashboard</span>
-            </Link>
-          </div>
-
-          <p className="text-xs text-indigo-300 pt-2">
-            Free trial includes 10 AI listings & full auto-delist protection. No credit card required.
-          </p>
-        </div>
-      </section>
-
+      <footer className="sj-footer">
+        <span>&copy; 2026 Elister.ai by Kreatelist Infotech Private Limited.</span>
+        <span>Support: <a href="mailto:support@elister.ai">support@elister.ai</a> &middot; response within 24 hours</span>
+        <nav className="sj-legal" aria-label="Account and policies">
+          <a href="https://app.elister.ai/login" target="_blank" rel="noopener">Log in</a>
+          <a href="https://app.elister.ai/signup" target="_blank" rel="noopener">Sign up</a>
+          <Link to="/privacy-policy">Privacy policy</Link>
+          <Link to="/terms-conditions">Terms &amp; conditions</Link>
+          <Link to="/refund-policy">Refund policy</Link>
+          <Link to="/shipping-policy">Shipping policy</Link>
+        </nav>
+      </footer>
     </div>
   );
 };
