@@ -121,21 +121,6 @@ async function loginToMercari(username, password, sessionId, userId) {
 
     await page.setViewport({ width: 1280, height: 800 });
 
-    // Mercari's login page tries a WebAuthn passkey check first. In a real browser that opens a
-    // native "Verifying with your passkey..." / "No passkeys available" popup that lives outside
-    // the page's DOM - Puppeteer's page.evaluate()/page.keyboard can't see or dismiss it, so the
-    // automation would just hang there forever. Enabling CDP's WebAuthn domain makes Chrome
-    // intercept all WebAuthn calls internally instead of showing that native UI: with no virtual
-    // authenticator registered, the passkey request fails immediately at the JS layer, and
-    // Mercari's own page code falls back to its normal "Continue with Password" screen - the
-    // same thing that happens when a person manually closes that popup themselves.
-    try {
-      const webauthnClient = await page.target().createCDPSession();
-      await webauthnClient.send('WebAuthn.enable');
-    } catch (webauthnErr) {
-      console.warn('[Mercari Login] Could not enable CDP WebAuthn domain:', webauthnErr.message);
-    }
-
     // Start capturing screenshots periodically
     intervalId = setInterval(async () => {
       const frame = await captureScreenshot(page);
