@@ -182,6 +182,34 @@ async function loginToMercari(username, password, sessionId, userId) {
     await new Promise(r => setTimeout(r, 1500));
     sessionState.latestScreenshot = await captureScreenshot(page);
 
+    // Mercari sometimes shows a passkey/biometric prompt ("Verifying with your passkey...")
+    // right after the email step, BEFORE the password field ever appears - no automated
+    // browser can complete that prompt, so dismiss it via "Use another method" as soon as it
+    // shows up. Retry this a few times since waitForSelector below would otherwise just time
+    // out with the password field never rendering.
+    const dismissPasskeyPrompt = async () => page.evaluate(() => {
+      const text = (document.body.innerText || '').toLowerCase();
+      if (!text.includes('passkey') && !text.includes('use another method')) return false;
+      const candidates = Array.from(document.querySelectorAll('a, button'));
+      const link = candidates.find((el) => el.textContent.trim().toLowerCase().includes('use another method'));
+      if (link) { link.click(); return true; }
+      return false;
+    });
+
+    let passwordFieldReady = false;
+    for (let attempt = 0; attempt < 4 && !passwordFieldReady; attempt++) {
+      if (await dismissPasskeyPrompt()) {
+        console.log(`[Mercari Login] Passkey prompt detected for session: ${sessionId} - clicked "Use another method".`);
+        sessionState.message = 'Skipping passkey prompt, trying another method...';
+        sessionState.latestScreenshot = await captureScreenshot(page);
+        await new Promise(resolve => setTimeout(resolve, 2000));
+      }
+      passwordFieldReady = await page.$('input[type="password"], input[name="password"]').then(Boolean);
+      if (!passwordFieldReady) {
+        await new Promise(resolve => setTimeout(resolve, 2000));
+      }
+    }
+
     await page.waitForSelector('input[type="password"], input[name="password"]', { timeout: 15000 });
     await page.type('input[type="password"], input[name="password"]', password, { delay: 50 });
     sessionState.latestScreenshot = await captureScreenshot(page);
@@ -189,7 +217,7 @@ async function loginToMercari(username, password, sessionId, userId) {
     // Submit form
     sessionState.status = 'submitting';
     sessionState.message = 'Submitting login credentials...';
-    
+
     const submitBtn = await page.$('button[type="submit"], button[data-testid="login-submit"]');
     if (submitBtn) {
       await submitBtn.click();
@@ -201,18 +229,9 @@ async function loginToMercari(username, password, sessionId, userId) {
     await new Promise(resolve => setTimeout(resolve, 5000));
     sessionState.latestScreenshot = await captureScreenshot(page);
 
-    // Mercari sometimes prompts for a passkey/biometric check first ("Verifying with your
-    // passkey...") - no automated browser can ever complete that prompt, so fall back to the
-    // "Use another method" link whenever it's offered, to reach the OTP/password flow instead.
-    const clickedAnotherMethod = await page.evaluate(() => {
-      const text = (document.body.innerText || '').toLowerCase();
-      if (!text.includes('passkey') && !text.includes('use another method')) return false;
-      const candidates = Array.from(document.querySelectorAll('a, button'));
-      const link = candidates.find((el) => el.textContent.trim().toLowerCase().includes('use another method'));
-      if (link) { link.click(); return true; }
-      return false;
-    });
-    if (clickedAnotherMethod) {
+    // The passkey prompt can also appear again at this later stage (e.g. after submitting the
+    // password) - dismiss it here too.
+    if (await dismissPasskeyPrompt()) {
       console.log(`[Mercari Login] Passkey prompt detected for session: ${sessionId} - clicked "Use another method".`);
       sessionState.message = 'Skipping passkey prompt, trying another method...';
       await new Promise(resolve => setTimeout(resolve, 3000));
