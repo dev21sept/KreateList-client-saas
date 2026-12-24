@@ -201,6 +201,24 @@ async function loginToMercari(username, password, sessionId, userId) {
     await new Promise(resolve => setTimeout(resolve, 5000));
     sessionState.latestScreenshot = await captureScreenshot(page);
 
+    // Mercari sometimes prompts for a passkey/biometric check first ("Verifying with your
+    // passkey...") - no automated browser can ever complete that prompt, so fall back to the
+    // "Use another method" link whenever it's offered, to reach the OTP/password flow instead.
+    const clickedAnotherMethod = await page.evaluate(() => {
+      const text = (document.body.innerText || '').toLowerCase();
+      if (!text.includes('passkey') && !text.includes('use another method')) return false;
+      const candidates = Array.from(document.querySelectorAll('a, button'));
+      const link = candidates.find((el) => el.textContent.trim().toLowerCase().includes('use another method'));
+      if (link) { link.click(); return true; }
+      return false;
+    });
+    if (clickedAnotherMethod) {
+      console.log(`[Mercari Login] Passkey prompt detected for session: ${sessionId} - clicked "Use another method".`);
+      sessionState.message = 'Skipping passkey prompt, trying another method...';
+      await new Promise(resolve => setTimeout(resolve, 3000));
+      sessionState.latestScreenshot = await captureScreenshot(page);
+    }
+
     const currentUrl = page.url();
     console.log('[Mercari Login] Navigation state URL:', currentUrl);
 
