@@ -777,6 +777,27 @@ const NewListings = () => {
     return getActivePlatformCount(item);
   };
 
+  // Same canonical per-platform liveness check as getActivePlatformCount, but returns the actual
+  // set of platform names instead of just a count - needed to match an item's live-platform set
+  // exactly against the selected "Listed On" filter platforms.
+  const getActivePlatformSet = (item) => {
+    const live = new Set();
+    if (!item) return live;
+    const platforms = ['ebay', 'poshmark', 'mercari', 'etsy', 'amazon'];
+    for (const p of platforms) {
+      const pSub = item.listingsMap?.[p];
+      const rawSt = (pSub ? pSub.status : item[`${p}Status`])?.toLowerCase();
+      const liveId = item[`${p}ListingId`] || pSub?.listingId || item.platformData?.[p]?.liveId || item.platformData?.[p]?.listingId;
+      const hasLiveId = Boolean(liveId && liveId !== '-' && liveId !== 'undefined' && liveId !== 'null');
+      if ((rawSt === 'published' || rawSt === 'active' || rawSt === 'live') && hasLiveId) {
+        live.add(p);
+      } else if (!rawSt && item.platform === p && (item.status?.toLowerCase() === 'active' || item.status?.toLowerCase() === 'published') && hasLiveId) {
+        live.add(p);
+      }
+    }
+    return live;
+  };
+
   const getSortPlatformCount = (item) => {
     return getActivePlatformCount(item);
   };
@@ -2074,16 +2095,13 @@ const NewListings = () => {
 
       if (!matchesStatus) return false;
 
-      // Listed On platforms filter
+      // Listed On platforms filter - exact match: an item must be live on exactly the selected
+      // platforms, no more and no fewer (selecting eBay+Poshmark must exclude an item that's also
+      // live on Mercari, and must exclude an item that's live on only eBay or only Poshmark).
       if (filterListedOn.length > 0) {
-        const matchesListedOn = Object.values(item.listingsMap || {}).some(sub => 
-          filterListedOn.includes(sub.platform?.toLowerCase()) && 
-          (sub.status?.toLowerCase() === 'active' || sub.status?.toLowerCase() === 'published')
-        ) || filterListedOn.some(p => {
-          const rawSt = item[`${p}Status`]?.toLowerCase();
-          const liveId = item[`${p}ListingId`];
-          return (rawSt === 'published' || rawSt === 'active') && liveId && liveId !== '-';
-        });
+        const activeSet = getActivePlatformSet(item);
+        const matchesListedOn = activeSet.size === filterListedOn.length &&
+          filterListedOn.every(p => activeSet.has(p));
         if (!matchesListedOn) return false;
       }
 
