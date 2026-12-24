@@ -183,24 +183,23 @@ async function loginToMercari(username, password, sessionId, userId) {
     sessionState.latestScreenshot = await captureScreenshot(page);
 
     // Mercari sometimes shows a passkey/biometric prompt ("Verifying with your passkey...")
-    // right after the email step, BEFORE the password field ever appears. The CDP WebAuthn.enable
-    // call above stops Chrome's native "No passkeys available" popup from ever showing, so the
-    // page itself falls through to its own "We couldn't log in" fallback screen with a
-    // "Continue with Password" / "Use another method" / "Try again" option - but that option is
-    // a styled <div>/<span>, not always a plain <a>/<button>, so it needs a text-based match
-    // across any element rather than a tag-restricted selector, and it needs to be retried on
-    // every attempt (not just while the word "passkey" is still on screen, since the fallback
-    // screen itself doesn't mention "passkey" at all).
+    // right after the email step, BEFORE the password field ever appears - with a
+    // "Having trouble? Use another method" link already in the page DOM underneath the spinner.
+    // Pressing Escape cancels the credential request at the browser level, and clicking that
+    // link (or "Continue with Password" / "Try again" on the fallback screen that follows) moves
+    // the flow forward. These options are styled <div>/<span> elements, not always a plain
+    // <a>/<button>, so this matches by visible text across any element rather than a
+    // tag-restricted selector - picking the SMALLEST element that contains the target text, so a
+    // large parent container never gets clicked instead of the actual link/button.
     const clickFallbackOption = async () => page.evaluate(() => {
       const targets = ['continue with password', 'use another method', 'try again'];
       const all = Array.from(document.querySelectorAll('body *'));
       for (const target of targets) {
-        const match = all.find((el) => {
-          if (el.children.length > 2) return false; // skip large containers, prefer leaf-ish elements
-          const t = (el.textContent || '').trim().toLowerCase();
-          return t === target || (t.length < target.length + 15 && t.includes(target));
-        });
-        if (match) { match.click(); return target; }
+        const matches = all.filter((el) => (el.textContent || '').trim().toLowerCase().includes(target));
+        if (matches.length === 0) continue;
+        matches.sort((a, b) => a.textContent.length - b.textContent.length);
+        matches[0].click();
+        return target;
       }
       return null;
     });
