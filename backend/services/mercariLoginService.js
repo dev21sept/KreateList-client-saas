@@ -198,42 +198,47 @@ async function loginToMercari(username, password, sessionId, userId) {
     sessionState.latestScreenshot = await captureScreenshot(page);
 
     // Mercari sometimes shows a passkey/biometric prompt ("Verifying with your passkey...")
-    // right after the email step, BEFORE the password field ever appears. This triggers Chrome's
-    // native WebAuthn "No passkeys available" popup, which lives outside the page's DOM - it
-    // can't be found or clicked via page.evaluate()/page.$(). The only way to dismiss it is to
-    // press Escape, which cancels the credential request at the browser level and reveals the
-    // normal fallback screen (with a "Use another method" link or "Continue with Password"
-    // button that we can then click normally as a DOM element).
-    const dismissPasskeyPrompt = async () => {
-      const text = (await page.evaluate(() => document.body.innerText || '')).toLowerCase();
-      if (!text.includes('passkey') && !text.includes('verifying')) return false;
-
-      await page.keyboard.press('Escape');
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-
-      await page.evaluate(() => {
-        const candidates = Array.from(document.querySelectorAll('a, button'));
-        const link = candidates.find((el) => {
-          const t = el.textContent.trim().toLowerCase();
-          return t.includes('use another method') || t.includes('continue with password') || t.includes('try again');
+    // right after the email step, BEFORE the password field ever appears. The CDP WebAuthn.enable
+    // call above stops Chrome's native "No passkeys available" popup from ever showing, so the
+    // page itself falls through to its own "We couldn't log in" fallback screen with a
+    // "Continue with Password" / "Use another method" / "Try again" option - but that option is
+    // a styled <div>/<span>, not always a plain <a>/<button>, so it needs a text-based match
+    // across any element rather than a tag-restricted selector, and it needs to be retried on
+    // every attempt (not just while the word "passkey" is still on screen, since the fallback
+    // screen itself doesn't mention "passkey" at all).
+    const clickFallbackOption = async () => page.evaluate(() => {
+      const targets = ['continue with password', 'use another method', 'try again'];
+      const all = Array.from(document.querySelectorAll('body *'));
+      for (const target of targets) {
+        const match = all.find((el) => {
+          if (el.children.length > 2) return false; // skip large containers, prefer leaf-ish elements
+          const t = (el.textContent || '').trim().toLowerCase();
+          return t === target || (t.length < target.length + 15 && t.includes(target));
         });
-        if (link) link.click();
-      });
-
-      return true;
-    };
+        if (match) { match.click(); return target; }
+      }
+      return null;
+    });
 
     let passwordFieldReady = false;
-    for (let attempt = 0; attempt < 4 && !passwordFieldReady; attempt++) {
-      if (await dismissPasskeyPrompt()) {
-        console.log(`[Mercari Login] Passkey prompt detected for session: ${sessionId} - dismissed via Escape.`);
+    for (let attempt = 0; attempt < 6 && !passwordFieldReady; attempt++) {
+      const text = (await page.evaluate(() => document.body.innerText || '')).toLowerCase();
+      if (text.includes('passkey') || text.includes('verifying')) {
+        await page.keyboard.press('Escape');
+        await new Promise((resolve) => setTimeout(resolve, 500));
+      }
+
+      const clicked = await clickFallbackOption();
+      if (clicked) {
+        console.log(`[Mercari Login] Passkey prompt detected for session: ${sessionId} - clicked "${clicked}".`);
         sessionState.message = 'Skipping passkey prompt, trying another method...';
         sessionState.latestScreenshot = await captureScreenshot(page);
-        await new Promise(resolve => setTimeout(resolve, 2000));
+        await new Promise(resolve => setTimeout(resolve, 1500));
       }
+
       passwordFieldReady = await page.$('input[type="password"], input[name="password"]').then(Boolean);
       if (!passwordFieldReady) {
-        await new Promise(resolve => setTimeout(resolve, 2000));
+        await new Promise(resolve => setTimeout(resolve, 1500));
       }
     }
 
@@ -258,8 +263,14 @@ async function loginToMercari(username, password, sessionId, userId) {
 
     // The passkey prompt can also appear again at this later stage (e.g. after submitting the
     // password) - dismiss it here too.
-    if (await dismissPasskeyPrompt()) {
-      console.log(`[Mercari Login] Passkey prompt detected for session: ${sessionId} - dismissed via Escape.`);
+    const postSubmitText = (await page.evaluate(() => document.body.innerText || '')).toLowerCase();
+    if (postSubmitText.includes('passkey') || postSubmitText.includes('verifying')) {
+      await page.keyboard.press('Escape');
+      await new Promise(resolve => setTimeout(resolve, 500));
+    }
+    const postSubmitClicked = await clickFallbackOption();
+    if (postSubmitClicked) {
+      console.log(`[Mercari Login] Passkey prompt detected for session: ${sessionId} - clicked "${postSubmitClicked}".`);
       sessionState.message = 'Skipping passkey prompt, trying another method...';
       await new Promise(resolve => setTimeout(resolve, 3000));
       sessionState.latestScreenshot = await captureScreenshot(page);
