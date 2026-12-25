@@ -52,15 +52,21 @@ exports.mercariConnect = async (req, res) => {
       return res.status(400).json({ success: false, message: 'username and sessionCookie are required.' });
     }
 
+    const isEmail = (str) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str);
     let finalUsername = username.trim();
     let finalUserId = '';
 
-    if (finalUsername === 'Mercari User' || !finalUsername) {
+    // The login email isn't Mercari's actual username - try to resolve the real one from the
+    // account's profile page first (matching mercariConnectPassword/verifyMercari2FA below),
+    // only falling back to the email's local part if that lookup doesn't produce one.
+    if (finalUsername === 'Mercari User' || !finalUsername || isEmail(finalUsername)) {
       console.log('[Mercari Controller] Fetching real username from Mercari sessionCookie...');
       const profile = await getMercariProfile(sessionCookie.trim());
-      if (profile.success && profile.username && profile.username !== 'Mercari User') {
+      if (profile.success && profile.username && profile.username !== 'Mercari User' && !isEmail(profile.username)) {
         finalUsername = profile.username;
         finalUserId = profile.userId;
+      } else if (isEmail(finalUsername)) {
+        finalUsername = finalUsername.split('@')[0];
       } else {
         return res.status(400).json({
           success: false,
