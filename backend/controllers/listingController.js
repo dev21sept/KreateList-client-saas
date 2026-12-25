@@ -159,20 +159,33 @@ exports.getDashboardStats = async (req, res) => {
   try {
     const userId = req.user.id;
 
-    const totalListings = await Listing.countDocuments({ user: userId });
-    const publishedListings = await Listing.countDocuments({ user: userId, status: 'published' });
-    const draftListings = await Listing.countDocuments({ user: userId, status: 'draft' });
-    const scheduledListings = await Listing.countDocuments({ user: userId, status: 'scheduled' });
-    const failedListings = await Listing.countDocuments({ user: userId, status: 'failed' });
-
-    const recentActivity = await Listing.find({ user: userId })
-      .select('-description -itemSpecifics -images')
-      .sort({ createdAt: -1 })
-      .limit(5);
-
-    // Fetch raw data from DB in one go
-    const allUserListings = await Listing.find({ user: userId }).select('status createdAt platform source');
-    const allUserProducts = await Product.find({ user: userId }).select('source updated_at createdAt');
+    // All of these are independent reads - run them concurrently instead of one-at-a-time, since
+    // each serial await here was a full round-trip to MongoDB before the next one even started.
+    const [
+      totalListings,
+      publishedListings,
+      draftListings,
+      scheduledListings,
+      failedListings,
+      recentActivity,
+      allUserListings,
+      allUserProducts
+    ] = await Promise.all([
+      Listing.countDocuments({ user: userId }),
+      Listing.countDocuments({ user: userId, status: 'published' }),
+      Listing.countDocuments({ user: userId, status: 'draft' }),
+      Listing.countDocuments({ user: userId, status: 'scheduled' }),
+      Listing.countDocuments({ user: userId, status: 'failed' }),
+      Listing.find({ user: userId })
+        .select('-description -itemSpecifics -images')
+        .sort({ createdAt: -1 })
+        .limit(5)
+        .lean(),
+      Listing.find({ user: userId })
+        .select('status createdAt platform source ebayStatus poshmarkStatus mercariStatus etsyStatus')
+        .lean(),
+      Product.find({ user: userId }).select('source updated_at createdAt').lean()
+    ]);
 
     // 1. Listings Overview Line Chart Data (Weekly, Monthly, Yearly)
     // Weekly (Last 7 Days)
