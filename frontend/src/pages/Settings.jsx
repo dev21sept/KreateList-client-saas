@@ -273,7 +273,7 @@ const Settings = () => {
               }}
               className={`w-full flex items-center justify-between p-4 rounded-2xl text-left transition-all ${
                 activeTab === item.id
-                  ? 'bg-indigo-600 text-white font-bold shadow-md shadow-indigo-100'
+                  ? 'bg-teal-600 text-white font-bold shadow-md shadow-teal-100'
                   : 'text-slate-600 hover:bg-slate-50 font-semibold'
               }`}
             >
@@ -286,7 +286,7 @@ const Settings = () => {
                   <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
                     activeTab === item.id
                       ? 'bg-white/20 text-white'
-                      : 'bg-indigo-50 text-indigo-600'
+                      : 'bg-teal-50 text-teal-600'
                   }`}>
                     {item.badge}
                   </span>
@@ -338,7 +338,7 @@ const Settings = () => {
                       required
                       value={profileData.firstName}
                       onChange={(e) => setProfileData({ ...profileData, firstName: e.target.value })}
-                      className="w-full px-4 py-3 border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-indigo-500 transition-all bg-white"
+                      className="w-full px-4 py-3 border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-teal-500 transition-all bg-white"
                       placeholder="First Name"
                     />
                   </div>
@@ -349,7 +349,7 @@ const Settings = () => {
                       required
                       value={profileData.lastName}
                       onChange={(e) => setProfileData({ ...profileData, lastName: e.target.value })}
-                      className="w-full px-4 py-3 border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-indigo-500 transition-all bg-white"
+                      className="w-full px-4 py-3 border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-teal-500 transition-all bg-white"
                       placeholder="Last Name"
                     />
                   </div>
@@ -372,7 +372,7 @@ const Settings = () => {
                       type="text"
                       value={profileData.phone}
                       onChange={(e) => setProfileData({ ...profileData, phone: e.target.value })}
-                      className="w-full px-4 py-3 border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-indigo-500 transition-all bg-white"
+                      className="w-full px-4 py-3 border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-teal-500 transition-all bg-white"
                       placeholder="Phone Number"
                     />
                   </div>
@@ -384,7 +384,7 @@ const Settings = () => {
                     <select
                       value={profileData.currency}
                       onChange={(e) => setProfileData({ ...profileData, currency: e.target.value })}
-                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-indigo-500 transition-all cursor-pointer"
+                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-teal-500 transition-all cursor-pointer"
                     >
                       <option value="USD">USD ($ - United States Dollar)</option>
                       <option value="EUR">EUR (€ - Euro)</option>
@@ -402,7 +402,7 @@ const Settings = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex items-center justify-center gap-2 px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-bold text-sm transition-all shadow-lg shadow-indigo-100 disabled:opacity-50 min-w-[140px] cursor-pointer"
+                    className="flex items-center justify-center gap-2 px-8 py-3.5 bg-teal-600 hover:bg-teal-700 text-white rounded-2xl font-bold text-sm transition-all shadow-lg shadow-teal-100 disabled:opacity-50 min-w-[140px] cursor-pointer"
                   >
                     {loading ? <Loader2 size={16} className="animate-spin" /> : 'Save Profile'}
                   </button>
@@ -421,7 +421,7 @@ const Settings = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
                   <div>
                     <h3 className="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-indigo-600" />
+                      <Sparkles className="w-4 h-4 text-teal-600" />
                       AI Token Usage & Monthly Ledger
                     </h3>
                     <p className="text-xs text-slate-500">
@@ -434,19 +434,19 @@ const Settings = () => {
                     disabled={tokenLoading}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all cursor-pointer disabled:opacity-50 self-start sm:self-auto"
                   >
-                    <RefreshCw size={13} className={tokenLoading ? "animate-spin text-indigo-600" : ""} />
+                    <RefreshCw size={13} className={tokenLoading ? "animate-spin text-teal-600" : ""} />
                     <span>Refresh</span>
                   </button>
                 </div>
 
                 {/* Stat Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-indigo-600 block">Monthly Quota</span>
-                    <span className="text-xl font-black text-indigo-950 font-mono mt-1 block">
+                  <div className="p-4 rounded-2xl bg-teal-50/70 border border-teal-100">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-teal-600 block">Monthly Quota</span>
+                    <span className="text-xl font-black text-teal-950 font-mono mt-1 block">
                       {(tokenData?.tokensTotal || 500).toLocaleString()}
                     </span>
-                    <span className="text-[10px] font-semibold text-indigo-700/80 mt-0.5 block capitalize">
+                    <span className="text-[10px] font-semibold text-teal-700/80 mt-0.5 block capitalize">
                       {tokenData?.plan || 'Pro'} Plan Limit
                     </span>
                   </div>
@@ -511,7 +511,7 @@ const Settings = () => {
                       value={tokenSearchTerm}
                       onChange={(e) => setTokenSearchTerm(e.target.value)}
                       placeholder="Search by SKU, item, or feature..."
-                      className="w-full pl-3 pr-8 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500"
+                      className="w-full pl-3 pr-8 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500"
                     />
                   </div>
                 </div>
@@ -534,7 +534,7 @@ const Settings = () => {
                         {tokenLoading ? (
                           <tr>
                             <td colSpan={6} className="py-12 text-center text-slate-400 font-bold text-xs">
-                              <Loader2 className="w-5 h-5 animate-spin mx-auto text-indigo-600 mb-2" />
+                              <Loader2 className="w-5 h-5 animate-spin mx-auto text-teal-600 mb-2" />
                               Loading token records...
                             </td>
                           </tr>
@@ -591,7 +591,7 @@ const Settings = () => {
                                   )}
                                 </td>
                                 <td className="py-3 px-4">
-                                  <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-600 border border-indigo-100">
+                                  <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded-md bg-teal-50 text-teal-600 border border-teal-100">
                                     {log.platform || 'Universal'}
                                   </span>
                                 </td>
@@ -625,7 +625,7 @@ const Settings = () => {
               >
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="p-1.5 bg-indigo-50 text-indigo-600 rounded-lg">
+                    <span className="p-1.5 bg-teal-50 text-teal-600 rounded-lg">
                       <Puzzle size={18} />
                     </span>
                     <h3 className="text-base font-bold text-slate-900">Official Browser Extensions</h3>
@@ -641,7 +641,7 @@ const Settings = () => {
                 {/* Extensions Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* 1. Mercari Extension */}
-                  <div className="p-5 rounded-2xl border border-slate-200 bg-white hover:border-indigo-200 hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+                  <div className="p-5 rounded-2xl border border-slate-200 bg-white hover:border-teal-200 hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
@@ -650,7 +650,7 @@ const Settings = () => {
                             <h4 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                               Mercari Fast Automator
                             </h4>
-                            <p className="text-[11px] font-semibold text-indigo-600">v1.0.0 • Manifest V3</p>
+                            <p className="text-[11px] font-semibold text-teal-600">v1.0.0 • Manifest V3</p>
                           </div>
                         </div>
                         {typeof document !== 'undefined' && (document.body.dataset.elisterMercariExtensionInstalled === 'true' || document.body.dataset.elisterExtensionInstalled === 'true') ? (
@@ -689,7 +689,7 @@ const Settings = () => {
                       <a
                         href="/extensions/mercari-extension.zip"
                         download="mercari-extension.zip"
-                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs transition-all shadow-sm shadow-indigo-100"
+                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold text-xs transition-all shadow-sm shadow-teal-100"
                       >
                         <Download size={14} />
                         Download Mercari Extension (.ZIP)
@@ -698,7 +698,7 @@ const Settings = () => {
                   </div>
 
                   {/* {/* 2. Depop Extension */}
-                  {/* <div className="p-5 rounded-2xl border border-slate-200 bg-white hover:border-indigo-200 hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+                  {/* <div className="p-5 rounded-2xl border border-slate-200 bg-white hover:border-teal-200 hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
@@ -707,7 +707,7 @@ const Settings = () => {
                             <h4 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                               Depop Fast Automator
                             </h4>
-                            <p className="text-[11px] font-semibold text-indigo-600">v1.0.0 • Manifest V3</p>
+                            <p className="text-[11px] font-semibold text-teal-600">v1.0.0 • Manifest V3</p>
                           </div>
                         </div>
                         {typeof document !== 'undefined' && document.body.dataset.elisterDepopExtensionInstalled === 'true' ? (
@@ -746,7 +746,7 @@ const Settings = () => {
                       <a
                         href="/extensions/depop-extension.zip"
                         download="depop-extension.zip"
-                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs transition-all shadow-sm shadow-indigo-100"
+                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold text-xs transition-all shadow-sm shadow-teal-100"
                       >
                         <Download size={14} />
                         Download Depop Extension (.ZIP)
@@ -755,7 +755,7 @@ const Settings = () => {
                   </div> */}
 
                   {/* 3. Poshmark Extension */}
-                  <div className="p-5 rounded-2xl border border-slate-200 bg-white hover:border-indigo-200 hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+                  <div className="p-5 rounded-2xl border border-slate-200 bg-white hover:border-teal-200 hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
@@ -764,7 +764,7 @@ const Settings = () => {
                             <h4 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                               Poshmark Fast Automator
                             </h4>
-                            <p className="text-[11px] font-semibold text-indigo-600">v1.0.0 • Manifest V3</p>
+                            <p className="text-[11px] font-semibold text-teal-600">v1.0.0 • Manifest V3</p>
                           </div>
                         </div>
                         {typeof document !== 'undefined' && document.body.dataset.elisterExtensionInstalled === 'true' ? (
@@ -803,7 +803,7 @@ const Settings = () => {
                       <a
                         href="/extensions/poshmark-extension.zip"
                         download="poshmark-extension.zip"
-                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs transition-all shadow-sm shadow-indigo-100"
+                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold text-xs transition-all shadow-sm shadow-teal-100"
                       >
                         <Download size={14} />
                         Download Poshmark Extension (.ZIP)
@@ -812,7 +812,7 @@ const Settings = () => {
                   </div>
 
                   {/* 4. Vinted Extension */}
-                  <div className="p-5 rounded-2xl border border-slate-200 bg-white hover:border-indigo-200 hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+                  <div className="p-5 rounded-2xl border border-slate-200 bg-white hover:border-teal-200 hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
@@ -821,7 +821,7 @@ const Settings = () => {
                             <h4 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                               Vinted Fast Automator
                             </h4>
-                            <p className="text-[11px] font-semibold text-indigo-600">v1.0.0 • Manifest V3</p>
+                            <p className="text-[11px] font-semibold text-teal-600">v1.0.0 • Manifest V3</p>
                           </div>
                         </div>
                         <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">
@@ -853,7 +853,7 @@ const Settings = () => {
                       <a
                         href="/extensions/vinted-extension.zip"
                         download="vinted-extension.zip"
-                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs transition-all shadow-sm shadow-indigo-100"
+                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold text-xs transition-all shadow-sm shadow-teal-100"
                       >
                         <Download size={14} />
                         Download Vinted Extension (.ZIP)
@@ -866,7 +866,7 @@ const Settings = () => {
                 <div className="p-6 bg-slate-50 border border-slate-200/80 rounded-3xl space-y-5">
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-2.5">
-                      <span className="p-2 bg-indigo-600 text-white rounded-xl shadow-sm shadow-indigo-200">
+                      <span className="p-2 bg-teal-600 text-white rounded-xl shadow-sm shadow-teal-200">
                         <HelpCircle size={18} />
                       </span>
                       <div>
@@ -878,17 +878,17 @@ const Settings = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     <div className="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm space-y-1.5">
-                      <div className="w-6 h-6 rounded-full bg-indigo-50 text-indigo-600 text-xs font-black flex items-center justify-center">
+                      <div className="w-6 h-6 rounded-full bg-teal-50 text-teal-600 text-xs font-black flex items-center justify-center">
                         1
                       </div>
                       <h5 className="text-xs font-bold text-slate-800">Download & Unzip</h5>
                       <p className="text-[11px] text-slate-500 leading-relaxed">
-                        Download the <span className="font-semibold text-indigo-600">.ZIP</span> file above and extract / unzip it to a folder on your PC.
+                        Download the <span className="font-semibold text-teal-600">.ZIP</span> file above and extract / unzip it to a folder on your PC.
                       </p>
                     </div>
 
                     <div className="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm space-y-1.5">
-                      <div className="w-6 h-6 rounded-full bg-indigo-50 text-indigo-600 text-xs font-black flex items-center justify-center">
+                      <div className="w-6 h-6 rounded-full bg-teal-50 text-teal-600 text-xs font-black flex items-center justify-center">
                         2
                       </div>
                       <h5 className="text-xs font-bold text-slate-800">Open Extensions Page</h5>
@@ -898,7 +898,7 @@ const Settings = () => {
                     </div>
 
                     <div className="p-4 bg-white rounded-2xl border border-slate-100 shadow-sm space-y-1.5">
-                      <div className="w-6 h-6 rounded-full bg-indigo-50 text-indigo-600 text-xs font-black flex items-center justify-center">
+                      <div className="w-6 h-6 rounded-full bg-teal-50 text-teal-600 text-xs font-black flex items-center justify-center">
                         3
                       </div>
                       <h5 className="text-xs font-bold text-slate-800">Turn On Developer Mode</h5>
@@ -918,17 +918,17 @@ const Settings = () => {
                     </div>
                   </div>
 
-                  <div className="p-4 bg-indigo-50/70 border border-indigo-100 rounded-2xl flex items-start sm:items-center justify-between gap-4 flex-col sm:flex-row">
+                  <div className="p-4 bg-teal-50/70 border border-teal-100 rounded-2xl flex items-start sm:items-center justify-between gap-4 flex-col sm:flex-row">
                     <div className="flex items-center gap-2.5">
-                      <Sparkles size={16} className="text-indigo-600 shrink-0" />
-                      <p className="text-xs text-indigo-950 font-medium">
+                      <Sparkles size={16} className="text-teal-600 shrink-0" />
+                      <p className="text-xs text-teal-950 font-medium">
                         <span className="font-bold">Next Step:</span> After loading the extension, open your marketplace tab (e.g. Mercari or Depop) and login. Then go to <span className="font-bold">Channel Inventory / Accounts</span> to connect instantly!
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => navigate('/ebay-accounts')}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shrink-0 shadow-sm transition-all"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold shrink-0 shadow-sm transition-all"
                     >
                       <span>Connect Accounts</span>
                       <ArrowRight size={13} />
@@ -959,7 +959,7 @@ const Settings = () => {
                     required
                     value={passwordData.currentPassword}
                     onChange={(e) => setPasswordData({ ...passwordData, currentPassword: e.target.value })}
-                    className="w-full px-4 py-3 border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-indigo-500 transition-all bg-white"
+                    className="w-full px-4 py-3 border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-teal-500 transition-all bg-white"
                     placeholder="••••••••"
                   />
                 </div>
@@ -972,7 +972,7 @@ const Settings = () => {
                       required
                       value={passwordData.newPassword}
                       onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}
-                      className="w-full px-4 py-3 border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-indigo-500 transition-all bg-white"
+                      className="w-full px-4 py-3 border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-teal-500 transition-all bg-white"
                       placeholder="••••••••"
                     />
                   </div>
@@ -983,7 +983,7 @@ const Settings = () => {
                       required
                       value={passwordData.confirmPassword}
                       onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}
-                      className="w-full px-4 py-3 border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-indigo-500 transition-all bg-white"
+                      className="w-full px-4 py-3 border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-teal-500 transition-all bg-white"
                       placeholder="••••••••"
                     />
                   </div>
@@ -993,7 +993,7 @@ const Settings = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex items-center justify-center gap-2 px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-bold text-sm transition-all shadow-lg shadow-indigo-100 disabled:opacity-50 min-w-[170px] cursor-pointer"
+                    className="flex items-center justify-center gap-2 px-8 py-3.5 bg-teal-600 hover:bg-teal-700 text-white rounded-2xl font-bold text-sm transition-all shadow-lg shadow-teal-100 disabled:opacity-50 min-w-[170px] cursor-pointer"
                   >
                     {loading ? <Loader2 size={16} className="animate-spin" /> : 'Change Password'}
                   </button>
@@ -1024,9 +1024,9 @@ const Settings = () => {
                     <button 
                       type="button"
                       onClick={() => setNotificationData({ ...notificationData, successAlerts: !notificationData.successAlerts })}
-                      className="text-indigo-600 focus:outline-none"
+                      className="text-teal-600 focus:outline-none"
                     >
-                      {notificationData.successAlerts ? <ToggleRight size={38} className="text-indigo-600" /> : <ToggleLeft size={38} className="text-slate-300" />}
+                      {notificationData.successAlerts ? <ToggleRight size={38} className="text-teal-600" /> : <ToggleLeft size={38} className="text-slate-300" />}
                     </button>
                   </div>
 
@@ -1038,9 +1038,9 @@ const Settings = () => {
                     <button 
                       type="button"
                       onClick={() => setNotificationData({ ...notificationData, quotaWarnings: !notificationData.quotaWarnings })}
-                      className="text-indigo-600 focus:outline-none"
+                      className="text-teal-600 focus:outline-none"
                     >
-                      {notificationData.quotaWarnings ? <ToggleRight size={38} className="text-indigo-600" /> : <ToggleLeft size={38} className="text-slate-300" />}
+                      {notificationData.quotaWarnings ? <ToggleRight size={38} className="text-teal-600" /> : <ToggleLeft size={38} className="text-slate-300" />}
                     </button>
                   </div>
 
@@ -1052,9 +1052,9 @@ const Settings = () => {
                     <button 
                       type="button"
                       onClick={() => setNotificationData({ ...notificationData, weeklyDigest: !notificationData.weeklyDigest })}
-                      className="text-indigo-600 focus:outline-none"
+                      className="text-teal-600 focus:outline-none"
                     >
-                      {notificationData.weeklyDigest ? <ToggleRight size={38} className="text-indigo-600" /> : <ToggleLeft size={38} className="text-slate-300" />}
+                      {notificationData.weeklyDigest ? <ToggleRight size={38} className="text-teal-600" /> : <ToggleLeft size={38} className="text-slate-300" />}
                     </button>
                   </div>
 
@@ -1066,9 +1066,9 @@ const Settings = () => {
                     <button 
                       type="button"
                       onClick={() => setNotificationData({ ...notificationData, marketingEmails: !notificationData.marketingEmails })}
-                      className="text-indigo-600 focus:outline-none"
+                      className="text-teal-600 focus:outline-none"
                     >
-                      {notificationData.marketingEmails ? <ToggleRight size={38} className="text-indigo-600" /> : <ToggleLeft size={38} className="text-slate-300" />}
+                      {notificationData.marketingEmails ? <ToggleRight size={38} className="text-teal-600" /> : <ToggleLeft size={38} className="text-slate-300" />}
                     </button>
                   </div>
                 </div>
@@ -1077,7 +1077,7 @@ const Settings = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex items-center justify-center gap-2 px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-bold text-sm transition-all shadow-lg shadow-indigo-100 disabled:opacity-50 min-w-[140px] cursor-pointer"
+                    className="flex items-center justify-center gap-2 px-8 py-3.5 bg-teal-600 hover:bg-teal-700 text-white rounded-2xl font-bold text-sm transition-all shadow-lg shadow-teal-100 disabled:opacity-50 min-w-[140px] cursor-pointer"
                   >
                     {loading ? <Loader2 size={16} className="animate-spin" /> : 'Save Settings'}
                   </button>
@@ -1108,9 +1108,9 @@ const Settings = () => {
                     <button 
                       type="button"
                       onClick={() => setPrivacyData({ ...privacyData, shareData: !privacyData.shareData })}
-                      className="text-indigo-600 focus:outline-none"
+                      className="text-teal-600 focus:outline-none"
                     >
-                      {privacyData.shareData ? <ToggleRight size={38} className="text-indigo-600" /> : <ToggleLeft size={38} className="text-slate-300" />}
+                      {privacyData.shareData ? <ToggleRight size={38} className="text-teal-600" /> : <ToggleLeft size={38} className="text-slate-300" />}
                     </button>
                   </div>
 
@@ -1119,7 +1119,7 @@ const Settings = () => {
                     <select 
                       value={privacyData.logRetention}
                       onChange={(e) => setPrivacyData({ ...privacyData, logRetention: e.target.value })}
-                      className="w-full max-w-xs px-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-indigo-500 transition-all"
+                      className="w-full max-w-xs px-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-teal-500 transition-all"
                     >
                       <option value="7">7 Days</option>
                       <option value="30">30 Days</option>
@@ -1183,7 +1183,7 @@ const Settings = () => {
                     <select
                       value={listingDefaults.defaultCondition}
                       onChange={(e) => setListingDefaults({ ...listingDefaults, defaultCondition: e.target.value })}
-                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-indigo-500 transition-all"
+                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-teal-500 transition-all"
                     >
                       <option value="New">New with tags</option>
                       <option value="Like New">Like New</option>
@@ -1200,7 +1200,7 @@ const Settings = () => {
                       min="1"
                       value={listingDefaults.defaultQuantity}
                       onChange={(e) => setListingDefaults({ ...listingDefaults, defaultQuantity: parseInt(e.target.value) || 1 })}
-                      className="w-full px-4 py-3 border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-indigo-500 transition-all bg-white"
+                      className="w-full px-4 py-3 border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-teal-500 transition-all bg-white"
                     />
                   </div>
                 </div>
@@ -1211,7 +1211,7 @@ const Settings = () => {
                     <select
                       value={listingDefaults.dispatchTime}
                       onChange={(e) => setListingDefaults({ ...listingDefaults, dispatchTime: e.target.value })}
-                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-indigo-500 transition-all"
+                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-teal-500 transition-all"
                     >
                       <option value="1">1 Day</option>
                       <option value="2">2 Days</option>
@@ -1225,7 +1225,7 @@ const Settings = () => {
                     <select
                       value={listingDefaults.shippingType}
                       onChange={(e) => setListingDefaults({ ...listingDefaults, shippingType: e.target.value })}
-                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-indigo-500 transition-all"
+                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm font-semibold outline-none focus:border-teal-500 transition-all"
                     >
                       <option value="Calculated">Calculated Weight & Size</option>
                       <option value="Flat">Flat Rate Shipping</option>
@@ -1238,7 +1238,7 @@ const Settings = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex items-center justify-center gap-2 px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-bold text-sm transition-all shadow-lg shadow-indigo-100 disabled:opacity-50 min-w-[140px] cursor-pointer"
+                    className="flex items-center justify-center gap-2 px-8 py-3.5 bg-teal-600 hover:bg-teal-700 text-white rounded-2xl font-bold text-sm transition-all shadow-lg shadow-teal-100 disabled:opacity-50 min-w-[140px] cursor-pointer"
                   >
                     {loading ? <Loader2 size={16} className="animate-spin" /> : 'Save Defaults'}
                   </button>

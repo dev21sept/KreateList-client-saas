@@ -21,7 +21,7 @@ const Features = () => {
   const details = [
     {
       id: 'rule-engine',
-      icon: <Zap className="w-6 h-6 text-indigo-600" />,
+      icon: <Zap className="w-6 h-6 text-teal-600" />,
       title: 'Smart Rule Engine & Templates',
       tagline: 'Standardize listing schemas to avoid duplicate manual work.',
       description: 'The Rule Engine is the brain of Elister.ai. It lets you create reusable templates specifying title syntax, standard condition notes, and logistics parameters.',
@@ -31,7 +31,7 @@ const Features = () => {
         'Save package weight & dimension presets to auto-populate shipping settings.',
         'Define location parameters and policy identifiers for compliance.'
       ],
-      color: 'from-blue-50 to-indigo-50/50'
+      color: 'from-blue-50 to-teal-50/50'
     },
     {
       id: 'taxonomy-api',
@@ -49,7 +49,7 @@ const Features = () => {
     },
     {
       id: 'ai-assistant',
-      icon: <Sparkles className="w-6 h-6 text-purple-600" />,
+      icon: <Sparkles className="w-6 h-6 text-teal-600" />,
       title: 'AI Listing Optimizer',
       tagline: 'Generate optimized copy in seconds using AI models.',
       description: 'Use the integrated AI generation assistant to optimize titles and descriptions based on product image metadata and prompt presets.',
@@ -59,7 +59,7 @@ const Features = () => {
         'Refine description prompt styling based on rules.',
         'Auto-extract details from initial product data.'
       ],
-      color: 'from-purple-50 to-fuchsia-50/50'
+      color: 'from-teal-50 to-fuchsia-50/50'
     },
     {
       id: 'bulk-publishing',
@@ -86,7 +86,7 @@ const Features = () => {
         transition={{ duration: reduceMotion ? 0 : 0.5 }}
         className="text-center space-y-4 max-w-2xl mx-auto"
       >
-        <span className="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-[10px] font-black text-indigo-600 uppercase tracking-widest">
+        <span className="px-3 py-1 rounded-full bg-teal-50 border border-teal-100 text-[10px] font-black text-teal-600 uppercase tracking-widest">
           Features
         </span>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Everything You Need to Scale</h1>
@@ -111,7 +111,7 @@ const Features = () => {
                 {feat.icon}
               </div>
               <h3 className="text-xl font-extrabold text-slate-900">{feat.title}</h3>
-              <p className="text-indigo-600 text-xs font-bold">{feat.tagline}</p>
+              <p className="text-teal-600 text-xs font-bold">{feat.tagline}</p>
               <p className="text-slate-500 text-xs leading-relaxed font-semibold">
                 {feat.description}
               </p>
@@ -147,7 +147,7 @@ const Features = () => {
         <div className="flex justify-center gap-4 relative z-10">
           <button 
             onClick={() => navigate('/pricing')}
-            className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 rounded-xl text-xs font-bold transition-all shadow-lg shadow-indigo-500/20"
+            className="px-6 py-3 bg-teal-600 hover:bg-teal-700 rounded-xl text-xs font-bold transition-all shadow-lg shadow-teal-500/20"
           >
             View Pricing Plans
           </button>

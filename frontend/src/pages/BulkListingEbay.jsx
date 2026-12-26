@@ -56,7 +56,7 @@ const SearchableDropdown = ({ value, onSelect, options = [], placeholder = 'Sele
         disabled={disabled}
         onClick={() => setIsOpen((prev) => !prev)}
         className={`w-full h-11 px-4 bg-white border ${
-          error ? 'border-rose-500 focus:ring-rose-500/10' : 'border-slate-200 hover:border-indigo-300 focus:ring-indigo-500/10'
+          error ? 'border-rose-500 focus:ring-rose-500/10' : 'border-slate-200 hover:border-teal-300 focus:ring-teal-500/10'
         } rounded-2xl text-left flex items-center justify-between text-xs font-bold text-slate-700 disabled:opacity-60 transition-all focus:ring-2`}
       >
         <span className="truncate">{value || placeholder}</span>
@@ -87,7 +87,7 @@ const SearchableDropdown = ({ value, onSelect, options = [], placeholder = 'Sele
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search..."
-                className="w-full h-8 pl-8 pr-3 rounded-lg border border-slate-200 text-xs font-semibold outline-none focus:border-indigo-500"
+                className="w-full h-8 pl-8 pr-3 rounded-lg border border-slate-200 text-xs font-semibold outline-none focus:border-teal-500"
               />
             </div>
           </div>
@@ -101,11 +101,11 @@ const SearchableDropdown = ({ value, onSelect, options = [], placeholder = 'Sele
                   setIsOpen(false);
                   setSearchTerm('');
                 }}
-                className={`w-full text-left px-3 py-2 border-b border-slate-50 last:border-b-0 hover:bg-indigo-600 hover:text-white transition-colors ${value === opt.label ? 'bg-indigo-50 text-indigo-600' : ''}`}
+                className={`w-full text-left px-3 py-2 border-b border-slate-50 last:border-b-0 hover:bg-teal-600 hover:text-white transition-colors ${value === opt.label ? 'bg-teal-50 text-teal-600' : ''}`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold">{opt.label}</span>
-                  {value === opt.label && <Check className="w-3.5 h-3.5 text-indigo-600" />}
+                  {value === opt.label && <Check className="w-3.5 h-3.5 text-teal-600" />}
                 </div>
                 {opt.description && (
                   <p className="text-[9px] mt-0.5 text-slate-400 line-clamp-1">{opt.description}</p>
@@ -162,9 +162,9 @@ const CategorySearchDropdown = ({ value, onSelect, placeholder = 'Search categor
   return (
     <div className="relative w-full" ref={wrapperRef}>
       <div className="relative">
-        <Tag size={12} className="absolute left-3 top-1/2 -translate-y-1/2 text-indigo-500 z-10" />
+        <Tag size={12} className="absolute left-3 top-1/2 -translate-y-1/2 text-teal-500 z-10" />
         <input 
-          className="w-full pl-8 pr-8 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:border-indigo-500 transition-all shadow-sm"
+          className="w-full pl-8 pr-8 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:border-teal-500 transition-all shadow-sm"
           value={isOpen ? searchTerm : (value || '')}
           onChange={(e) => {
             setSearchTerm(e.target.value);
@@ -207,7 +207,7 @@ const CategorySearchDropdown = ({ value, onSelect, placeholder = 'Search categor
                 setIsOpen(false);
                 setSearchTerm('');
               }}
-              className="w-full text-left px-3 py-2 border-b border-slate-50 last:border-b-0 hover:bg-indigo-600 hover:text-white transition-colors"
+              className="w-full text-left px-3 py-2 border-b border-slate-50 last:border-b-0 hover:bg-teal-600 hover:text-white transition-colors"
             >
               <div className="flex flex-col gap-0.5">
                 <span className="text-xs font-bold text-slate-700 hover:text-inherit">{opt.label}</span>
@@ -1026,7 +1026,7 @@ const BulkListingEbay = () => {
       {/* Global AI & Policy Setup Card */}
       <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm space-y-6">
         <div className="flex items-center gap-3">
-          <span className="w-7 h-7 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+          <span className="w-7 h-7 rounded-xl bg-teal-50 border border-teal-100 text-teal-600 flex items-center justify-center shrink-0">
             <Info size={14} />
           </span>
           <h3 className="text-sm font-black text-slate-900">Global AI &amp; Policy Defaults</h3>
@@ -1065,7 +1065,7 @@ const BulkListingEbay = () => {
         <div className="border-t border-slate-100 pt-6 space-y-4">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="w-7 h-7 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+              <span className="w-7 h-7 rounded-xl bg-teal-50 border border-teal-100 text-teal-600 flex items-center justify-center shrink-0">
                 <Upload size={14} />
               </span>
               <div>
@@ -1082,7 +1082,7 @@ const BulkListingEbay = () => {
                   Clear Pool
                 </Button>
               )}
-              <label className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-lg shadow-indigo-500/20 select-none">
+              <label className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer shadow-lg shadow-teal-500/20 select-none">
                 <Upload size={14} /> Upload Photos
                 <input
                   type="file"
@@ -1141,7 +1141,7 @@ const BulkListingEbay = () => {
                     type="checkbox" 
                     checked={isAllSelected}
                     onChange={toggleSelectAll}
-                    className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500/20 accent-indigo-600"
+                    className="w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500/20 accent-teal-600"
                   />
                 </th>
                 <th className="py-4 px-3 w-40">Images</th>
@@ -1158,7 +1158,7 @@ const BulkListingEbay = () => {
                 <tr>
                   <td colSpan={8} className="py-12 text-center text-slate-500 font-semibold">
                     <div className="flex flex-col items-center justify-center gap-3">
-                      <Loader2 size={24} className="animate-spin text-indigo-600" />
+                      <Loader2 size={24} className="animate-spin text-teal-600" />
                       <span>Fetching full details for selected listings...</span>
                     </div>
                   </td>
@@ -1180,7 +1180,7 @@ const BulkListingEbay = () => {
                 return (
                   <tr 
                     key={item.id} 
-                    className={`transition-colors hover:bg-slate-50/50 ${item.selected ? 'bg-indigo-50/5' : ''}`}
+                    className={`transition-colors hover:bg-slate-50/50 ${item.selected ? 'bg-teal-50/5' : ''}`}
                   >
                     {/* Checkbox */}
                     <td className="py-4 px-6 text-center">
@@ -1189,7 +1189,7 @@ const BulkListingEbay = () => {
                         checked={item.selected}
                         disabled={isBusy}
                         onChange={() => toggleSelect(item.id)}
-                        className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500/20 accent-indigo-600 disabled:opacity-50"
+                        className="w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500/20 accent-teal-600 disabled:opacity-50"
                       />
                     </td>
 
@@ -1213,7 +1213,7 @@ const BulkListingEbay = () => {
                           </div>
                         )}
                         
-                        <label className="w-8 h-8 rounded-lg border border-dashed border-slate-300 flex items-center justify-center text-slate-400 hover:text-indigo-600 hover:border-indigo-400 hover:bg-indigo-50/30 cursor-pointer transition-all shrink-0">
+                        <label className="w-8 h-8 rounded-lg border border-dashed border-slate-300 flex items-center justify-center text-slate-400 hover:text-teal-600 hover:border-teal-400 hover:bg-teal-50/30 cursor-pointer transition-all shrink-0">
                           <Plus size={14} />
                           <input 
                             type="file" 
@@ -1234,7 +1234,7 @@ const BulkListingEbay = () => {
                         value={item.title}
                         disabled={isBusy || item.status === 'published'}
                         onChange={(e) => handleFieldChange(item.id, 'title', e.target.value)}
-                        className="w-full h-8 px-2 border border-slate-200 rounded-lg text-xs font-semibold outline-none focus:border-indigo-500 disabled:bg-slate-50"
+                        className="w-full h-8 px-2 border border-slate-200 rounded-lg text-xs font-semibold outline-none focus:border-teal-500 disabled:bg-slate-50"
                       />
                     </td>
 
@@ -1246,7 +1246,7 @@ const BulkListingEbay = () => {
                         value={item.sku}
                         disabled={isBusy || item.status === 'published'}
                         onChange={(e) => handleFieldChange(item.id, 'sku', e.target.value)}
-                        className="w-full h-8 px-2 border border-slate-200 rounded-lg text-xs font-bold text-slate-600 outline-none focus:border-indigo-500 disabled:bg-slate-50"
+                        className="w-full h-8 px-2 border border-slate-200 rounded-lg text-xs font-bold text-slate-600 outline-none focus:border-teal-500 disabled:bg-slate-50"
                       />
                     </td>
 
@@ -1258,7 +1258,7 @@ const BulkListingEbay = () => {
                         value={item.price}
                         disabled={isBusy || item.status === 'published'}
                         onChange={(e) => handleFieldChange(item.id, 'price', e.target.value)}
-                        className="w-full h-8 px-2 border border-slate-200 rounded-lg text-xs font-extrabold text-slate-800 outline-none focus:border-indigo-500 disabled:bg-slate-50"
+                        className="w-full h-8 px-2 border border-slate-200 rounded-lg text-xs font-extrabold text-slate-800 outline-none focus:border-teal-500 disabled:bg-slate-50"
                       />
                       {item.pricingRecommendation && (
                         <div 
@@ -1288,7 +1288,7 @@ const BulkListingEbay = () => {
                         </span>
                       )}
                       {isAnalyzing && (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold bg-indigo-50 text-indigo-600 border border-indigo-100">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold bg-teal-50 text-teal-600 border border-teal-100">
                           <Loader2 size={10} className="animate-spin mr-1" /> Scanning
                         </span>
                       )}
@@ -1308,7 +1308,7 @@ const BulkListingEbay = () => {
                         </span>
                       )}
                       {!isBusy && item.status === 'analyzed' && (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold bg-indigo-100 text-indigo-700 border border-indigo-200">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold bg-teal-100 text-teal-700 border border-teal-200">
                           AI Scanned
                         </span>
                       )}
@@ -1347,7 +1347,7 @@ const BulkListingEbay = () => {
                         {item.images.length > 0 && item.status === 'pending' && (
                           <button 
                             onClick={() => analyzeSingleItem(item.id)}
-                            className="p-1.5 hover:bg-indigo-50 rounded-lg text-indigo-600 transition-colors"
+                            className="p-1.5 hover:bg-teal-50 rounded-lg text-teal-600 transition-colors"
                             title="Analyze item with AI"
                           >
                             <Sparkles size={14} />
@@ -1387,7 +1387,7 @@ const BulkListingEbay = () => {
             <Button
               type="button"
               variant="secondary"
-              className="bg-indigo-50! hover:bg-indigo-100! text-indigo-600! shadow-none!"
+              className="bg-teal-50! hover:bg-teal-100! text-teal-600! shadow-none!"
               onClick={analyzeSelected}
               disabled={isSaving || isPublishing || isBatchAnalyzing || fetchingDetails}
               icon={<Sparkles size={14} />}
@@ -1465,7 +1465,7 @@ const BulkListingEbay = () => {
                     value={activeItem.description || ''}
                     onChange={(e) => handleFieldChange(activeEditItemId, 'description', e.target.value)}
                     placeholder="Provide a detailed product description. Markdown or HTML is allowed."
-                    className="w-full p-4 bg-slate-50 border border-slate-100 hover:border-slate-200 focus:border-indigo-500 rounded-2xl text-xs font-semibold outline-none transition-all focus:bg-white resize-y"
+                    className="w-full p-4 bg-slate-50 border border-slate-100 hover:border-slate-200 focus:border-teal-500 rounded-2xl text-xs font-semibold outline-none transition-all focus:bg-white resize-y"
                   />
                 </div>
 
@@ -1494,7 +1494,7 @@ const BulkListingEbay = () => {
                         value={activeItem.conditionNote || ''}
                         onChange={(e) => handleFieldChange(activeEditItemId, 'conditionNote', e.target.value)}
                         placeholder="Condition details..."
-                        className="w-full h-11 px-4 bg-white border border-slate-200 rounded-2xl text-xs font-semibold outline-none focus:border-indigo-500"
+                        className="w-full h-11 px-4 bg-white border border-slate-200 rounded-2xl text-xs font-semibold outline-none focus:border-teal-500"
                       />
                     </div>
                   </div>
@@ -1560,14 +1560,14 @@ const BulkListingEbay = () => {
                           placeholder="lbs"
                           value={activeItem.packageWeight?.lbs || ''}
                           onChange={(e) => handleFieldChange(activeEditItemId, 'packageWeight', { ...activeItem.packageWeight, lbs: Number(e.target.value) })}
-                          className="w-full h-10 px-3 border border-slate-200 rounded-xl text-xs outline-none focus:border-indigo-500 font-bold"
+                          className="w-full h-10 px-3 border border-slate-200 rounded-xl text-xs outline-none focus:border-teal-500 font-bold"
                         />
                         <input 
                           type="number" 
                           placeholder="oz"
                           value={activeItem.packageWeight?.oz || ''}
                           onChange={(e) => handleFieldChange(activeEditItemId, 'packageWeight', { ...activeItem.packageWeight, oz: Number(e.target.value) })}
-                          className="w-full h-10 px-3 border border-slate-200 rounded-xl text-xs outline-none focus:border-indigo-500 font-bold"
+                          className="w-full h-10 px-3 border border-slate-200 rounded-xl text-xs outline-none focus:border-teal-500 font-bold"
                         />
                       </div>
                     </div>
@@ -1580,21 +1580,21 @@ const BulkListingEbay = () => {
                           placeholder="L"
                           value={activeItem.packageDimensions?.length || ''}
                           onChange={(e) => handleFieldChange(activeEditItemId, 'packageDimensions', { ...activeItem.packageDimensions, length: Number(e.target.value) })}
-                          className="w-full h-10 px-2 border border-slate-200 rounded-xl text-xs outline-none focus:border-indigo-500 font-bold text-center"
+                          className="w-full h-10 px-2 border border-slate-200 rounded-xl text-xs outline-none focus:border-teal-500 font-bold text-center"
                         />
                         <input 
                           type="number" 
                           placeholder="W"
                           value={activeItem.packageDimensions?.width || ''}
                           onChange={(e) => handleFieldChange(activeEditItemId, 'packageDimensions', { ...activeItem.packageDimensions, width: Number(e.target.value) })}
-                          className="w-full h-10 px-2 border border-slate-200 rounded-xl text-xs outline-none focus:border-indigo-500 font-bold text-center"
+                          className="w-full h-10 px-2 border border-slate-200 rounded-xl text-xs outline-none focus:border-teal-500 font-bold text-center"
                         />
                         <input 
                           type="number" 
                           placeholder="H"
                           value={activeItem.packageDimensions?.height || ''}
                           onChange={(e) => handleFieldChange(activeEditItemId, 'packageDimensions', { ...activeItem.packageDimensions, height: Number(e.target.value) })}
-                          className="w-full h-10 px-2 border border-slate-200 rounded-xl text-xs outline-none focus:border-indigo-500 font-bold text-center"
+                          className="w-full h-10 px-2 border border-slate-200 rounded-xl text-xs outline-none focus:border-teal-500 font-bold text-center"
                         />
                       </div>
                     </div>
@@ -1624,7 +1624,7 @@ const BulkListingEbay = () => {
                             <label className="text-[9px] font-black text-slate-500 uppercase tracking-wider flex items-center">
                               {name} 
                               {isRequired && <span className="text-rose-500 ml-1 font-bold">*</span>}
-                              {isRecommended && <span className="text-indigo-400 ml-1 font-medium">(Rec)</span>}
+                              {isRecommended && <span className="text-teal-400 ml-1 font-medium">(Rec)</span>}
                             </label>
                             {optionsList.length > 0 ? (
                               <SearchableDropdown
@@ -1639,7 +1639,7 @@ const BulkListingEbay = () => {
                                 value={currentVal}
                                 onChange={(e) => handleAspectChange(name, e.target.value)}
                                 placeholder={`Enter ${name}...`}
-                                className="w-full h-11 px-4 bg-white border border-slate-200 rounded-2xl text-xs font-semibold outline-none focus:border-indigo-500"
+                                className="w-full h-11 px-4 bg-white border border-slate-200 rounded-2xl text-xs font-semibold outline-none focus:border-teal-500"
                               />
                             )}
                           </div>

@@ -71,11 +71,11 @@ const SidebarNav = ({ collapsed, onNavigate }) => {
             onClick={onNavigate}
             className={`flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all group font-bold text-sm ${
               isActive
-                ? 'bg-indigo-50 text-indigo-600'
+                ? 'bg-teal-50 text-teal-600'
                 : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
             }`}
           >
-            <span className={`transition-colors ${isActive ? 'text-indigo-600' : 'text-slate-400 group-hover:text-slate-900'}`}>
+            <span className={`transition-colors ${isActive ? 'text-teal-600' : 'text-slate-400 group-hover:text-slate-900'}`}>
               {item.icon}
             </span>
             {!collapsed && <span>{item.name}</span>}
@@ -421,7 +421,7 @@ const NewDashboardLayout = () => {
             </span>
 
             {/* Global Search Bar */}
-            <div className="hidden lg:flex items-center bg-slate-100 rounded-2xl px-4 py-2 w-96 relative border border-transparent focus-within:border-indigo-200 focus-within:bg-white transition-all z-50">
+            <div className="hidden lg:flex items-center bg-slate-100 rounded-2xl px-4 py-2 w-96 relative border border-transparent focus-within:border-teal-200 focus-within:bg-white transition-all z-50">
               <Search size={18} className="text-slate-400" />
               <input
                 type="text"
@@ -463,11 +463,11 @@ const NewDashboardLayout = () => {
                           className="w-full text-left px-4 py-2 hover:bg-slate-50 flex items-center justify-between group transition-colors border-0 bg-transparent cursor-pointer"
                         >
                           <div className="flex items-center gap-3">
-                            <span className="text-indigo-500 shrink-0">
+                            <span className="text-teal-500 shrink-0">
                               {res.type === 'page' ? <LayoutDashboard size={14} /> : <ShoppingBag size={14} />}
                             </span>
                             <div>
-                              <div className="text-xs font-black text-slate-800 group-hover:text-indigo-600 transition-colors">
+                              <div className="text-xs font-black text-slate-800 group-hover:text-teal-600 transition-colors">
                                 {res.title}
                               </div>
                               <div className="text-[10px] font-semibold text-slate-400 mt-0.5">
@@ -496,7 +496,7 @@ const NewDashboardLayout = () => {
             <div className="relative">
               <button
                 onClick={() => setIsCreateModalOpen(true)}
-                className="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold p-2.5 sm:px-5 sm:py-2.5 rounded-xl sm:rounded-2xl flex items-center gap-2 text-xs transition-all active:scale-95 shadow-md shadow-indigo-500/20 cursor-pointer"
+                className="bg-teal-600 hover:bg-teal-700 text-white font-extrabold p-2.5 sm:px-5 sm:py-2.5 rounded-xl sm:rounded-2xl flex items-center gap-2 text-xs transition-all active:scale-95 shadow-md shadow-teal-500/20 cursor-pointer"
               >
                 <Plus size={16} strokeWidth={2.5} />
                 <span className="hidden sm:inline">New Listing</span>
@@ -533,7 +533,7 @@ const NewDashboardLayout = () => {
                       {unreadCount > 0 && (
                         <button
                           onClick={() => setNotifications(notifications.map(n => ({ ...n, read: true })))}
-                          className="text-[9px] font-extrabold text-indigo-600 hover:text-indigo-800 hover:underline bg-transparent border-0 cursor-pointer"
+                          className="text-[9px] font-extrabold text-teal-600 hover:text-teal-800 hover:underline bg-transparent border-0 cursor-pointer"
                         >
                           Mark read
                         </button>
@@ -560,12 +560,12 @@ const NewDashboardLayout = () => {
                           key={n.id}
                           onClick={() => setNotifications(notifications.map(item => item.id === n.id ? { ...item, read: true } : item))}
                           className={`p-4 text-left transition-colors cursor-pointer flex gap-3 relative group ${
-                            n.read ? 'hover:bg-slate-50/50' : 'bg-indigo-50/20 hover:bg-indigo-50/40'
+                            n.read ? 'hover:bg-slate-50/50' : 'bg-teal-50/20 hover:bg-teal-50/40'
                           }`}
                         >
                           <div className="mt-0.5 shrink-0">
                             <span className={`w-2 h-2 rounded-full block ${
-                              n.read ? 'bg-transparent' : 'bg-indigo-600'
+                              n.read ? 'bg-transparent' : 'bg-teal-600'
                             }`} />
                           </div>
                           <div className="space-y-0.5 flex-1 min-w-0 pr-4">
@@ -604,12 +604,12 @@ const NewDashboardLayout = () => {
                 onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
                 className="flex items-center gap-3.5 text-left p-1 sm:p-1.5 hover:bg-slate-50 rounded-2xl transition-all cursor-pointer border border-transparent hover:border-slate-100"
               >
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center font-bold text-indigo-700 shadow-sm shrink-0 overflow-hidden">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-teal-50 border border-teal-100 flex items-center justify-center font-bold text-teal-700 shadow-sm shrink-0 overflow-hidden">
                   <span className="text-xs sm:text-sm">{firstName.charAt(0)}{lastName.charAt(0)}</span>
                 </div>
                 <div className="hidden sm:block min-w-0 pr-1.5">
                   <h4 className="font-extrabold text-xs text-slate-900 tracking-tight">{firstName} {lastName}</h4>
-                  <p className="text-[10px] font-bold text-indigo-600 mt-0.5 capitalize">{planName} Plan</p>
+                  <p className="text-[10px] font-bold text-teal-600 mt-0.5 capitalize">{planName} Plan</p>
                 </div>
               </button>
 
@@ -627,7 +627,7 @@ const NewDashboardLayout = () => {
                       <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider">Active Plan</span>
                       <div className="flex items-center gap-1.5">
                         <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider border ${
-                          planName.toLowerCase() === 'pro' ? 'bg-indigo-50 text-indigo-600 border-indigo-100' :
+                          planName.toLowerCase() === 'pro' ? 'bg-teal-50 text-teal-600 border-teal-100' :
                           planName.toLowerCase() === 'enterprise' ? 'bg-emerald-50 text-emerald-600 border-emerald-100' :
                           planName.toLowerCase() === 'basic' ? 'bg-sky-50 text-sky-600 border-sky-100' :
                           'bg-slate-100 text-slate-500 border-border'
@@ -645,7 +645,7 @@ const NewDashboardLayout = () => {
                     {planStatus.toLowerCase() === 'active' && (
                       <div className="bg-slate-50 border border-border p-3 rounded-2xl flex items-center justify-between">
                         <span className="text-[10px] font-bold text-slate-500">Days Remaining:</span>
-                        <span className="text-[11px] font-black text-indigo-600">
+                        <span className="text-[11px] font-black text-teal-600">
                           {daysLeft > 0 ? `${daysLeft} Days` : 'Expires Today'}
                         </span>
                       </div>
@@ -660,7 +660,7 @@ const NewDashboardLayout = () => {
                         </div>
                         <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-indigo-600 rounded-full transition-all duration-500"
+                            className="h-full bg-teal-600 rounded-full transition-all duration-500"
                             style={{ width: `${progressPct}%` }}
                           />
                         </div>
@@ -736,7 +736,7 @@ const NewDashboardLayout = () => {
               </IconButton>
 
               <div className="text-center mb-6">
-                <span className="text-[10px] font-black text-indigo-600 uppercase tracking-widest block mb-1">Create Listing</span>
+                <span className="text-[10px] font-black text-teal-600 uppercase tracking-widest block mb-1">Create Listing</span>
                 <h3 className="text-xl font-black text-slate-900">Select Platform</h3>
                 <p className="text-slate-400 text-xs font-semibold mt-1">Choose where you want to list your product</p>
               </div>
@@ -746,7 +746,7 @@ const NewDashboardLayout = () => {
                   <button
                     key={opt.id}
                     onClick={() => setSelectedPlatform(opt.id)}
-                    className="flex flex-col items-center justify-center p-6 bg-slate-50 hover:bg-indigo-50/30 border border-slate-100 hover:border-indigo-100 rounded-3xl transition-all cursor-pointer group"
+                    className="flex flex-col items-center justify-center p-6 bg-slate-50 hover:bg-teal-50/30 border border-slate-100 hover:border-teal-100 rounded-3xl transition-all cursor-pointer group"
                   >
                     <PlatformLogo src={opt.icon} alt="" className="w-10 h-10" />
                     <span className="text-xs font-black text-slate-800 mt-3 block">{opt.label}</span>

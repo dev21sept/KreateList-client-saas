@@ -754,7 +754,7 @@ const Listings = () => {
     return (
       <tr key={product._id || (details.liveId !== '-' ? details.liveId : `scraped-${idx}`)} className="hover:bg-slate-50/50 transition-all group">
         <td className="px-6 py-4">
-          <input type="checkbox" className="rounded text-indigo-600 cursor-pointer" />
+          <input type="checkbox" className="rounded text-teal-600 cursor-pointer" />
         </td>
         <td className="px-6 py-4">
           <div className="flex items-center space-x-3">
@@ -826,7 +826,7 @@ const Listings = () => {
           href={previewListing.url}
           target="_blank" 
           rel="noopener noreferrer"
-          className="px-6 py-2 bg-indigo-600 hover:bg-indigo-750 text-white rounded-xl text-sm font-bold transition-all shadow-md shadow-indigo-100 flex items-center justify-center gap-1.5"
+          className="px-6 py-2 bg-teal-600 hover:bg-teal-750 text-white rounded-xl text-sm font-bold transition-all shadow-md shadow-teal-100 flex items-center justify-center gap-1.5"
         >
           <ExternalLink size={16} />
           View on {previewListing.platform === 'ebay' ? 'eBay' : previewListing.platform === 'poshmark' ? 'Poshmark' : 'Depop'}
@@ -842,7 +842,7 @@ const Listings = () => {
               <button 
                 onClick={() => handleVerifyAndOpen(previewListing)}
                 disabled={verifyingListingId === previewListing._id}
-                className="px-6 py-2 bg-indigo-600 hover:bg-indigo-750 text-white rounded-xl text-sm font-bold transition-all shadow-md shadow-indigo-100 flex items-center justify-center gap-1.5 disabled:opacity-50"
+                className="px-6 py-2 bg-teal-600 hover:bg-teal-750 text-white rounded-xl text-sm font-bold transition-all shadow-md shadow-teal-100 flex items-center justify-center gap-1.5 disabled:opacity-50"
               >
                 {verifyingListingId === previewListing._id ? (
                   <>
@@ -872,7 +872,7 @@ const Listings = () => {
                 <button 
                   onClick={() => handlePoshmarkPublish(previewListing)}
                   disabled={poshmarkPublishingId === previewListing._id || verifyingListingId === previewListing._id || poshmarkDirectPublishingId === previewListing._id}
-                  className="px-6 py-2 bg-indigo-600 text-white rounded-xl text-sm font-bold hover:bg-indigo-700 transition-all shadow-md shadow-indigo-100 disabled:opacity-50"
+                  className="px-6 py-2 bg-teal-600 text-white rounded-xl text-sm font-bold hover:bg-teal-700 transition-all shadow-md shadow-teal-100 disabled:opacity-50"
                 >
                   {poshmarkPublishingId === previewListing._id ? (
                     <>
@@ -897,7 +897,7 @@ const Listings = () => {
               }
             }}
             disabled={publishingId === previewListing._id || verifyingListingId === previewListing._id}
-            className="px-6 py-2 bg-indigo-600 text-white rounded-xl text-sm font-bold hover:bg-indigo-700 transition-all shadow-md shadow-indigo-100 disabled:opacity-50"
+            className="px-6 py-2 bg-teal-600 text-white rounded-xl text-sm font-bold hover:bg-teal-700 transition-all shadow-md shadow-teal-100 disabled:opacity-50"
           >
             {verifyingListingId === previewListing._id ? (
               <>
@@ -924,7 +924,7 @@ const Listings = () => {
               }
             }}
             disabled={etsyPublishingId === previewListing._id || verifyingListingId === previewListing._id}
-            className="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold transition-all shadow-md shadow-indigo-100 flex items-center justify-center gap-1.5 disabled:opacity-50"
+            className="px-6 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-sm font-bold transition-all shadow-md shadow-teal-100 flex items-center justify-center gap-1.5 disabled:opacity-50"
           >
             {verifyingListingId === previewListing._id ? (
               <>
@@ -949,7 +949,7 @@ const Listings = () => {
               <button 
                 onClick={() => handleVerifyAndOpen(previewListing)}
                 disabled={verifyingListingId === previewListing._id}
-                className="px-6 py-2 bg-indigo-600 hover:bg-indigo-750 text-white rounded-xl text-sm font-bold transition-all shadow-md shadow-indigo-100 flex items-center justify-center gap-1.5 disabled:opacity-50"
+                className="px-6 py-2 bg-teal-600 hover:bg-teal-750 text-white rounded-xl text-sm font-bold transition-all shadow-md shadow-teal-100 flex items-center justify-center gap-1.5 disabled:opacity-50"
               >
                 {verifyingListingId === previewListing._id ? (
                   <>
@@ -979,7 +979,7 @@ const Listings = () => {
                 <button 
                   onClick={() => handleDepopPublish(previewListing)}
                   disabled={depopPublishingId === previewListing._id || verifyingListingId === previewListing._id || depopDirectPublishingId === previewListing._id}
-                  className="px-6 py-2 bg-indigo-600 text-white rounded-xl text-sm font-bold hover:bg-indigo-700 transition-all shadow-md shadow-indigo-100 disabled:opacity-50"
+                  className="px-6 py-2 bg-teal-600 text-white rounded-xl text-sm font-bold hover:bg-teal-700 transition-all shadow-md shadow-teal-100 disabled:opacity-50"
                 >
                   {depopPublishingId === previewListing._id ? (
                     <>
@@ -1029,7 +1029,7 @@ const Listings = () => {
             {activeTab === 'local' && platformFilter === 'ebay' && selectedListingIds.length > 0 && (
               <button 
                 onClick={handleBulkListSelected}
-                className="px-6 py-2.5 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-750 transition-all shadow-md shadow-indigo-100 flex items-center gap-2 text-sm animate-in fade-in slide-in-from-top-1 duration-200"
+                className="px-6 py-2.5 bg-teal-600 text-white font-bold rounded-xl hover:bg-teal-750 transition-all shadow-md shadow-teal-100 flex items-center gap-2 text-sm animate-in fade-in slide-in-from-top-1 duration-200"
               >
                 <Sparkles size={16} className="text-white animate-pulse" />
                 Bulk List Selected to eBay ({selectedListingIds.length})
@@ -1051,7 +1051,7 @@ const Listings = () => {
           onClick={() => setActiveTab('local')}
           className={`px-4 py-3 text-sm font-bold border-b-2 transition-all ${
             activeTab === 'local' 
-              ? 'border-indigo-600 text-indigo-600' 
+              ? 'border-teal-600 text-teal-600' 
               : 'border-transparent text-slate-400 hover:text-slate-600'
           }`}
         >
@@ -1061,7 +1061,7 @@ const Listings = () => {
           onClick={() => setActiveTab('channel')}
           className={`px-4 py-3 text-sm font-bold border-b-2 transition-all ${
             activeTab === 'channel' 
-              ? 'border-indigo-600 text-indigo-600' 
+              ? 'border-teal-600 text-teal-600' 
               : 'border-transparent text-slate-400 hover:text-slate-600'
           }`}
         >
@@ -1078,7 +1078,7 @@ const Listings = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search by title, SKU, Live ID..." 
-            className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-100 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500"
+            className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-100 rounded-xl text-sm outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500"
           />
         </div>
         <div className="flex space-x-2 w-full md:w-auto items-center">
@@ -1087,7 +1087,7 @@ const Listings = () => {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full md:w-48 pl-10 pr-8 py-2 bg-slate-50 border border-slate-100 rounded-xl text-sm font-bold text-slate-600 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 cursor-pointer appearance-none"
+                className="w-full md:w-48 pl-10 pr-8 py-2 bg-slate-50 border border-slate-100 rounded-xl text-sm font-bold text-slate-600 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 cursor-pointer appearance-none"
               >
                 <option value="all">All Statuses</option>
                 <option value="draft">Draft</option>
@@ -1102,7 +1102,7 @@ const Listings = () => {
               <select
                 value={selectedChannel}
                 onChange={(e) => setSelectedChannel(e.target.value)}
-                className="w-full md:w-48 pl-10 pr-8 py-2 bg-slate-50 border border-slate-100 rounded-xl text-sm font-bold text-slate-600 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 cursor-pointer appearance-none"
+                className="w-full md:w-48 pl-10 pr-8 py-2 bg-slate-50 border border-slate-100 rounded-xl text-sm font-bold text-slate-600 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 cursor-pointer appearance-none"
               >
                 <option value="ebay">eBay Channel</option>
                 <option value="poshmark">Poshmark Channel</option>
@@ -1117,7 +1117,7 @@ const Listings = () => {
               <select
                 value={platformFilter}
                 onChange={(e) => setPlatformFilter(e.target.value)}
-                className="w-full md:w-48 pl-10 pr-8 py-2 bg-slate-50 border border-slate-100 rounded-xl text-sm font-bold text-slate-600 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 cursor-pointer appearance-none"
+                className="w-full md:w-48 pl-10 pr-8 py-2 bg-slate-50 border border-slate-100 rounded-xl text-sm font-bold text-slate-600 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 cursor-pointer appearance-none"
               >
                 <option value="all">All Inventory</option>
                 <option value="ebay">eBay Inventory</option>
@@ -1141,7 +1141,7 @@ const Listings = () => {
                   <th className="px-6 py-4">
                     <input 
                       type="checkbox" 
-                      className="rounded text-indigo-600 cursor-pointer" 
+                      className="rounded text-teal-600 cursor-pointer" 
                       checked={filteredListings.length > 0 && filteredListings.every(l => selectedListingIds.includes(l._id))}
                       onChange={handleToggleSelectAllListings}
                     />
@@ -1166,14 +1166,14 @@ const Listings = () => {
                       id={`listing-row-${listing._id}`}
                       className={`transition-all group ${
                         listing._id === highlightId 
-                          ? 'bg-indigo-50 border-l-4 border-l-indigo-600 ring-1 ring-indigo-100' 
+                          ? 'bg-teal-50 border-l-4 border-l-teal-600 ring-1 ring-teal-100' 
                           : 'hover:bg-slate-50/50'
                       }`}
                     >
                       <td className="px-6 py-4">
                         <input 
                           type="checkbox" 
-                          className="rounded text-indigo-600 cursor-pointer" 
+                          className="rounded text-teal-600 cursor-pointer" 
                           checked={selectedListingIds.includes(listing._id)}
                           onChange={() => handleToggleSelectListing(listing._id)}
                         />
@@ -1214,7 +1214,7 @@ const Listings = () => {
                           </button>
                           <button 
                             onClick={() => navigate(`/create-listing?edit=${listing._id}`)}
-                            className="p-2 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg text-slate-400 transition-all"
+                            className="p-2 hover:bg-teal-50 hover:text-teal-600 rounded-lg text-slate-400 transition-all"
                             title="Edit Listing"
                           >
                             <Edit size={16} />
@@ -1270,7 +1270,7 @@ const Listings = () => {
               </p>
               <button 
                 onClick={() => navigate('/ebay-accounts')}
-                className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-750 text-white font-bold rounded-xl shadow-md shadow-indigo-100 transition-all text-sm animate-pulse hover:animate-none"
+                className="px-6 py-2.5 bg-teal-600 hover:bg-teal-750 text-white font-bold rounded-xl shadow-md shadow-teal-100 transition-all text-sm animate-pulse hover:animate-none"
               >
                 Connect {selectedChannel === 'ebay' ? 'eBay' : selectedChannel === 'poshmark' ? 'Poshmark' : 'Depop'}
               </button>
@@ -1280,7 +1280,7 @@ const Listings = () => {
               <thead>
                 <tr className="bg-slate-50/50 border-b border-slate-100">
                   <th className="px-6 py-4">
-                    <input type="checkbox" className="rounded text-indigo-600 cursor-pointer" />
+                    <input type="checkbox" className="rounded text-teal-600 cursor-pointer" />
                   </th>
                   <th className="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Product</th>
                   <th className="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Status</th>
@@ -1361,7 +1361,7 @@ const Listings = () => {
                             key={i}
                             onClick={() => setActiveImage(img)}
                             className={`w-14 h-14 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${
-                              (activeImage || previewListing.images[0]) === img ? 'border-indigo-600 shadow-md shadow-indigo-100' : 'border-slate-200'
+                              (activeImage || previewListing.images[0]) === img ? 'border-teal-600 shadow-md shadow-teal-100' : 'border-slate-200'
                             }`}
                           >
                             <img src={getImageSrc(img)} className="w-full h-full object-cover" alt="" />

@@ -146,8 +146,8 @@ const Signup = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full -z-10">
-          <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-indigo-100/40 blur-[120px] rounded-full"></div>
-          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-violet-100/40 blur-[120px] rounded-full"></div>
+          <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-teal-100/40 blur-[120px] rounded-full"></div>
+          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-teal-100/40 blur-[120px] rounded-full"></div>
         </div>
 
         <motion.div
@@ -158,7 +158,7 @@ const Signup = () => {
         >
           <div className="text-center mb-10">
             <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Verify your email</h2>
-            <p className="mt-2 text-slate-600">Enter the 6-digit OTP code sent to <span className="font-semibold text-indigo-600">{registeredEmail}</span></p>
+            <p className="mt-2 text-slate-600">Enter the 6-digit OTP code sent to <span className="font-semibold text-teal-600">{registeredEmail}</span></p>
           </div>
 
           <div className="bg-white p-8 md:p-10 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100">
@@ -204,7 +204,7 @@ const Signup = () => {
                 Didn't receive the code?{' '}
                 <button
                   onClick={handleResendOtp}
-                  className="text-indigo-600 font-bold hover:underline cursor-pointer"
+                  className="text-teal-600 font-bold hover:underline cursor-pointer"
                 >
                   Resend OTP
                 </button>
@@ -220,8 +220,8 @@ const Signup = () => {
     <div className="min-h-screen flex items-center justify-center bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       {/* Decorative background elements */}
       <div className="absolute top-0 left-0 w-full h-full -z-10">
-        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-indigo-100/40 blur-[120px] rounded-full"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-violet-100/40 blur-[120px] rounded-full"></div>
+        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-teal-100/40 blur-[120px] rounded-full"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-teal-100/40 blur-[120px] rounded-full"></div>
       </div>
 
       <motion.div
@@ -378,10 +378,10 @@ const Signup = () => {
                 required
                 checked={formData.terms}
                 onChange={handleChange}
-                className="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500"
+                className="w-4 h-4 text-teal-600 border-slate-300 rounded focus:ring-teal-500"
               />
               <label htmlFor="terms" className="ml-3 block text-sm text-slate-600">
-                I agree to the <Link to="/terms-conditions" className="text-indigo-600 font-medium hover:underline">Terms of Service</Link>, <Link to="/privacy-policy" className="text-indigo-600 font-medium hover:underline">Privacy Policy</Link>, <Link to="/refund-policy" className="text-indigo-600 font-medium hover:underline">Refund Policy</Link>, and <Link to="/shipping-policy" className="text-indigo-600 font-medium hover:underline">Shipping & Delivery Policy</Link>
+                I agree to the <Link to="/terms-conditions" className="text-teal-600 font-medium hover:underline">Terms of Service</Link>, <Link to="/privacy-policy" className="text-teal-600 font-medium hover:underline">Privacy Policy</Link>, <Link to="/refund-policy" className="text-teal-600 font-medium hover:underline">Refund Policy</Link>, and <Link to="/shipping-policy" className="text-teal-600 font-medium hover:underline">Shipping & Delivery Policy</Link>
               </label>
             </div>
 
@@ -400,7 +400,7 @@ const Signup = () => {
           <div className="mt-8 pt-8 border-t border-slate-100 text-center">
             <p className="text-slate-600">
               Already have an account?{' '}
-              <Link to={`/login${window.location.search}`} className="text-indigo-600 font-bold hover:underline">
+              <Link to={`/login${window.location.search}`} className="text-teal-600 font-bold hover:underline">
                 Sign in
               </Link>
             </p>

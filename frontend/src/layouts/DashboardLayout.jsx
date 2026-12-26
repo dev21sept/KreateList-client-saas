@@ -144,7 +144,7 @@ const DashboardLayout = ({ isAdmin = false }) => {
           {/* Admin badge */}
           {isAdmin && isSidebarOpen && (
             <div className="px-6 pt-5 pb-1">
-              <span className="inline-flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-indigo-600 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full">
+              <span className="inline-flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-teal-600 bg-teal-50 border border-teal-100 px-3 py-1 rounded-full">
                 <Lock size={10} className="stroke-[3px]" /> Admin Panel
               </span>
             </div>
@@ -174,12 +174,12 @@ const DashboardLayout = ({ isAdmin = false }) => {
                       }}
                       className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl transition-all group font-bold text-sm cursor-pointer border-0 ${
                         isSubActive
-                          ? 'bg-indigo-50 text-indigo-600'
+                          ? 'bg-teal-50 text-teal-600'
                           : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
                       }`}
                     >
                       <div className="flex items-center gap-3.5">
-                        <span className={`transition-colors ${isSubActive ? 'text-indigo-600' : 'text-slate-400 group-hover:text-slate-900'}`}>
+                        <span className={`transition-colors ${isSubActive ? 'text-teal-600' : 'text-slate-400 group-hover:text-slate-900'}`}>
                           {item.icon}
                         </span>
                         {isSidebarOpen && <span className="truncate">{item.name}</span>}
@@ -204,7 +204,7 @@ const DashboardLayout = ({ isAdmin = false }) => {
                                   onClick={() => toggleNestedMenu(sub.name)}
                                   className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all cursor-pointer border-0 ${
                                     isNestedActive
-                                      ? 'bg-indigo-50/60 text-indigo-600 font-black'
+                                      ? 'bg-teal-50/60 text-teal-600 font-black'
                                       : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800 font-bold'
                                   }`}
                                 >
@@ -229,7 +229,7 @@ const DashboardLayout = ({ isAdmin = false }) => {
                                           to={nested.path}
                                           className={`flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-[10px] transition-all ${
                                             isCurrentNestedActive
-                                              ? 'bg-indigo-50 text-indigo-600 font-black'
+                                              ? 'bg-teal-50 text-teal-600 font-black'
                                               : 'text-slate-500 hover:bg-slate-50 hover:text-slate-700 font-bold'
                                           }`}
                                         >
@@ -250,7 +250,7 @@ const DashboardLayout = ({ isAdmin = false }) => {
                               to={sub.path}
                               className={`flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-all ${
                                 isCurrentSubActive
-                                  ? 'bg-indigo-50 text-indigo-600 font-black'
+                                  ? 'bg-teal-50 text-teal-600 font-black'
                                   : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800 font-bold'
                               }`}
                             >
@@ -273,11 +273,11 @@ const DashboardLayout = ({ isAdmin = false }) => {
                   to={item.path}
                   className={`flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all group font-bold text-sm ${
                     isActive
-                      ? 'bg-indigo-50 text-indigo-600'
+                      ? 'bg-teal-50 text-teal-600'
                       : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
                   }`}
                 >
-                  <span className={`transition-colors ${isActive ? 'text-indigo-600' : 'text-slate-400 group-hover:text-slate-900'}`}>
+                  <span className={`transition-colors ${isActive ? 'text-teal-600' : 'text-slate-400 group-hover:text-slate-900'}`}>
                     {item.icon}
                   </span>
                   {isSidebarOpen && <span className="truncate">{item.name}</span>}
@@ -315,14 +315,14 @@ const DashboardLayout = ({ isAdmin = false }) => {
             </IconButton>
 
             {isAdmin && (
-              <span className="hidden sm:inline-flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-indigo-600 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full">
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-teal-600 bg-teal-50 border border-teal-100 px-3 py-1 rounded-full">
                 <Lock size={10} className="stroke-[3px]" /> Admin
               </span>
             )}
           </div>
 
           {/* Search Bar */}
-          <div className="hidden sm:flex items-center bg-slate-100 rounded-2xl px-4 py-2 w-64 md:w-96 border border-transparent focus-within:border-indigo-200 focus-within:bg-white transition-all">
+          <div className="hidden sm:flex items-center bg-slate-100 rounded-2xl px-4 py-2 w-64 md:w-96 border border-transparent focus-within:border-teal-200 focus-within:bg-white transition-all">
             <Search size={18} className="text-slate-400" />
             <input
               type="text"
@@ -366,9 +366,9 @@ const DashboardLayout = ({ isAdmin = false }) => {
             <div className="relative" ref={profileDropdownRef}>
               <button
                 onClick={toggleProfileDropdown}
-                className="h-10 w-10 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center hover:border-indigo-300 focus:outline-none transition-all cursor-pointer overflow-hidden shrink-0 shadow-sm"
+                className="h-10 w-10 rounded-full bg-teal-50 border border-teal-100 flex items-center justify-center hover:border-teal-300 focus:outline-none transition-all cursor-pointer overflow-hidden shrink-0 shadow-sm"
               >
-                <span className="text-indigo-700 text-sm font-bold">
+                <span className="text-teal-700 text-sm font-bold">
                   {user?.firstName?.charAt(0)}{user?.lastName?.charAt(0)}
                 </span>
               </button>
@@ -384,7 +384,7 @@ const DashboardLayout = ({ isAdmin = false }) => {
                   >
                     <div className="px-5 py-4 border-b border-border bg-slate-50/60">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-sm shrink-0">
+                        <div className="w-10 h-10 rounded-full bg-teal-600 flex items-center justify-center text-white font-bold text-sm shrink-0">
                           {user?.firstName?.charAt(0)}{user?.lastName?.charAt(0)}
                         </div>
                         <div className="min-w-0">
@@ -402,7 +402,7 @@ const DashboardLayout = ({ isAdmin = false }) => {
                         <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider">Active Plan</span>
                         <div className="flex items-center gap-1.5">
                           <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider border ${
-                            planName.toLowerCase() === 'pro' ? 'bg-indigo-50 text-indigo-600 border-indigo-100' :
+                            planName.toLowerCase() === 'pro' ? 'bg-teal-50 text-teal-600 border-teal-100' :
                             planName.toLowerCase() === 'enterprise' ? 'bg-emerald-50 text-emerald-600 border-emerald-100' :
                             planName.toLowerCase() === 'basic' ? 'bg-sky-50 text-sky-600 border-sky-100' :
                             'bg-slate-100 text-slate-500 border-border'
@@ -420,7 +420,7 @@ const DashboardLayout = ({ isAdmin = false }) => {
                       {planStatus.toLowerCase() === 'active' && (
                         <div className="bg-slate-50 border border-border p-3 rounded-2xl flex items-center justify-between">
                           <span className="text-[10px] font-bold text-slate-500">Days Remaining:</span>
-                          <span className="text-[11px] font-black text-indigo-600">
+                          <span className="text-[11px] font-black text-teal-600">
                             {daysLeft > 0 ? `${daysLeft} Days` : 'Expires Today'}
                           </span>
                         </div>
@@ -435,7 +435,7 @@ const DashboardLayout = ({ isAdmin = false }) => {
                           </div>
                           <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
                             <div
-                              className="h-full bg-indigo-600 rounded-full transition-all duration-500"
+                              className="h-full bg-teal-600 rounded-full transition-all duration-500"
                               style={{ width: `${listingPct}%` }}
                             />
                           </div>

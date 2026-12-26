@@ -32,7 +32,7 @@ const CreateListing = () => {
   return (
     <div className="flex items-center justify-center min-h-[400px]">
       <div className="text-center">
-        <Loader2 className="w-8 h-8 text-indigo-600 animate-spin mx-auto mb-4" />
+        <Loader2 className="w-8 h-8 text-teal-600 animate-spin mx-auto mb-4" />
         <p className="text-slate-500 text-sm font-semibold">Loading listing page...</p>
       </div>
     </div>

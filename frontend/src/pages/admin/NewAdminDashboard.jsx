@@ -135,7 +135,7 @@ const NewAdminDashboard = () => {
     });
 
     return [
-      { label: 'Enterprise', value: plansCount.enterprise || 0, color: '#8b5cf6' },
+      { label: 'Enterprise', value: plansCount.enterprise || 0, color: '#2ed4c7' },
       { label: 'Pro Plan', value: plansCount.pro || 0, color: '#3b82f6' },
       { label: 'Basic Plan', value: plansCount.basic || 0, color: '#10b981' },
       { label: 'Free Plan', value: plansCount.free || 0, color: '#94a3b8' }
@@ -232,7 +232,7 @@ const NewAdminDashboard = () => {
           )}
 
           {/* Line paths */}
-          <path d={userPoints} fill="none" stroke="#6366f1" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={userPoints} fill="none" stroke="#0fa3a8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
           <path d={premiumPoints} fill="none" stroke="#10b981" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
 
           {/* Interaction circles */}
@@ -247,7 +247,7 @@ const NewAdminDashboard = () => {
                   cx={x}
                   cy={yUser}
                   r={hoveredIndex === idx ? "6" : "4"}
-                  className="fill-white stroke-indigo-600 stroke-[3px] transition-all duration-150 cursor-pointer"
+                  className="fill-white stroke-teal-600 stroke-[3px] transition-all duration-150 cursor-pointer"
                 />
                 <circle
                   cx={x}
@@ -277,7 +277,7 @@ const NewAdminDashboard = () => {
           {/* Gradients */}
           <defs>
             <linearGradient id="indigoGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#6366f1" />
+              <stop offset="0%" stopColor="#0fa3a8" />
               <stop offset="100%" stopColor="#ffffff" />
             </linearGradient>
           </defs>
@@ -295,7 +295,7 @@ const NewAdminDashboard = () => {
           >
             <div className="font-extrabold text-[9px] text-slate-400 uppercase tracking-widest">{chartData[hoveredIndex].label} Timeline</div>
             <div className="flex items-center justify-between gap-6">
-              <span className="flex items-center gap-1.5 font-bold"><span className="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> Total Users:</span>
+              <span className="flex items-center gap-1.5 font-bold"><span className="w-1.5 h-1.5 rounded-full bg-teal-500"></span> Total Users:</span>
               <span className="font-mono font-black">{chartData[hoveredIndex].cumulativeUsers}</span>
             </div>
             <div className="flex items-center justify-between gap-6">
@@ -403,12 +403,12 @@ const NewAdminDashboard = () => {
   return (
     <div className="space-y-8">
       {/* Admin Welcome Banner */}
-      <div className="bg-gradient-to-r from-indigo-900 to-indigo-700 p-8 rounded-3xl text-white relative overflow-hidden shadow-xl shadow-indigo-100">
+      <div className="bg-gradient-to-r from-teal-900 to-teal-700 p-8 rounded-3xl text-white relative overflow-hidden shadow-xl shadow-teal-100">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="max-w-xl">
-            <span className="text-[9px] font-black uppercase tracking-widest text-indigo-200 bg-indigo-500/30 px-3 py-1 rounded-full border border-indigo-400/20">System Admin</span>
+            <span className="text-[9px] font-black uppercase tracking-widest text-teal-200 bg-teal-500/30 px-3 py-1 rounded-full border border-teal-400/20">System Admin</span>
             <h1 className="text-2xl font-black mt-4">Admin Overview</h1>
-            <p className="text-xs text-indigo-100/90 font-medium leading-relaxed mt-2.5">
+            <p className="text-xs text-teal-100/90 font-medium leading-relaxed mt-2.5">
               System-wide performance monitoring and user signup analytics.
             </p>
           </div>
@@ -416,8 +416,8 @@ const NewAdminDashboard = () => {
             <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span> Live Dashboard
           </span>
         </div>
-        <div className="absolute -bottom-16 -right-16 w-60 h-60 bg-indigo-500/20 rounded-full blur-3xl" />
-        <div className="absolute -top-16 -right-16 w-48 h-48 bg-indigo-600/30 rounded-full blur-2xl" />
+        <div className="absolute -bottom-16 -right-16 w-60 h-60 bg-teal-500/20 rounded-full blur-3xl" />
+        <div className="absolute -top-16 -right-16 w-48 h-48 bg-teal-600/30 rounded-full blur-2xl" />
       </div>
 
       {/* Aggregate Stats Cards Grid */}
@@ -449,7 +449,7 @@ const NewAdminDashboard = () => {
             {/* Chart Legends */}
             <div className="flex gap-4">
               <div className="flex items-center gap-1.5 text-[9px] font-black text-slate-500 uppercase tracking-wider">
-                <span className="w-2.5 h-2.5 rounded-full bg-indigo-500" /> Total Users
+                <span className="w-2.5 h-2.5 rounded-full bg-teal-500" /> Total Users
               </div>
               <div className="flex items-center gap-1.5 text-[9px] font-black text-slate-500 uppercase tracking-wider">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Premium
@@ -475,7 +475,7 @@ const NewAdminDashboard = () => {
               <button
                 onClick={() => setPlanPieMode('active')}
                 className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase transition-all cursor-pointer ${
-                  planPieMode === 'active' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                  planPieMode === 'active' ? 'bg-white text-teal-600 shadow-xs' : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
                 Active
@@ -483,7 +483,7 @@ const NewAdminDashboard = () => {
               <button
                 onClick={() => setPlanPieMode('all')}
                 className={`px-3 py-1 rounded-lg text-[9px] font-black uppercase transition-all cursor-pointer ${
-                  planPieMode === 'all' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                  planPieMode === 'all' ? 'bg-white text-teal-600 shadow-xs' : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
                 All
@@ -515,12 +515,12 @@ const NewAdminDashboard = () => {
               recentUsers.map((user, i) => (
                 <div key={user._id || i} className="flex items-center justify-between py-3.5 first:pt-0 last:pb-0 group">
                   <div className="flex items-center space-x-3.5 min-w-0">
-                    <div className="w-11 h-11 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shrink-0 border border-indigo-100 shadow-inner">
+                    <div className="w-11 h-11 bg-teal-50 text-teal-600 rounded-xl flex items-center justify-center shrink-0 border border-teal-100 shadow-inner">
                       <UserPlus size={16} />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-extrabold text-slate-800 truncate group-hover:text-indigo-600 transition-colors">{user.firstName} {user.lastName}</span>
+                        <span className="text-xs font-extrabold text-slate-800 truncate group-hover:text-teal-600 transition-colors">{user.firstName} {user.lastName}</span>
                         <span className={`px-2 py-0.5 rounded-md text-[9px] font-black uppercase border shrink-0 ${
                           user.subscription?.status === 'active' && user.subscription?.plan !== 'free'
                             ? 'bg-emerald-50 text-emerald-600 border-emerald-100'
@@ -551,50 +551,50 @@ const NewAdminDashboard = () => {
         </div>
 
         {/* Right Info: Server Health & Analytics */}
-        <div className="lg:col-span-4 bg-indigo-950 p-7 rounded-3xl text-white relative overflow-hidden shadow-xl shadow-slate-100 flex flex-col justify-between">
+        <div className="lg:col-span-4 bg-teal-950 p-7 rounded-3xl text-white relative overflow-hidden shadow-xl shadow-slate-100 flex flex-col justify-between">
           <div className="relative z-10 space-y-6">
             <div className="flex items-center justify-between">
-              <div className="w-11 h-11 bg-indigo-900/50 border border-indigo-800 rounded-2xl flex items-center justify-center text-indigo-300">
+              <div className="w-11 h-11 bg-teal-900/50 border border-teal-800 rounded-2xl flex items-center justify-center text-teal-300">
                 <BarChart3 size={20} />
               </div>
-              <span className="text-[9px] font-black text-indigo-300 bg-indigo-900/50 border border-indigo-800 px-3 py-1 rounded-full uppercase tracking-wider">Metrics</span>
+              <span className="text-[9px] font-black text-teal-300 bg-teal-900/50 border border-teal-800 px-3 py-1 rounded-full uppercase tracking-wider">Metrics</span>
             </div>
             <div className="space-y-2">
               <h4 className="text-lg font-black">System Health & Services</h4>
-              <p className="text-indigo-200/80 text-xs leading-relaxed font-medium">
+              <p className="text-teal-200/80 text-xs leading-relaxed font-medium">
                 Continuous performance indexing and load balancing for active cross-listing microservices.
               </p>
             </div>
 
             <div className="space-y-3 pt-1">
-              <div className="flex items-center justify-between text-xs font-bold border-b border-indigo-900/60 pb-2.5">
-                <span className="text-indigo-300">Database Server</span>
+              <div className="flex items-center justify-between text-xs font-bold border-b border-teal-900/60 pb-2.5">
+                <span className="text-teal-300">Database Server</span>
                 <span className="text-emerald-400 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full" />
                   Online
                 </span>
               </div>
-              <div className="flex items-center justify-between text-xs font-bold border-b border-indigo-900/60 pb-2.5">
-                <span className="text-indigo-300">Queue Worker</span>
+              <div className="flex items-center justify-between text-xs font-bold border-b border-teal-900/60 pb-2.5">
+                <span className="text-teal-300">Queue Worker</span>
                 <span className="text-emerald-400 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full" />
                   Online (0 lag)
                 </span>
               </div>
               <div className="flex items-center justify-between text-xs font-bold">
-                <span className="text-indigo-300">API Gateway latency</span>
+                <span className="text-teal-300">API Gateway latency</span>
                 <span className="text-white font-mono font-black">42 ms</span>
               </div>
             </div>
           </div>
 
-          <div className="relative z-10 pt-6 mt-6 border-t border-indigo-900/60 flex items-center justify-between">
-            <span className="text-[9px] text-indigo-300 font-black uppercase tracking-wider">Build</span>
-            <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-500/40 text-[9px] font-black uppercase tracking-wide">
+          <div className="relative z-10 pt-6 mt-6 border-t border-teal-900/60 flex items-center justify-between">
+            <span className="text-[9px] text-teal-300 font-black uppercase tracking-wider">Build</span>
+            <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-500/25 text-teal-200 border border-teal-500/40 text-[9px] font-black uppercase tracking-wide">
               v1.2.0 Stable
             </span>
           </div>
-          <div className="absolute top-0 right-0 -mr-8 -mt-8 w-28 h-28 bg-indigo-500/20 rounded-full blur-2xl" />
+          <div className="absolute top-0 right-0 -mr-8 -mt-8 w-28 h-28 bg-teal-500/20 rounded-full blur-2xl" />
         </div>
 
       </div>

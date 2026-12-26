@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { cn } from '../../utils/cn';
 
 const SERIES_COLOR = {
-  total: '#6366f1',
+  total: '#0fa3a8',
   published: '#10b981',
   draft: '#94a3b8',
 };
@@ -70,7 +70,7 @@ export default function LineChartCard({
                   onClick={() => onTimeframeChange(t)}
                   className={cn(
                     'px-3 py-1 rounded-lg text-[9px] font-black uppercase transition-all cursor-pointer',
-                    timeframe === t ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                    timeframe === t ? 'bg-white text-teal-600 shadow-xs' : 'text-slate-500 hover:text-slate-800'
                   )}
                 >
                   {t}
@@ -151,7 +151,7 @@ export default function LineChartCard({
 
             <defs>
               <linearGradient id="indigoGradLight" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#6366f1" />
+                <stop offset="0%" stopColor="#0fa3a8" />
                 <stop offset="100%" stopColor="#ffffff" />
               </linearGradient>
             </defs>

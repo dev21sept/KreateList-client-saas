@@ -73,7 +73,7 @@ const Toast = ({ id, message, type, onClose }) => {
         return <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />;
       case 'info':
       default:
-        return <Info className="w-5 h-5 text-indigo-500 shrink-0" />;
+        return <Info className="w-5 h-5 text-teal-500 shrink-0" />;
     }
   };
 
@@ -88,7 +88,7 @@ const Toast = ({ id, message, type, onClose }) => {
         return 'bg-amber-50/95 border-amber-100 shadow-amber-50';
       case 'info':
       default:
-        return 'bg-indigo-50/95 border-indigo-100 shadow-indigo-50';
+        return 'bg-teal-50/95 border-teal-100 shadow-teal-50';
     }
   };
 
@@ -102,7 +102,7 @@ const Toast = ({ id, message, type, onClose }) => {
         return 'bg-amber-500';
       case 'info':
       default:
-        return 'bg-indigo-500';
+        return 'bg-teal-500';
     }
   };
 
@@ -262,7 +262,7 @@ export const NotificationProvider = ({ children }) => {
                   className={`flex-1 py-3 text-white rounded-xl text-xs font-bold transition-all active:scale-95 shadow-lg ${
                     confirmState.options.destructive 
                       ? 'bg-rose-500 hover:bg-rose-600 shadow-rose-500/20' 
-                      : 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-500/20'
+                      : 'bg-teal-600 hover:bg-teal-700 shadow-teal-500/20'
                   }`}
                 >
                   {confirmState.options.confirmText || 'Confirm'}

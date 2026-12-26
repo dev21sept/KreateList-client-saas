@@ -131,7 +131,7 @@ const Checkout = () => {
           contact: user?.phone || ''
         },
         theme: {
-          color: '#6366f1' // Indigo theme color
+          color: '#0fa3a8' // Indigo theme color
         },
         modal: {
           ondismiss: () => {
@@ -163,14 +163,14 @@ const Checkout = () => {
           animate={{ opacity: 1, scale: 1 }}
           className="bg-white p-12 rounded-[2.5rem] border border-slate-100 shadow-xl space-y-8"
         >
-          <div className="w-20 h-20 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center mx-auto shadow-inner">
+          <div className="w-20 h-20 bg-teal-50 text-teal-600 rounded-full flex items-center justify-center mx-auto shadow-inner">
             <ShieldCheck size={44} className="stroke-[2.5]" />
           </div>
           
           <div className="space-y-3">
             <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Active Subscription Found</h2>
             <p className="text-slate-500 text-sm font-medium leading-relaxed max-w-md mx-auto">
-              You already have an active subscription to the <span className="text-indigo-600 font-bold">{planParam}</span> plan. 
+              You already have an active subscription to the <span className="text-teal-600 font-bold">{planParam}</span> plan. 
               {user?.subscription?.expiresAt && ` It is valid until ${new Date(user.subscription.expiresAt).toLocaleDateString()}.`}
             </p>
           </div>
@@ -210,7 +210,7 @@ const Checkout = () => {
           <div className="space-y-3">
             <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Payment Successful!</h2>
             <p className="text-slate-500 text-sm font-medium leading-relaxed max-w-md mx-auto">
-              Your account has been upgraded to the <span className="text-indigo-600 font-bold">{planParam}</span> plan. 
+              Your account has been upgraded to the <span className="text-teal-600 font-bold">{planParam}</span> plan. 
               Your active subscription status is now synced with your eBay accounts.
             </p>
           </div>
@@ -230,7 +230,7 @@ const Checkout = () => {
                 <span>${gstAmount}</span>
               </div>
             )}
-            <div className="border-t border-slate-200/50 pt-2 flex justify-between text-sm font-black text-indigo-600">
+            <div className="border-t border-slate-200/50 pt-2 flex justify-between text-sm font-black text-teal-600">
               <span>Total Charged</span>
               <span>${totalAmount}</span>
             </div>
@@ -269,7 +269,7 @@ const Checkout = () => {
             <p className="font-bold text-slate-800 text-sm">Notice: Different Active Subscription Detected</p>
             <p className="text-slate-500 font-medium mt-0.5">
               You are currently subscribed to the <span className="text-amber-700 font-bold uppercase">{currentSubPlan}</span> plan. 
-              Completing this payment will update your subscription to the <span className="text-indigo-600 font-bold uppercase">{planParam}</span> plan.
+              Completing this payment will update your subscription to the <span className="text-teal-600 font-bold uppercase">{planParam}</span> plan.
             </p>
           </div>
         </div>
@@ -298,7 +298,7 @@ const Checkout = () => {
 
           <form onSubmit={handlePay} className="space-y-6">
             <div className="p-8 bg-slate-50 border border-slate-100 rounded-3xl flex flex-col items-center justify-center text-center space-y-4 shadow-inner">
-              <ShieldCheck className="w-12 h-12 text-indigo-500 stroke-[2]" />
+              <ShieldCheck className="w-12 h-12 text-teal-500 stroke-[2]" />
               <div>
                 <h4 className="font-bold text-slate-800 text-sm">Secure Payment Gateway</h4>
                 <p className="text-xs text-slate-400 max-w-sm mt-1">Payment is processed securely by Razorpay. We support Debit/Credit Cards, UPI, NetBanking, and all major wallets.</p>

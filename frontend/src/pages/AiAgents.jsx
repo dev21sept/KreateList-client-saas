@@ -134,7 +134,7 @@ export default function AiAgents() {
             onChange={e => setGoal(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && handleCreate()}
             placeholder="e.g. Review pricing on my stale Nike listings"
-            className="flex-1 rounded-xl border border-border px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-indigo-400"
+            className="flex-1 rounded-xl border border-border px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-teal-400"
           />
           <Button size="md" icon={<Send size={14} />} loading={creating} onClick={handleCreate}>
             Create Plan

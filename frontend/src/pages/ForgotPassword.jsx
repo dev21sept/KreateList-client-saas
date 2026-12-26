@@ -74,8 +74,8 @@ const ForgotPassword = () => {
     <div className="min-h-screen flex items-center justify-center bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       {/* Decorative background elements */}
       <div className="absolute top-0 left-0 w-full h-full -z-10">
-        <div className="absolute top-[-20%] right-[-10%] w-[50%] h-[50%] bg-indigo-100/40 blur-[120px] rounded-full"></div>
-        <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-violet-100/40 blur-[120px] rounded-full"></div>
+        <div className="absolute top-[-20%] right-[-10%] w-[50%] h-[50%] bg-teal-100/40 blur-[120px] rounded-full"></div>
+        <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-teal-100/40 blur-[120px] rounded-full"></div>
       </div>
 
       <motion.div
@@ -205,7 +205,7 @@ const ForgotPassword = () => {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-indigo-600 hover:underline"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-teal-600 hover:underline"
                 >
                   <ArrowLeft className="w-4 h-4" /> Edit Email Address
                 </button>
@@ -246,7 +246,7 @@ const ForgotPassword = () => {
               </Button>
 
               <div className="text-center mt-6">
-                <Link to="/login" className="inline-flex items-center gap-2 text-sm font-bold text-indigo-600 hover:underline">
+                <Link to="/login" className="inline-flex items-center gap-2 text-sm font-bold text-teal-600 hover:underline">
                   <ArrowLeft className="w-4 h-4" /> Back to Sign In
                 </Link>
               </div>

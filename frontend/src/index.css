@@ -1,40 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-  /* ---- Brand seed colors (existing, unchanged) ---- */
-  --color-primary: #6366f1;
-  --color-primary-hover: #4f46e5;
-  --color-secondary: #0ea5e9;
+  /* ---- Brand seed colors ("Teal Ocean" palette) ---- */
+  --color-primary: #0fa3a8;
+  --color-primary-hover: #0b6b6e;
+  --color-secondary: #2ed4c7;
   --color-dark-bg: #030712;
   --color-card-bg: #ffffff;
   --color-border: #f1f3f9;
   --color-text-dim: #94a3b8;
 
-  /* ---- Brand ramp (indigo, derived from #6366f1) ---- */
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-200: #c7d2fe;
-  --color-brand-300: #a5b4fc;
-  --color-brand-400: #818cf8;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-brand-800: #3730a3;
-  --color-brand-900: #312e81;
-  --color-brand-950: #1e1b4b;
+  /* ---- Brand ramp (teal, derived from the Teal Ocean palette) ---- */
+  --color-brand-50: #d9faf6;
+  --color-brand-100: #c2f5ee;
+  --color-brand-200: #82ece4;
+  --color-brand-300: #5de0d7;
+  --color-brand-400: #2ed4c7;
+  --color-brand-500: #0fa3a8;
+  --color-brand-600: #0c8a8e;
+  --color-brand-700: #0b6b6e;
+  --color-brand-800: #084f52;
+  --color-brand-900: #062c30;
+  --color-brand-950: #041e21;
 
-  /* ---- Accent ramp (sky, derived from #0ea5e9) ---- */
-  --color-accent-50: #f0f9ff;
-  --color-accent-100: #e0f2fe;
-  --color-accent-200: #bae6fd;
-  --color-accent-300: #7dd3fc;
-  --color-accent-400: #38bdf8;
-  --color-accent-500: #0ea5e9;
-  --color-accent-600: #0284c7;
-  --color-accent-700: #0369a1;
-  --color-accent-800: #075985;
-  --color-accent-900: #0c4a6e;
-  --color-accent-950: #082f49;
+  /* ---- Accent ramp (teal, same Teal Ocean family) ---- */
+  --color-accent-50: #d9faf6;
+  --color-accent-100: #c2f5ee;
+  --color-accent-200: #82ece4;
+  --color-accent-300: #5de0d7;
+  --color-accent-400: #2ed4c7;
+  --color-accent-500: #0fa3a8;
+  --color-accent-600: #0c8a8e;
+  --color-accent-700: #0b6b6e;
+  --color-accent-800: #084f52;
+  --color-accent-900: #062c30;
+  --color-accent-950: #041e21;
 
   /* ---- App surfaces: always white/light ---- */
   --color-app-bg: #fafbfe;
@@ -57,7 +57,7 @@
   /* ---- Shadows ---- */
   --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.08);
   --shadow-card-hover: 0 2px 4px 0 rgb(15 23 42 / 0.05), 0 16px 32px -12px rgb(15 23 42 / 0.12);
-  --shadow-glow-primary: 0 0 0 3px rgb(99 102 241 / 0.15);
+  --shadow-glow-primary: 0 0 0 3px rgb(15 163 168 / 0.15);
   --shadow-glow-danger: 0 0 0 3px rgb(244 63 94 / 0.15);
 
   /* ---- Type scale (codifies existing ad-hoc usage) ---- */
@@ -69,7 +69,7 @@
 
 @layer base {
   body {
-    @apply bg-white text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900;
+    @apply bg-white text-slate-900 antialiased selection:bg-teal-100 selection:text-teal-900;
   }
 }
 
@@ -89,7 +89,7 @@
 
   /* ---- Buttons ---- */
   .btn-primary {
-    @apply px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-xl transition-all active:scale-95 shadow-lg shadow-indigo-500/20 disabled:opacity-50 disabled:scale-100;
+    @apply px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-medium rounded-xl transition-all active:scale-95 shadow-lg shadow-teal-500/20 disabled:opacity-50 disabled:scale-100;
   }
 
   .btn-secondary {
@@ -106,7 +106,7 @@
 
   /* ---- Inputs ---- */
   .input-field {
-    @apply w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition-all;
+    @apply w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition-all;
   }
 }
 

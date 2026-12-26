@@ -44,7 +44,7 @@ const PricingPage = () => {
       name: 'PRO',
       monthlyPrice: 149,
       popular: true,
-      icon: <Rocket className="w-5 h-5 text-indigo-600" />,
+      icon: <Rocket className="w-5 h-5 text-teal-600" />,
       perfectFor: ['Growing stores', 'Full-time resellers', 'Multi-account sellers'],
       features: [
         '3,000 AI listing credits/month',
@@ -63,7 +63,7 @@ const PricingPage = () => {
     {
       name: 'ENTERPRISE',
       monthlyPrice: 349,
-      icon: <Users className="w-5 h-5 text-purple-600" />,
+      icon: <Users className="w-5 h-5 text-teal-600" />,
       perfectFor: ['Agencies', 'Large teams', 'High-volume businesses'],
       features: [
         '10,000 AI listing credits/month',
@@ -98,7 +98,7 @@ const PricingPage = () => {
         transition={{ duration: reduceMotion ? 0 : 0.5 }}
         className="text-center space-y-4 max-w-2xl mx-auto"
       >
-        <span className="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-[10px] font-black text-indigo-600 uppercase tracking-widest">
+        <span className="px-3 py-1 rounded-full bg-teal-50 border border-teal-100 text-[10px] font-black text-teal-600 uppercase tracking-widest">
           Pricing Plans
         </span>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans">Simple, Powerful Pricing</h1>
@@ -144,8 +144,8 @@ const PricingPage = () => {
                 onClick={() => setSelectedProfile(profile.plan)}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
                   selectedProfile === profile.plan
-                    ? 'bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-100'
-                    : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-300 hover:text-indigo-600'
+                    ? 'bg-teal-600 border-teal-600 text-white shadow-md shadow-teal-100'
+                    : 'bg-white border-slate-200 text-slate-600 hover:border-teal-300 hover:text-teal-600'
                 }`}
               >
                 {profile.label}
@@ -177,19 +177,19 @@ const PricingPage = () => {
               transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : idx * 0.1 }}
               className={`flex flex-col p-8 rounded-[2rem] border bg-white transition-all duration-500 relative group cursor-pointer ${
                 isHighlighted 
-                  ? 'border-indigo-500 shadow-[0_20px_50px_rgba(99,102,241,0.12)] ring-2 ring-indigo-500/20 scale-[1.02]' 
+                  ? 'border-teal-500 shadow-[0_20px_50px_rgba(99,102,241,0.12)] ring-2 ring-teal-500/20 scale-[1.02]' 
                   : 'border-slate-100 shadow-sm hover:shadow-md'
               }`}
               onClick={() => setSelectedProfile(plan.name)}
             >
               {isHighlighted && (
-                <div className="absolute top-0 right-8 -translate-y-1/2 bg-indigo-600 text-white px-4 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest shadow-lg shadow-indigo-100">
+                <div className="absolute top-0 right-8 -translate-y-1/2 bg-teal-600 text-white px-4 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest shadow-lg shadow-teal-100">
                   {selectedProfile ? "Match For You" : "Recommended"}
                 </div>
               )}
 
               <div className="flex justify-between items-start mb-6">
-                <div className={`p-3 rounded-xl ${isHighlighted ? 'bg-indigo-50 text-indigo-600' : 'bg-slate-50 text-slate-600'}`}>
+                <div className={`p-3 rounded-xl ${isHighlighted ? 'bg-teal-50 text-teal-600' : 'bg-slate-50 text-slate-600'}`}>
                   {plan.icon}
                 </div>
               </div>
@@ -214,7 +214,7 @@ const PricingPage = () => {
                       }}
                       className={`px-2 py-0.5 rounded-lg text-[10px] font-bold transition-all border ${
                         isHighlighted 
-                          ? 'bg-indigo-50 border-indigo-100 text-indigo-700'
+                          ? 'bg-teal-50 border-teal-100 text-teal-700'
                           : 'bg-slate-50 border-slate-100 text-slate-600'
                       }`}
                     >
@@ -246,7 +246,7 @@ const PricingPage = () => {
                 }}
                 className={`w-full py-3.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 hover:scale-[1.01] ${
                   isHighlighted 
-                    ? 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-lg shadow-indigo-100' 
+                    ? 'bg-teal-600 text-white hover:bg-teal-700 shadow-lg shadow-teal-100' 
                     : 'bg-slate-950 text-white hover:bg-slate-900'
                 }`}
               >

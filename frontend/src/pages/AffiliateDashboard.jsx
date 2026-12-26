@@ -114,7 +114,7 @@ export default function AffiliateDashboard() {
               <p className="text-[10px] font-bold text-slate-500">Signed Up</p>
             </div>
             <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-              <span className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-2"><CheckCircle2 size={16} /></span>
+              <span className="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-2"><CheckCircle2 size={16} /></span>
               <p className="text-xl font-black text-slate-900">{data.totalReferred || 0}</p>
               <p className="text-[10px] font-bold text-slate-500">Paid (Commission Earned)</p>
             </div>

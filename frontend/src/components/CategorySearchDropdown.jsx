@@ -102,12 +102,12 @@ const CategorySearchDropdown = ({ value, onSelect, platform = 'ebay', placeholde
             }
           }}
           placeholder={placeholder}
-          className="w-full px-4 h-11 bg-white border border-slate-200 rounded-xl outline-none text-xs font-bold text-slate-700 focus:border-indigo-500 pl-9 pr-8 transition-all focus:ring-2 focus:ring-indigo-500/10"
+          className="w-full px-4 h-11 bg-white border border-slate-200 rounded-xl outline-none text-xs font-bold text-slate-700 focus:border-teal-500 pl-9 pr-8 transition-all focus:ring-2 focus:ring-teal-500/10"
         />
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-3.5 h-3.5" />
         
         {loading ? (
-          <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 text-indigo-500 w-3.5 h-3.5 animate-spin" />
+          <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 text-teal-500 w-3.5 h-3.5 animate-spin" />
         ) : value ? (
           <button
             type="button"
@@ -136,8 +136,8 @@ const CategorySearchDropdown = ({ value, onSelect, platform = 'ebay', placeholde
                   setIsOpen(false);
                   setSearchTerm('');
                 }}
-                className={`w-full text-left px-3.5 py-2.5 hover:bg-indigo-50/70 text-xs font-bold border-b border-slate-50 last:border-0 transition-colors flex items-center justify-between gap-2 ${
-                  value === opt.label ? 'bg-indigo-50/90 text-indigo-700' : 'text-slate-700'
+                className={`w-full text-left px-3.5 py-2.5 hover:bg-teal-50/70 text-xs font-bold border-b border-slate-50 last:border-0 transition-colors flex items-center justify-between gap-2 ${
+                  value === opt.label ? 'bg-teal-50/90 text-teal-700' : 'text-slate-700'
                 }`}
               >
                 <div className="flex-1 min-w-0">

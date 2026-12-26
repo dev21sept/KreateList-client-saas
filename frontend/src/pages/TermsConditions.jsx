@@ -10,7 +10,7 @@ const TermsConditions = () => {
     <div className="bg-slate-50 min-h-screen pt-28 pb-20">
       {/* Background Decorative Blur */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none -z-10 overflow-hidden">
-        <div className="absolute top-[5%] left-[10%] w-[35%] h-[35%] bg-indigo-200/10 blur-[130px] rounded-full"></div>
+        <div className="absolute top-[5%] left-[10%] w-[35%] h-[35%] bg-teal-200/10 blur-[130px] rounded-full"></div>
       </div>
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,7 +21,7 @@ const TermsConditions = () => {
           transition={{ duration: reduceMotion ? 0 : 0.5 }}
           className="text-center space-y-4 mb-10"
         >
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-[10px] font-black text-indigo-600 uppercase tracking-widest">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-100 text-[10px] font-black text-teal-600 uppercase tracking-widest">
             <ShieldCheck size={12} /> Legal
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">User Terms & Conditions</h1>
@@ -42,13 +42,13 @@ const TermsConditions = () => {
               These terms and conditions are a type of contract between You (As User) and <strong className="font-bold text-slate-900">Elister By Kreatelist Infotech Private Limited</strong> (Service Provider Company) to access the Website or Web Application or Mobile Application (Android and IOS Both) of Elister By Kreatelist Infotech Private Limited.
             </p>
 
-            <div className="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-5">
-              <p className="font-bold text-indigo-900 text-sm leading-relaxed">
+            <div className="bg-teal-50/70 border border-teal-100 rounded-2xl p-5">
+              <p className="font-bold text-teal-900 text-sm leading-relaxed">
                 By Agree Submission in Sign Up with the terms and conditions you are agreeing that you have read, understood, and agreed to all the conditions written below:
               </p>
             </div>
 
-            <ul className="list-disc pl-5 space-y-6 marker:text-indigo-400">
+            <ul className="list-disc pl-5 space-y-6 marker:text-teal-400">
               <li>
                 <span className="font-bold text-slate-900">1. Service Scope:</span> I have chosen Elister By Kreatelist Infotech Private Limited to automate and scale my eBay listing process. I understand the platform provides tools like the Smart Rule Engine, eBay Taxonomy Category Lookup, AI Listing Optimizer, and Bulk Publishing features.
               </li>
@@ -100,7 +100,7 @@ const TermsConditions = () => {
         >
           <p className="text-xs text-slate-400 font-medium">
             Questions about these terms?{' '}
-            <a href="mailto:support@elister.ai" className="inline-flex items-center gap-1 text-indigo-600 font-bold hover:underline">
+            <a href="mailto:support@elister.ai" className="inline-flex items-center gap-1 text-teal-600 font-bold hover:underline">
               <Mail size={12} /> support@elister.ai
             </a>
           </p>

@@ -10,7 +10,7 @@ const PrivacyPolicy = () => {
     <div className="bg-slate-50 min-h-screen pt-28 pb-20">
       {/* Background Decorative Blur */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none -z-10 overflow-hidden">
-        <div className="absolute top-[5%] left-[10%] w-[35%] h-[35%] bg-indigo-200/10 blur-[130px] rounded-full"></div>
+        <div className="absolute top-[5%] left-[10%] w-[35%] h-[35%] bg-teal-200/10 blur-[130px] rounded-full"></div>
       </div>
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,7 +21,7 @@ const PrivacyPolicy = () => {
           transition={{ duration: reduceMotion ? 0 : 0.5 }}
           className="text-center space-y-4 mb-10"
         >
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-[10px] font-black text-indigo-600 uppercase tracking-widest">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-100 text-[10px] font-black text-teal-600 uppercase tracking-widest">
             <ShieldCheck size={12} /> Legal
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">User Data Security & Policy</h1>
@@ -42,7 +42,7 @@ const PrivacyPolicy = () => {
               As Elister By Kreatelist Infotech Private Limited (the "Company"), we promise the following data privacy and security terms:
             </p>
 
-            <ul className="list-disc pl-5 space-y-3 marker:text-indigo-400">
+            <ul className="list-disc pl-5 space-y-3 marker:text-teal-400">
               <li>We will not use your account information for anyone else.</li>
               <li>We will not pass or share your personal information and data with anyone else.</li>
               <li>We will not use your account for any transaction on our end. All the transactions will be authorized by the user itself.</li>
@@ -63,13 +63,13 @@ const PrivacyPolicy = () => {
               The Company cannot guarantee that the Software is free of any actual or legal defects (including but not limited to stability, reliability, accuracy, completeness, validity, suitability for a specific purpose, security-related defects, errors, or bugs, infringement of rights, etc.).
             </p>
 
-            <div className="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-5">
-              <p className="font-bold text-indigo-900 text-sm leading-relaxed">
+            <div className="bg-teal-50/70 border border-teal-100 rounded-2xl p-5">
+              <p className="font-bold text-teal-900 text-sm leading-relaxed">
                 The user must not conduct the following actions when using the Software unless the user has separately obtained evident approval from the Company:
               </p>
             </div>
 
-            <ul className="list-disc pl-5 space-y-3 marker:text-indigo-400">
+            <ul className="list-disc pl-5 space-y-3 marker:text-teal-400">
               <li>Copy the whole or part of the Software.</li>
               <li>Modify the whole or part of the Software&rsquo;s features, text, and/or program source code.</li>
               <li>Disassemble or decompile the whole or part of the Software, or attempt to decipher the whole or part of the Software.</li>
@@ -93,7 +93,7 @@ const PrivacyPolicy = () => {
         >
           <p className="text-xs text-slate-400 font-medium">
             Questions about this policy?{' '}
-            <a href="mailto:support@elister.ai" className="inline-flex items-center gap-1 text-indigo-600 font-bold hover:underline">
+            <a href="mailto:support@elister.ai" className="inline-flex items-center gap-1 text-teal-600 font-bold hover:underline">
               <Mail size={12} /> support@elister.ai
             </a>
           </p>

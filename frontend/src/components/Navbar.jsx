@@ -39,7 +39,7 @@ const Navbar = () => {
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-slate-600 hover:text-indigo-600 font-medium transition-colors"
+                  className="text-slate-600 hover:text-teal-600 font-medium transition-colors"
                 >
                   {link.name}
                 </a>
@@ -47,7 +47,7 @@ const Navbar = () => {
                 <Link
                   key={link.name}
                   to={link.href}
-                  className="text-slate-600 hover:text-indigo-600 font-medium transition-colors"
+                  className="text-slate-600 hover:text-teal-600 font-medium transition-colors"
                 >
                   {link.name}
                 </Link>
@@ -59,13 +59,13 @@ const Navbar = () => {
           <div className="hidden md:flex items-center space-x-2">
             <Link
               to="/login"
-              className="text-slate-600 hover:text-indigo-600 font-semibold text-sm px-4 py-2.5 rounded-xl hover:bg-slate-50 transition-colors"
+              className="text-slate-600 hover:text-teal-600 font-semibold text-sm px-4 py-2.5 rounded-xl hover:bg-slate-50 transition-colors"
             >
               Log in
             </Link>
             <Link
               to="/signup"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl transition-all active:scale-95 shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/30"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm rounded-xl transition-all active:scale-95 shadow-lg shadow-teal-500/20 hover:shadow-teal-500/30"
             >
               Get Started <ChevronRight className="w-4 h-4" />
             </Link>
@@ -97,7 +97,7 @@ const Navbar = () => {
               <a
                 key={link.name}
                 href={link.href}
-                className="block text-slate-600 hover:text-indigo-600 hover:bg-slate-50 font-semibold text-sm px-3 py-2.5 rounded-xl transition-colors"
+                className="block text-slate-600 hover:text-teal-600 hover:bg-slate-50 font-semibold text-sm px-3 py-2.5 rounded-xl transition-colors"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.name}
@@ -106,7 +106,7 @@ const Navbar = () => {
               <Link
                 key={link.name}
                 to={link.href}
-                className="block text-slate-600 hover:text-indigo-600 hover:bg-slate-50 font-semibold text-sm px-3 py-2.5 rounded-xl transition-colors"
+                className="block text-slate-600 hover:text-teal-600 hover:bg-slate-50 font-semibold text-sm px-3 py-2.5 rounded-xl transition-colors"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.name}
@@ -123,7 +123,7 @@ const Navbar = () => {
             </Link>
             <Link
               to="/signup"
-              className="text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm py-3 rounded-xl transition-all shadow-lg shadow-indigo-500/20"
+              className="text-center bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm py-3 rounded-xl transition-all shadow-lg shadow-teal-500/20"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Get Started

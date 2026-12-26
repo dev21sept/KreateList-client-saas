@@ -10,7 +10,7 @@ const ShippingPolicy = () => {
     <div className="bg-slate-50 min-h-screen pt-28 pb-20">
       {/* Background Decorative Blur */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none -z-10 overflow-hidden">
-        <div className="absolute top-[5%] left-[10%] w-[35%] h-[35%] bg-indigo-200/10 blur-[130px] rounded-full"></div>
+        <div className="absolute top-[5%] left-[10%] w-[35%] h-[35%] bg-teal-200/10 blur-[130px] rounded-full"></div>
       </div>
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,7 +21,7 @@ const ShippingPolicy = () => {
           transition={{ duration: reduceMotion ? 0 : 0.5 }}
           className="text-center space-y-4 mb-10"
         >
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-[10px] font-black text-indigo-600 uppercase tracking-widest">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-100 text-[10px] font-black text-teal-600 uppercase tracking-widest">
             <ShieldCheck size={12} /> Legal
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Shipping & Delivery Policies</h1>
@@ -42,9 +42,9 @@ const ShippingPolicy = () => {
               Here are the Shipping and Delivery Policies to use the Elister By Kreatelist Infotech Private Limited Platform:
             </p>
 
-            <div className="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-5 space-y-2">
-              <h2 className="text-base font-extrabold text-indigo-900">Instant Digital Delivery</h2>
-              <p className="text-indigo-900/90 text-sm leading-relaxed">
+            <div className="bg-teal-50/70 border border-teal-100 rounded-2xl p-5 space-y-2">
+              <h2 className="text-base font-extrabold text-teal-900">Instant Digital Delivery</h2>
+              <p className="text-teal-900/90 text-sm leading-relaxed">
                 Elister is a SaaS (Software-as-a-Service) platform. All features, tools, and subscription plans are delivered digitally. There are no physical shipping requirements.
               </p>
             </div>
@@ -107,7 +107,7 @@ const ShippingPolicy = () => {
         >
           <p className="text-xs text-slate-400 font-medium">
             Questions about delivery timelines?{' '}
-            <a href="mailto:support@elister.ai" className="inline-flex items-center gap-1 text-indigo-600 font-bold hover:underline">
+            <a href="mailto:support@elister.ai" className="inline-flex items-center gap-1 text-teal-600 font-bold hover:underline">
               <Mail size={12} /> support@elister.ai
             </a>
           </p>

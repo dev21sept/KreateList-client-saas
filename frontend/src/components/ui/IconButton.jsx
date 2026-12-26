@@ -2,8 +2,8 @@ import React from 'react';
 import { cn } from '../../utils/cn';
 
 const VARIANTS = {
-  default: 'text-slate-400 hover:text-indigo-600 hover:bg-slate-50 border border-border',
-  active: 'text-indigo-600 bg-indigo-50 border border-indigo-100',
+  default: 'text-slate-400 hover:text-teal-600 hover:bg-slate-50 border border-border',
+  active: 'text-teal-600 bg-teal-50 border border-teal-100',
   ghost: 'text-slate-400 hover:text-slate-800 hover:bg-slate-50 border border-transparent',
   danger: 'text-slate-400 hover:text-rose-600 hover:bg-rose-50 border border-transparent',
 };

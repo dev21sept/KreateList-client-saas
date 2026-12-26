@@ -130,7 +130,7 @@ const Dashboard = () => {
       name: 'eBay',
       connected: !!(ebayStatus?.connected || user?.ebayAccount?.connected),
       username: ebayStatus?.username || user?.ebayAccount?.username || 'Not connected',
-      color: '#4f46e5',
+      color: '#0b6b6e',
       logo: '/ebay.png'
     },
     {
@@ -189,7 +189,7 @@ const Dashboard = () => {
     const etsyVal = counts.etsy ?? cs.etsy?.active ?? 0;
 
     return [
-      { label: 'eBay', value: ebayVal, color: '#4f46e5' },
+      { label: 'eBay', value: ebayVal, color: '#0b6b6e' },
       { label: 'Poshmark', value: poshVal, color: '#b00f1c' },
       { label: 'Mercari', value: mercVal, color: '#00d2ff' },
       { label: 'Etsy', value: etsyVal, color: '#f55d3e' },
@@ -206,16 +206,16 @@ const Dashboard = () => {
     <div className="space-y-8">
 
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-indigo-900 to-indigo-700 p-8 rounded-3xl text-white relative overflow-hidden shadow-xl shadow-indigo-100">
+      <div className="bg-gradient-to-r from-teal-900 to-teal-700 p-8 rounded-3xl text-white relative overflow-hidden shadow-xl shadow-teal-100">
         <div className="relative z-10 max-w-xl">
-          <span className="text-[9px] font-black uppercase tracking-widest text-indigo-200 bg-indigo-500/30 px-3 py-1 rounded-full border border-indigo-400/20">Client Dashboard</span>
+          <span className="text-[9px] font-black uppercase tracking-widest text-teal-200 bg-teal-500/30 px-3 py-1 rounded-full border border-teal-400/20">Client Dashboard</span>
           <h1 className="text-2xl font-black mt-4">Welcome Back, {user?.firstName || 'User'}!</h1>
-          <p className="text-xs text-indigo-100/90 font-medium leading-relaxed mt-2.5">
+          <p className="text-xs text-teal-100/90 font-medium leading-relaxed mt-2.5">
             Optimize your crosslisting strategy across platforms. Review your active channel synchronization parameters, active subscription limits, and store status.
           </p>
         </div>
-        <div className="absolute -bottom-16 -right-16 w-60 h-60 bg-indigo-500/20 rounded-full blur-3xl" />
-        <div className="absolute -top-16 -right-16 w-48 h-48 bg-indigo-600/30 rounded-full blur-2xl" />
+        <div className="absolute -bottom-16 -right-16 w-60 h-60 bg-teal-500/20 rounded-full blur-3xl" />
+        <div className="absolute -top-16 -right-16 w-48 h-48 bg-teal-600/30 rounded-full blur-2xl" />
       </div>
 
       {/* Grid of Stats Cards */}
@@ -234,8 +234,8 @@ const Dashboard = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-100 mb-6">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[9px] font-black uppercase tracking-widest text-indigo-600 bg-indigo-50 border border-indigo-100 px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
-                    <Sparkles size={11} className="text-indigo-600" />
+                  <span className="text-[9px] font-black uppercase tracking-widest text-teal-600 bg-teal-50 border border-teal-100 px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
+                    <Sparkles size={11} className="text-teal-600" />
                     Marketplace Inventory
                   </span>
                   <span className="flex h-2 w-2 relative">
@@ -248,7 +248,7 @@ const Dashboard = () => {
               </div>
               <button
                 onClick={() => navigate('/listings')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 border border-indigo-200/80 rounded-xl text-xs font-black transition-all cursor-pointer shadow-2xs active:scale-95 self-start sm:self-auto"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-teal-50 hover:bg-teal-100 text-teal-600 border border-teal-200/80 rounded-xl text-xs font-black transition-all cursor-pointer shadow-2xs active:scale-95 self-start sm:self-auto"
               >
                 <Layers size={13} />
                 <span>View Inventory</span>
@@ -319,7 +319,7 @@ const Dashboard = () => {
                   className={`p-4 rounded-2xl border transition-all select-none relative overflow-hidden flex flex-col justify-between ${
                     plat.isComingSoon
                       ? 'bg-slate-50/70 border-dashed border-slate-200 opacity-80'
-                      : 'bg-white hover:bg-slate-50/60 border-slate-150 hover:border-indigo-200 hover:shadow-md hover:shadow-indigo-500/5 cursor-pointer group'
+                      : 'bg-white hover:bg-slate-50/60 border-slate-150 hover:border-teal-200 hover:shadow-md hover:shadow-teal-500/5 cursor-pointer group'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-3">
@@ -335,7 +335,7 @@ const Dashboard = () => {
                       </div>
                     </div>
                     {plat.isComingSoon ? (
-                      <span className="text-[9px] font-black uppercase text-indigo-600 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-lg tracking-wider">
+                      <span className="text-[9px] font-black uppercase text-teal-600 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-lg tracking-wider">
                         Coming Soon
                       </span>
                     ) : plat.connected ? (
@@ -364,7 +364,7 @@ const Dashboard = () => {
                       )}
                     </div>
                     {!plat.isComingSoon && plat.connected && (
-                      <span className="text-[10px] font-bold text-indigo-600 group-hover:translate-x-0.5 transition-transform">
+                      <span className="text-[10px] font-bold text-teal-600 group-hover:translate-x-0.5 transition-transform">
                         View →
                       </span>
                     )}
@@ -423,10 +423,10 @@ const Dashboard = () => {
         <div className="lg:col-span-1 space-y-6">
 
           {/* Subscription Usage Gauge */}
-          <div className="bg-indigo-950 text-white p-6 sm:p-7 rounded-3xl relative overflow-hidden shadow-xl shadow-slate-100 flex flex-col justify-between">
+          <div className="bg-teal-950 text-white p-6 sm:p-7 rounded-3xl relative overflow-hidden shadow-xl shadow-slate-100 flex flex-col justify-between">
             <div className="relative z-10 space-y-5">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-[9px] font-black text-indigo-200 bg-indigo-900/60 border border-indigo-800/80 px-3 py-1 rounded-full uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 text-[9px] font-black text-teal-200 bg-teal-900/60 border border-teal-800/80 px-3 py-1 rounded-full uppercase tracking-wider">
                   <Sparkles size={11} className="text-amber-400" />
                   Monthly AI Credits
                 </span>
@@ -438,39 +438,39 @@ const Dashboard = () => {
               </div>
               <div>
                 <h3 className="text-lg font-black capitalize">{planName} Plan</h3>
-                <p className="text-[11px] font-bold text-indigo-300 mt-0.5">
+                <p className="text-[11px] font-bold text-teal-300 mt-0.5">
                   {tokenTotal.toLocaleString()} Monthly AI Credits • Renews Monthly
                 </p>
               </div>
 
               {/* Monthly AI Tokens Bar */}
-              <div className="space-y-2 bg-indigo-900/40 border border-indigo-800/60 p-3.5 rounded-2xl">
+              <div className="space-y-2 bg-teal-900/40 border border-teal-800/60 p-3.5 rounded-2xl">
                 <div className="flex justify-between items-end">
                   <div>
-                    <span className="text-[10px] text-indigo-200 font-extrabold uppercase tracking-wider block">AI Token Balance</span>
+                    <span className="text-[10px] text-teal-200 font-extrabold uppercase tracking-wider block">AI Token Balance</span>
                     <span className="text-sm font-black text-emerald-300 mt-0.5 block">
                       {tokenRemaining.toLocaleString()} Available
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-[9px] text-indigo-300 font-extrabold uppercase tracking-wider block">Used This Month</span>
+                    <span className="text-[9px] text-teal-300 font-extrabold uppercase tracking-wider block">Used This Month</span>
                     <span className="text-xs font-black text-white block">
                       {tokenUsed.toLocaleString()} / {tokenTotal.toLocaleString()}
                     </span>
                   </div>
                 </div>
-                <div className="w-full bg-indigo-950/80 border border-indigo-800/80 rounded-full h-2.5 overflow-hidden">
+                <div className="w-full bg-teal-950/80 border border-teal-800/80 rounded-full h-2.5 overflow-hidden">
                   <div
-                    className="bg-gradient-to-r from-emerald-400 via-teal-400 to-indigo-400 h-full rounded-full transition-all duration-500"
+                    className="bg-gradient-to-r from-emerald-400 via-teal-400 to-teal-400 h-full rounded-full transition-all duration-500"
                     style={{ width: `${tokenTotal > 0 ? Math.min((tokenUsed / tokenTotal) * 100, 100) : 0}%` }}
                   />
                 </div>
               </div>
 
               {/* Channel Store Inventory - 100% Free */}
-              <div className="p-3 bg-indigo-900/30 border border-indigo-800/40 rounded-2xl flex items-center justify-between">
+              <div className="p-3 bg-teal-900/30 border border-teal-800/40 rounded-2xl flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-extrabold text-indigo-200 uppercase tracking-wider block">Store Inventory Sync</span>
+                  <span className="text-[10px] font-extrabold text-teal-200 uppercase tracking-wider block">Store Inventory Sync</span>
                   <span className="text-xs font-bold text-white mt-0.5 block">
                     {totalStoreInventory.toLocaleString()} Listings Synced
                   </span>
@@ -483,20 +483,20 @@ const Dashboard = () => {
               <div className="grid grid-cols-2 gap-2 pt-1">
                 <button
                   onClick={() => navigate('/settings?tab=tokens')}
-                  className="py-2.5 px-3 bg-indigo-600 hover:bg-indigo-500 text-white font-black rounded-xl text-xs transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 shadow-sm"
+                  className="py-2.5 px-3 bg-teal-600 hover:bg-teal-500 text-white font-black rounded-xl text-xs transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 shadow-sm"
                 >
                   <Sparkles size={13} className="text-amber-300" />
                   <span>Token Ledger</span>
                 </button>
                 <button
                   onClick={() => navigate('/subscription')}
-                  className="py-2.5 px-3 bg-white hover:bg-slate-100 text-indigo-950 font-black rounded-xl text-xs transition-all active:scale-95 cursor-pointer text-center shadow-sm"
+                  className="py-2.5 px-3 bg-white hover:bg-slate-100 text-teal-950 font-black rounded-xl text-xs transition-all active:scale-95 cursor-pointer text-center shadow-sm"
                 >
                   Manage Plan
                 </button>
               </div>
             </div>
-            <div className="absolute top-0 right-0 -mr-8 -mt-8 w-28 h-28 bg-indigo-500/20 rounded-full blur-2xl" />
+            <div className="absolute top-0 right-0 -mr-8 -mt-8 w-28 h-28 bg-teal-500/20 rounded-full blur-2xl" />
           </div>
 
           {/* Connected Integrations Card (All 6 Platforms with Coming Soon) */}
@@ -505,7 +505,7 @@ const Dashboard = () => {
               <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">Integrations</h3>
               <button
                 onClick={() => navigate('/integrations')}
-                className="text-[10px] font-black text-indigo-600 hover:underline cursor-pointer uppercase tracking-wider"
+                className="text-[10px] font-black text-teal-600 hover:underline cursor-pointer uppercase tracking-wider"
               >
                 Settings
               </button>
@@ -513,7 +513,7 @@ const Dashboard = () => {
 
             <div className="flex flex-col gap-2.5">
               {connections.map((conn) => (
-                <div key={conn.name} className="flex items-center justify-between p-3 bg-slate-50/60 rounded-2xl border border-slate-100 hover:border-indigo-100 transition-all select-none">
+                <div key={conn.name} className="flex items-center justify-between p-3 bg-slate-50/60 rounded-2xl border border-slate-100 hover:border-teal-100 transition-all select-none">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 bg-white rounded-xl shadow-2xs border border-slate-150 p-1 flex items-center justify-center shrink-0">
                       <PlatformLogo src={conn.logo} alt={conn.name} className="w-full h-full" />
@@ -525,7 +525,7 @@ const Dashboard = () => {
                   </div>
 
                   {conn.isComingSoon ? (
-                    <span className="text-[9px] font-black text-indigo-600 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-lg uppercase tracking-wider">
+                    <span className="text-[9px] font-black text-teal-600 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-lg uppercase tracking-wider">
                       Coming Soon
                     </span>
                   ) : conn.connected ? (
@@ -535,7 +535,7 @@ const Dashboard = () => {
                   ) : (
                     <button
                       onClick={() => navigate('/integrations')}
-                      className="text-[9px] font-black text-indigo-600 bg-indigo-50 border border-indigo-100 hover:bg-indigo-100 px-2.5 py-1 rounded-lg cursor-pointer transition-all active:scale-95"
+                      className="text-[9px] font-black text-teal-600 bg-teal-50 border border-teal-100 hover:bg-teal-100 px-2.5 py-1 rounded-lg cursor-pointer transition-all active:scale-95"
                     >
                       Connect
                     </button>
@@ -557,7 +557,7 @@ const Dashboard = () => {
               </div>
               <button
                 onClick={() => navigate('/listings')}
-                className="text-[10px] font-black text-indigo-600 hover:underline uppercase tracking-wider cursor-pointer"
+                className="text-[10px] font-black text-teal-600 hover:underline uppercase tracking-wider cursor-pointer"
               >
                 View Inventory
               </button>
@@ -576,7 +576,7 @@ const Dashboard = () => {
                         )}
                       </div>
                       <div className="min-w-0">
-                        <p className="font-extrabold text-slate-800 text-xs truncate max-w-[200px] sm:max-w-md group-hover:text-indigo-600 transition-colors">
+                        <p className="font-extrabold text-slate-800 text-xs truncate max-w-[200px] sm:max-w-md group-hover:text-teal-600 transition-colors">
                           {activity.title}
                         </p>
                         <p className="text-[10px] font-semibold text-slate-400 mt-0.5">
@@ -586,7 +586,7 @@ const Dashboard = () => {
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="text-[9px] font-black uppercase text-indigo-600 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-md leading-none">
+                      <span className="text-[9px] font-black uppercase text-teal-600 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-md leading-none">
                         {activity.platform || 'eBay'}
                       </span>
                       <span className={`text-[9px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider leading-none ${

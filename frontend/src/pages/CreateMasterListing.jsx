@@ -2329,7 +2329,7 @@ const CreateMasterListing = ({
               <h1 className="text-xl font-bold text-slate-900">
                 {isEditMode ? 'Edit Master Listing' : 'Create Master Listing'}
               </h1>
-              <span className="px-2 py-0.5 bg-indigo-600 text-white text-[10px] font-bold rounded-md uppercase">
+              <span className="px-2 py-0.5 bg-teal-600 text-white text-[10px] font-bold rounded-md uppercase">
                 Multi-Platform Sync
               </span>
             </div>
@@ -2394,7 +2394,7 @@ const CreateMasterListing = ({
                   onClick={() => togglePlatform(p.id)}
                   className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                     isSelected 
-                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm hover:bg-indigo-700' 
+                      ? 'bg-teal-600 text-white border-teal-600 shadow-sm hover:bg-teal-700' 
                       : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                   }`}
                 >
@@ -4021,7 +4021,7 @@ const CreateMasterListing = ({
                 value={linkPromptUrl}
                 onChange={(e) => setLinkPromptUrl(e.target.value)}
                 placeholder={`Paste the existing ${promptConfig?.name} listing URL or ID...`}
-                className="w-full px-3.5 h-10 bg-white border border-slate-200 rounded-xl text-xs font-semibold outline-none focus:border-indigo-400"
+                className="w-full px-3.5 h-10 bg-white border border-slate-200 rounded-xl text-xs font-semibold outline-none focus:border-teal-400"
               />
               <div className="flex items-center gap-2">
                 <Button

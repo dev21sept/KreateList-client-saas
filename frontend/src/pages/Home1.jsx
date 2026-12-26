@@ -605,7 +605,7 @@ const Home = () => {
             {[
               { Icon: Layers, iconBg: 'bg-[#E9E8F8] text-[#4a73c2]', title: 'Master Cross-Listing Hub', desc: 'Maintain one single master catalog. Edit title, photos, price, or description once, and push updates to multiple linked stores instantly.', items: ['Unified Master SKU management', 'Multi-marketplace status tracking', '1-Click bulk publishing'] },
               { Icon: Shield, iconBg: 'bg-emerald-50 text-emerald-600', title: 'Instant Auto-Delisting', desc: 'Never cancel an order or get penalized for out-of-stock items again. The second an item sells anywhere, it is automatically removed elsewhere.', items: ['Sub-60 second sold detection', 'Zero double-selling guarantee', 'Audit logs & auto-delist history'] },
-              { Icon: Sparkles, iconBg: 'bg-violet-50 text-violet-600', title: 'Vision AI Generator', desc: 'Upload photos and let AI analyze the product visually. Automatically fills brand, model, specifics, item condition, and SEO-friendly titles.', items: ['Multimodal vision analysis', 'Marketplace category auto-matcher', 'Competitive market pricing estimate'] },
+              { Icon: Sparkles, iconBg: 'bg-teal-50 text-teal-600', title: 'Vision AI Generator', desc: 'Upload photos and let AI analyze the product visually. Automatically fills brand, model, specifics, item condition, and SEO-friendly titles.', items: ['Multimodal vision analysis', 'Marketplace category auto-matcher', 'Competitive market pricing estimate'] },
               { Icon: RefreshCw, iconBg: 'bg-blue-50 text-blue-600', title: '30-Min Automated Sync', desc: 'Hands-free background cron workers run every 30 minutes, keeping your master inventory perfectly balanced across all connected accounts.', items: ['Automated scheduled syncs', 'Smart duplicate detection & merge', 'Real-time status re-verification'] },
               { Icon: Sliders, iconBg: 'bg-amber-50 text-amber-600', title: 'Smart Rules & Fee Adjuster', desc: 'Set automated business formulas: automatically add +15% on high-fee platforms, round up prices to .99, or auto-apply shipping policies.', items: ['Channel-specific pricing markups', 'Automated shipping & return rules', 'Smart inventory thresholds'] },
               { Icon: Laptop, iconBg: 'bg-pink-50 text-pink-600', title: 'Browser Extension Importer', desc: 'Import active listings directly from your browser with our companion extension. Scrapes photos, specs, and details in one click.', items: ['1-Click web listing scraper', 'Instant import to Master Catalog', 'Fast draft creation'] }
@@ -833,31 +833,31 @@ const Home = () => {
             <div>
               <h4 className="font-bold text-slate-900 mb-6 text-sm tracking-tight">Product</h4>
               <ul className="space-y-3.5 text-sm text-slate-500 font-medium">
-                <li><a href="#sj-what" data-sj-nav className="hover:text-indigo-600 transition-colors">Features</a></li>
-                <li><a href="#sj-pricing" data-sj-nav className="hover:text-indigo-600 transition-colors">Pricing</a></li>
-                <li><a href="#sj-capabilities" data-sj-nav className="hover:text-indigo-600 transition-colors">Rule Engine</a></li>
-                <li><Link to="/register" className="hover:text-indigo-600 transition-colors">Free Trial</Link></li>
+                <li><a href="#sj-what" data-sj-nav className="hover:text-teal-600 transition-colors">Features</a></li>
+                <li><a href="#sj-pricing" data-sj-nav className="hover:text-teal-600 transition-colors">Pricing</a></li>
+                <li><a href="#sj-capabilities" data-sj-nav className="hover:text-teal-600 transition-colors">Rule Engine</a></li>
+                <li><Link to="/register" className="hover:text-teal-600 transition-colors">Free Trial</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="font-bold text-slate-900 mb-6 text-sm tracking-tight">Company</h4>
               <ul className="space-y-3.5 text-sm text-slate-500 font-medium">
-                <li><Link to="/privacy-policy" className="hover:text-indigo-600 transition-colors">Privacy Policy</Link></li>
-                <li><Link to="/terms-conditions" className="hover:text-indigo-600 transition-colors">Terms of Service</Link></li>
-                <li><Link to="/refund-policy" className="hover:text-indigo-600 transition-colors">Refund Policy</Link></li>
-                <li><Link to="/shipping-policy" className="hover:text-indigo-600 transition-colors">Shipping &amp; Delivery Policy</Link></li>
+                <li><Link to="/privacy-policy" className="hover:text-teal-600 transition-colors">Privacy Policy</Link></li>
+                <li><Link to="/terms-conditions" className="hover:text-teal-600 transition-colors">Terms of Service</Link></li>
+                <li><Link to="/refund-policy" className="hover:text-teal-600 transition-colors">Refund Policy</Link></li>
+                <li><Link to="/shipping-policy" className="hover:text-teal-600 transition-colors">Shipping &amp; Delivery Policy</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="font-bold text-slate-900 mb-6 text-sm tracking-tight">Contact</h4>
               <ul className="space-y-3.5 text-sm text-slate-500 font-medium">
-                <li><a href="mailto:support@elister.ai" className="flex items-center gap-2 hover:text-indigo-600 transition-colors"><Mail className="w-3.5 h-3.5 text-slate-400" /> support@elister.ai</a></li>
+                <li><a href="mailto:support@elister.ai" className="flex items-center gap-2 hover:text-teal-600 transition-colors"><Mail className="w-3.5 h-3.5 text-slate-400" /> support@elister.ai</a></li>
                 <li className="text-xs text-slate-400 italic">Response within 24 hours</li>
               </ul>
             </div>
           </div>
           <div className="pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400 gap-4">
-            <p>&copy; 2026 <Link to="/" className="hover:text-indigo-600 transition-colors">Elister.ai</Link> By Kreatelist Infotech Private Limited. All rights reserved.</p>
+            <p>&copy; 2026 <Link to="/" className="hover:text-teal-600 transition-colors">Elister.ai</Link> By Kreatelist Infotech Private Limited. All rights reserved.</p>
           </div>
         </div>
       </footer>

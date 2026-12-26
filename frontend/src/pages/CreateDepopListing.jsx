@@ -90,7 +90,7 @@ const SearchableDropdown = ({ value, onSelect, options = [], placeholder = 'Sele
         disabled={disabled}
         onClick={() => setIsOpen((prev) => !prev)}
         className={`w-full h-12 px-4 bg-white border ${
-          error ? 'border-rose-500 focus:ring-rose-500/10' : 'border-slate-200 hover:border-indigo-300 focus:ring-indigo-500/10'
+          error ? 'border-rose-500 focus:ring-rose-500/10' : 'border-slate-200 hover:border-teal-300 focus:ring-teal-500/10'
         } rounded-2xl text-left flex items-center justify-between text-sm font-bold text-slate-700 disabled:opacity-60 transition-all focus:ring-2`}
       >
         <span className="truncate">{typeof value === 'object' && value !== null ? (value.label || value.name || value.id || '') : (value || placeholder)}</span>
@@ -120,7 +120,7 @@ const SearchableDropdown = ({ value, onSelect, options = [], placeholder = 'Sele
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search..."
-                className="w-full h-10 px-4 rounded-xl border border-slate-200 text-sm font-semibold outline-none focus:border-indigo-500"
+                className="w-full h-10 px-4 rounded-xl border border-slate-200 text-sm font-semibold outline-none focus:border-teal-500"
               />
             </div>
           </div>
@@ -134,14 +134,14 @@ const SearchableDropdown = ({ value, onSelect, options = [], placeholder = 'Sele
                   setIsOpen(false);
                   setSearchTerm('');
                 }}
-                className={`w-full text-left px-4 py-3 border-b border-slate-50 last:border-b-0 hover:bg-indigo-600 hover:text-white transition-colors ${value === opt.label ? 'bg-indigo-50' : ''}`}
+                className={`w-full text-left px-4 py-3 border-b border-slate-50 last:border-b-0 hover:bg-teal-600 hover:text-white transition-colors ${value === opt.label ? 'bg-teal-50' : ''}`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-bold">{typeof opt === 'object' && opt !== null ? (opt.label || opt.name || opt.id || '') : String(opt || '')}</span>
                   {value === (opt?.label || opt) && <Check className="w-4 h-4" />}
                 </div>
                 {opt.description && (
-                  <p className={`text-[10px] mt-0.5 line-clamp-1 ${value === opt.label ? 'text-indigo-200' : 'text-slate-400'}`}>{opt.description}</p>
+                  <p className={`text-[10px] mt-0.5 line-clamp-1 ${value === opt.label ? 'text-teal-200' : 'text-slate-400'}`}>{opt.description}</p>
                 )}
               </button>
             )) : (
@@ -194,9 +194,9 @@ const CategorySearchDropdown = ({ value, onSelect, placeholder = 'Search Depop c
   return (
     <div className="relative w-full" ref={wrapperRef}>
       <div className="relative">
-        <Tag size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-indigo-500 z-10" />
+        <Tag size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-teal-500 z-10" />
         <input 
-          className="w-full pl-11 pr-10 py-3 bg-white border border-slate-200 rounded-2xl text-xs font-bold text-slate-700 outline-none focus:border-indigo-500 transition-all shadow-sm h-12"
+          className="w-full pl-11 pr-10 py-3 bg-white border border-slate-200 rounded-2xl text-xs font-bold text-slate-700 outline-none focus:border-teal-500 transition-all shadow-sm h-12"
           value={isOpen ? searchTerm : (value || '')}
           onChange={(e) => {
             setSearchTerm(e.target.value);
@@ -239,7 +239,7 @@ const CategorySearchDropdown = ({ value, onSelect, placeholder = 'Search Depop c
                 setIsOpen(false);
                 setSearchTerm('');
               }}
-              className="w-full text-left px-4 py-3 border-b border-slate-50 last:border-b-0 hover:bg-indigo-600 hover:text-white transition-colors"
+              className="w-full text-left px-4 py-3 border-b border-slate-50 last:border-b-0 hover:bg-teal-600 hover:text-white transition-colors"
             >
               <div className="flex flex-col gap-0.5">
                 <span className="text-xs font-bold text-slate-700 hover:text-inherit">{opt.fullName}</span>
@@ -1131,16 +1131,16 @@ const CreateDepopListing = ({ isModal = false, editId: propEditId = null, initia
         {/* SECTION 1: Product Images (Repositioned to the top!) */}
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <span className="w-7 h-7 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 text-[11px] font-black flex items-center justify-center shrink-0">1</span>
+            <span className="w-7 h-7 rounded-xl bg-teal-50 border border-teal-100 text-teal-600 text-[11px] font-black flex items-center justify-center shrink-0">1</span>
             <div>
               <h3 className="text-sm font-black text-slate-900">Product Images</h3>
               <p className="text-[10px] font-bold text-slate-400 mt-0.5">First photo is used as the cover image</p>
             </div>
           </div>
           <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3">
-            <label className="aspect-square bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:bg-indigo-50/40 hover:border-indigo-300 transition-all group">
-              <Upload className="w-6 h-6 text-slate-400 group-hover:text-indigo-600 transition-colors" />
-              <span className="text-[10px] font-black text-slate-400 group-hover:text-indigo-600 mt-2 uppercase tracking-wider transition-colors">Add Photos</span>
+            <label className="aspect-square bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:bg-teal-50/40 hover:border-teal-300 transition-all group">
+              <Upload className="w-6 h-6 text-slate-400 group-hover:text-teal-600 transition-colors" />
+              <span className="text-[10px] font-black text-slate-400 group-hover:text-teal-600 mt-2 uppercase tracking-wider transition-colors">Add Photos</span>
               <input type="file" multiple className="hidden" onChange={handleImageUpload} />
             </label>
             {formData.images.map((img, i) => (
@@ -1172,9 +1172,9 @@ const CreateDepopListing = ({ isModal = false, editId: propEditId = null, initia
                   setDragOverImgIdx(null);
                 }}
                 className={`aspect-square bg-slate-100 rounded-2xl relative group overflow-hidden border shadow-sm cursor-grab active:cursor-grabbing transition-all duration-150 ${
-                  draggedImgIdx === i ? 'opacity-40 scale-95 ring-2 ring-indigo-400' : ''
+                  draggedImgIdx === i ? 'opacity-40 scale-95 ring-2 ring-teal-400' : ''
                 } ${
-                  dragOverImgIdx === i ? 'ring-2 ring-indigo-600 scale-105 shadow-xl border-indigo-500 bg-indigo-50/50' : 'border-slate-100'
+                  dragOverImgIdx === i ? 'ring-2 ring-teal-600 scale-105 shadow-xl border-teal-500 bg-teal-50/50' : 'border-slate-100'
                 }`}
                 title="Drag and drop to reorder photos"
               >
@@ -1218,7 +1218,7 @@ const CreateDepopListing = ({ isModal = false, editId: propEditId = null, initia
                    </button>
                 </div>
                 {i === 0 && (
-                  <span className="absolute top-2 left-2 px-2 py-0.5 bg-indigo-600 text-white text-[8px] font-black uppercase rounded-md shadow-sm tracking-wider pointer-events-none">Cover</span>
+                  <span className="absolute top-2 left-2 px-2 py-0.5 bg-teal-600 text-white text-[8px] font-black uppercase rounded-md shadow-sm tracking-wider pointer-events-none">Cover</span>
                 )}
               </div>
             ))}
@@ -1229,7 +1229,7 @@ const CreateDepopListing = ({ isModal = false, editId: propEditId = null, initia
         <div className="bg-slate-50/50 p-6 rounded-3xl border border-slate-100 space-y-5">
           <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <span className="w-7 h-7 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 text-[11px] font-black flex items-center justify-center shrink-0">2</span>
+                <span className="w-7 h-7 rounded-xl bg-teal-50 border border-teal-100 text-teal-600 text-[11px] font-black flex items-center justify-center shrink-0">2</span>
                 <div>
                   <h3 className="text-sm font-black text-slate-900">AI Scanner Settings</h3>
                   <p className="text-[10px] font-bold text-slate-400 mt-0.5">Choose the model and rule used to generate this listing</p>
@@ -1290,7 +1290,7 @@ const CreateDepopListing = ({ isModal = false, editId: propEditId = null, initia
               </>
             ) : (
               <>
-                <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+                <Sparkles className="w-3.5 h-3.5 text-teal-400" />
                 Populate Form with AI Scan
               </>
             )}
@@ -1309,7 +1309,7 @@ const CreateDepopListing = ({ isModal = false, editId: propEditId = null, initia
             {/* Left Side fields */}
             <div className="lg:col-span-6 space-y-6">
               <div className="flex items-center gap-3 border-b border-slate-100 pb-3">
-                <span className="w-7 h-7 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 text-[11px] font-black flex items-center justify-center shrink-0">3</span>
+                <span className="w-7 h-7 rounded-xl bg-teal-50 border border-teal-100 text-teal-600 text-[11px] font-black flex items-center justify-center shrink-0">3</span>
                 <h3 className="text-sm font-black text-slate-900">Listing Metadata Fields</h3>
               </div>
 
@@ -1318,7 +1318,7 @@ const CreateDepopListing = ({ isModal = false, editId: propEditId = null, initia
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Product Title</label>
                   <input 
-                    className="w-full px-4 h-12 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:border-indigo-500 transition-all focus:ring-2 focus:ring-indigo-500/10"
+                    className="w-full px-4 h-12 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:border-teal-500 transition-all focus:ring-2 focus:ring-teal-500/10"
                     value={formData.title}
                     onChange={(e) => setFormData({...formData, title: e.target.value})}
                   />
@@ -1329,7 +1329,7 @@ const CreateDepopListing = ({ isModal = false, editId: propEditId = null, initia
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Brand</label>
                     <input 
-                      className="w-full px-4 h-12 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:border-indigo-500 transition-all focus:ring-2 focus:ring-indigo-500/10"
+                      className="w-full px-4 h-12 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:border-teal-500 transition-all focus:ring-2 focus:ring-teal-500/10"
                       value={formData.brand}
                       onChange={(e) => setFormData({...formData, brand: e.target.value})}
                       placeholder="Brand..."
@@ -1352,7 +1352,7 @@ const CreateDepopListing = ({ isModal = false, editId: propEditId = null, initia
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">SKU</label>
                     <input 
-                      className="w-full px-4 h-12 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:border-indigo-500 transition-all focus:ring-2 focus:ring-indigo-500/10 uppercase"
+                      className="w-full px-4 h-12 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:border-teal-500 transition-all focus:ring-2 focus:ring-teal-500/10 uppercase"
                       value={formData.sku}
                       onChange={(e) => setFormData({...formData, sku: e.target.value})}
                       placeholder="SKU"
@@ -1367,7 +1367,7 @@ const CreateDepopListing = ({ isModal = false, editId: propEditId = null, initia
                     <div className="relative">
                       <DollarSign size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                       <input 
-                        className="w-full pl-10 pr-4 h-12 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:border-indigo-500 transition-all focus:ring-2 focus:ring-indigo-500/10"
+                        className="w-full pl-10 pr-4 h-12 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:border-teal-500 transition-all focus:ring-2 focus:ring-teal-500/10"
                         value={formData.price}
                         onChange={(e) => setFormData({...formData, price: e.target.value})}
                       />
@@ -1412,7 +1412,7 @@ const CreateDepopListing = ({ isModal = false, editId: propEditId = null, initia
                                 setKidsSizeScale(scale);
                                 setFormData(prev => ({ ...prev, size: '' }));
                               }}
-                              className={`px-3 py-1.5 rounded-lg text-[10px] font-extrabold transition-all border ${kidsSizeScale === scale ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
+                              className={`px-3 py-1.5 rounded-lg text-[10px] font-extrabold transition-all border ${kidsSizeScale === scale ? 'bg-teal-600 text-white border-teal-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
                             >
                               {scale}
                             </button>
@@ -1437,14 +1437,14 @@ const CreateDepopListing = ({ isModal = false, editId: propEditId = null, initia
                       <button 
                         type="button"
                         onClick={() => setDescriptionMode('preview')}
-                        className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-[9px] font-black transition-all ${descriptionMode === 'preview' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+                        className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-[9px] font-black transition-all ${descriptionMode === 'preview' ? 'bg-white text-teal-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
                       >
                         <Eye size={11} /> Preview
                       </button>
                       <button 
                         type="button"
                         onClick={() => setDescriptionMode('edit')}
-                        className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-[9px] font-black transition-all ${descriptionMode === 'edit' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+                        className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-[9px] font-black transition-all ${descriptionMode === 'edit' ? 'bg-white text-teal-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
                       >
                         <Code size={11} /> Edit
                       </button>
@@ -1453,7 +1453,7 @@ const CreateDepopListing = ({ isModal = false, editId: propEditId = null, initia
 
                   {descriptionMode === 'edit' ? (
                     <textarea 
-                      className="w-full p-4 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 leading-relaxed min-h-[200px] outline-none focus:border-indigo-500 transition-all shadow-inner focus:ring-2 focus:ring-indigo-500/10"
+                      className="w-full p-4 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 leading-relaxed min-h-[200px] outline-none focus:border-teal-500 transition-all shadow-inner focus:ring-2 focus:ring-teal-500/10"
                       value={formData.description}
                       onChange={(e) => setFormData({...formData, description: e.target.value})}
                       placeholder="Enter description..."
@@ -1473,7 +1473,7 @@ const CreateDepopListing = ({ isModal = false, editId: propEditId = null, initia
             {/* Right Side: Specific Attributes & custom fields */}
             <div className="lg:col-span-6 space-y-6">
               <div className="flex items-center gap-3 border-b border-slate-100 pb-3">
-                <span className="w-7 h-7 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 text-[11px] font-black flex items-center justify-center shrink-0">4</span>
+                <span className="w-7 h-7 rounded-xl bg-teal-50 border border-teal-100 text-teal-600 text-[11px] font-black flex items-center justify-center shrink-0">4</span>
                 <h3 className="text-sm font-black text-slate-900">Custom Depop Attributes &amp; Shipping</h3>
               </div>
 
@@ -1593,7 +1593,7 @@ const CreateDepopListing = ({ isModal = false, editId: propEditId = null, initia
                       <div className="relative">
                         <DollarSign size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                         <input 
-                          className="w-full pl-9 pr-3 h-10 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-700 outline-none focus:border-indigo-500 transition-all"
+                          className="w-full pl-9 pr-3 h-10 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-700 outline-none focus:border-teal-500 transition-all"
                           value={formData.shippingPrice}
                           onChange={(e) => setFormData({...formData, shippingPrice: e.target.value})}
                         />
@@ -1605,7 +1605,7 @@ const CreateDepopListing = ({ isModal = false, editId: propEditId = null, initia
                         id="worldwideShipping"
                         checked={formData.worldwideShipping}
                         onChange={(e) => setFormData({...formData, worldwideShipping: e.target.checked})}
-                        className="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500"
+                        className="w-4 h-4 text-teal-600 border-slate-300 rounded focus:ring-teal-500"
                       />
                       <label htmlFor="worldwideShipping" className="text-xs font-bold text-slate-600 cursor-pointer">Offer International Shipping</label>
                     </div>

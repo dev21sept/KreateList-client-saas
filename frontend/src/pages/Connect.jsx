@@ -99,7 +99,7 @@ export default function Connect() {
             value={name}
             onChange={e => setName(e.target.value)}
             placeholder="Key name (e.g. Inventory bot)"
-            className="w-full rounded-xl border border-border px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-indigo-400"
+            className="w-full rounded-xl border border-border px-3.5 py-2.5 text-xs font-semibold outline-none focus:border-teal-400"
           />
           <div className="flex items-center gap-2 flex-wrap">
             {ALL_SCOPES.map(scope => (
@@ -108,7 +108,7 @@ export default function Connect() {
                 type="button"
                 onClick={() => toggleScope(scope)}
                 className={`px-3 h-7 rounded-lg text-[11px] font-bold transition-colors ${
-                  scopes.includes(scope) ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  scopes.includes(scope) ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
                 {scope}

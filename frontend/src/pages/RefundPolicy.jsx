@@ -10,7 +10,7 @@ const RefundPolicy = () => {
     <div className="bg-slate-50 min-h-screen pt-28 pb-20">
       {/* Background Decorative Blur */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none -z-10 overflow-hidden">
-        <div className="absolute top-[5%] left-[10%] w-[35%] h-[35%] bg-indigo-200/10 blur-[130px] rounded-full"></div>
+        <div className="absolute top-[5%] left-[10%] w-[35%] h-[35%] bg-teal-200/10 blur-[130px] rounded-full"></div>
       </div>
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,7 +21,7 @@ const RefundPolicy = () => {
           transition={{ duration: reduceMotion ? 0 : 0.5 }}
           className="text-center space-y-4 mb-10"
         >
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-[10px] font-black text-indigo-600 uppercase tracking-widest">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-100 text-[10px] font-black text-teal-600 uppercase tracking-widest">
             <ShieldCheck size={12} /> Legal
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Refunds & Cancellations Policies</h1>
@@ -43,9 +43,9 @@ const RefundPolicy = () => {
             </p>
 
             {/* Satisfaction Guarantee */}
-            <div className="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-5 space-y-2">
-              <h2 className="text-base font-extrabold text-indigo-900">7-Day Money-Back Guarantee</h2>
-              <p className="text-indigo-900/90 text-sm leading-relaxed">
+            <div className="bg-teal-50/70 border border-teal-100 rounded-2xl p-5 space-y-2">
+              <h2 className="text-base font-extrabold text-teal-900">7-Day Money-Back Guarantee</h2>
+              <p className="text-teal-900/90 text-sm leading-relaxed">
                 If you are not fully satisfied with Elister for any reason, you can request a full refund of your initial subscription fee within <strong className="font-bold">7 days</strong> of purchase.
               </p>
             </div>
@@ -59,23 +59,23 @@ const RefundPolicy = () => {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose">
                 <div className="border border-slate-100 rounded-2xl p-4 bg-slate-50/60">
                   <h3 className="font-bold text-slate-900 text-sm">BASIC Plan</h3>
-                  <p className="text-indigo-600 font-black text-xl my-1">$79<span className="text-slate-400 text-xs font-normal">/mo</span></p>
-                  <ul className="text-xs text-slate-500 space-y-1 mt-2 list-disc pl-4 marker:text-indigo-300">
+                  <p className="text-teal-600 font-black text-xl my-1">$79<span className="text-slate-400 text-xs font-normal">/mo</span></p>
+                  <ul className="text-xs text-slate-500 space-y-1 mt-2 list-disc pl-4 marker:text-teal-300">
                     <li>500 AI Listings / month</li>
                     <li>1 eBay Account</li>
                   </ul>
                 </div>
-                <div className="border border-indigo-200 rounded-2xl p-4 bg-white ring-1 ring-indigo-500/10 shadow-sm">
+                <div className="border border-teal-200 rounded-2xl p-4 bg-white ring-1 ring-teal-500/10 shadow-sm">
                   <h3 className="font-bold text-slate-900 text-sm">PRO Plan</h3>
-                  <p className="text-indigo-600 font-black text-xl my-1">$149<span className="text-slate-400 text-xs font-normal">/mo</span></p>
-                  <ul className="text-xs text-slate-500 space-y-1 mt-2 list-disc pl-4 marker:text-indigo-300">
+                  <p className="text-teal-600 font-black text-xl my-1">$149<span className="text-slate-400 text-xs font-normal">/mo</span></p>
+                  <ul className="text-xs text-slate-500 space-y-1 mt-2 list-disc pl-4 marker:text-teal-300">
                     <li>3,000 AI Listings / month</li>
                   </ul>
                 </div>
                 <div className="border border-slate-100 rounded-2xl p-4 bg-slate-50/60">
                   <h3 className="font-bold text-slate-900 text-sm">ENTERPRISE Plan</h3>
-                  <p className="text-indigo-600 font-black text-xl my-1">$349<span className="text-slate-400 text-xs font-normal">/mo</span></p>
-                  <ul className="text-xs text-slate-500 space-y-1 mt-2 list-disc pl-4 marker:text-indigo-300">
+                  <p className="text-teal-600 font-black text-xl my-1">$349<span className="text-slate-400 text-xs font-normal">/mo</span></p>
+                  <ul className="text-xs text-slate-500 space-y-1 mt-2 list-disc pl-4 marker:text-teal-300">
                     <li>10,000 AI Listings / month</li>
                     <li>Unlimited eBay Accounts</li>
                   </ul>
@@ -130,7 +130,7 @@ const RefundPolicy = () => {
         >
           <p className="text-xs text-slate-400 font-medium">
             Questions about refunds?{' '}
-            <a href="mailto:support@elister.ai" className="inline-flex items-center gap-1 text-indigo-600 font-bold hover:underline">
+            <a href="mailto:support@elister.ai" className="inline-flex items-center gap-1 text-teal-600 font-bold hover:underline">
               <Mail size={12} /> support@elister.ai
             </a>
           </p>

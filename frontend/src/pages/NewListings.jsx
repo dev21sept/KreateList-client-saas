@@ -1823,7 +1823,7 @@ const NewListings = () => {
               className={`relative w-9 h-9 rounded-full border flex items-center justify-center p-1.5 transition-all cursor-pointer group ${
                 p.isLive
                   ? 'border-emerald-300 bg-white hover:border-emerald-500 hover:shadow-md hover:shadow-emerald-500/10 hover:scale-105'
-                  : 'border-slate-200 bg-slate-50 hover:bg-white hover:border-indigo-500 hover:shadow-md hover:shadow-indigo-500/10 hover:scale-105'
+                  : 'border-slate-200 bg-slate-50 hover:bg-white hover:border-teal-500 hover:shadow-md hover:shadow-teal-500/10 hover:scale-105'
               }`}
             >
               <PlatformLogo src={p.logo} alt={p.name} className="h-full group-hover:opacity-100" />
@@ -1837,7 +1837,7 @@ const NewListings = () => {
               {/* Spinner if Loading */}
               {p.isLoading && (
                 <div className="absolute inset-0 bg-white/80 rounded-full flex items-center justify-center">
-                  <div className="w-4 h-4 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+                  <div className="w-4 h-4 border-2 border-teal-600 border-t-transparent rounded-full animate-spin"></div>
                 </div>
               )}
             </button>
@@ -3012,7 +3012,7 @@ const NewListings = () => {
             setActiveMasterDropdown(null);
             navigate(`/create-listing?edit=${item._id}`);
           }}
-          className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-slate-700 hover:text-indigo-600 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer text-left"
+          className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-slate-700 hover:text-teal-600 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer text-left"
         >
           <Edit size={13} className="text-slate-400" />
           <span>Edit Listing</span>
@@ -3026,7 +3026,7 @@ const NewListings = () => {
             setLinkExistingUrl('');
             setLinkExistingModal({ item });
           }}
-          className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-slate-700 hover:text-indigo-600 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer text-left"
+          className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-slate-700 hover:text-teal-600 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer text-left"
         >
           <GitMerge size={13} className="text-slate-400" />
           <span>Link Existing Listing</span>
@@ -3037,7 +3037,7 @@ const NewListings = () => {
         <button
           type="button"
           onClick={() => handleDelistAllPlatforms(item)}
-          className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-slate-700 hover:text-indigo-600 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer text-left"
+          className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-slate-700 hover:text-teal-600 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer text-left"
         >
           <XCircle size={13} className="text-slate-400" />
           <span>Delist from All Marketplaces</span>
@@ -3545,9 +3545,9 @@ const NewListings = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setActiveListedDropdown(null)}
-              className="w-full px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 flex items-center gap-2 transition-colors cursor-pointer"
+              className="w-full px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-teal-50 hover:text-teal-600 flex items-center gap-2 transition-colors cursor-pointer"
             >
-              <ExternalLink size={13} className="text-indigo-500 shrink-0" />
+              <ExternalLink size={13} className="text-teal-500 shrink-0" />
               View on {getChannelDisplayName(platformName)}
             </a>
           )}
@@ -3555,18 +3555,18 @@ const NewListings = () => {
             <button
               type="button"
               onClick={() => handleVerifyStatus(item, platformName)}
-              className="w-full px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 flex items-center gap-2 transition-colors cursor-pointer text-left border-t border-slate-100"
+              className="w-full px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-teal-50 hover:text-teal-600 flex items-center gap-2 transition-colors cursor-pointer text-left border-t border-slate-100"
             >
-              <RefreshCw size={13} className="text-indigo-500 shrink-0" />
+              <RefreshCw size={13} className="text-teal-500 shrink-0" />
               Verify Status
             </button>
           )}
           <button
             type="button"
             onClick={() => handleEditListedItem(item, platformName)}
-            className="w-full px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 flex items-center gap-2 transition-colors cursor-pointer text-left border-t border-slate-100"
+            className="w-full px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-teal-50 hover:text-teal-600 flex items-center gap-2 transition-colors cursor-pointer text-left border-t border-slate-100"
           >
-            <Edit size={13} className="text-indigo-500 shrink-0" />
+            <Edit size={13} className="text-teal-500 shrink-0" />
             Edit Listing
           </button>
           {(isDraft || isDelisted || isFailed) && (
@@ -3595,9 +3595,9 @@ const NewListings = () => {
                 <button
                   type="button"
                   onClick={() => handleMoveToNewItem(item, platformName)}
-                  className="w-full px-3.5 py-2 text-xs font-bold text-indigo-650 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-2 transition-colors cursor-pointer text-left border-t border-slate-100"
+                  className="w-full px-3.5 py-2 text-xs font-bold text-teal-650 hover:bg-teal-50 hover:text-teal-700 flex items-center gap-2 transition-colors cursor-pointer text-left border-t border-slate-100"
                 >
-                  <Plus size={13} className="text-indigo-500 shrink-0" />
+                  <Plus size={13} className="text-teal-500 shrink-0" />
                   New Item
                 </button>
               )}
@@ -3711,7 +3711,7 @@ const NewListings = () => {
               {/* Top: Status Text (Centered) */}
               <div className="w-full text-center px-1 truncate">
                 {isSold ? (
-                  <span className="text-[11px] font-extrabold text-purple-700 leading-none">Sold</span>
+                  <span className="text-[11px] font-extrabold text-teal-700 leading-none">Sold</span>
                 ) : isListed ? (
                   <span className="text-[11px] font-extrabold text-emerald-600 leading-none">Listed</span>
                 ) : isDelisted ? (
@@ -3736,13 +3736,13 @@ const NewListings = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center justify-center gap-1 text-[11px] font-bold text-indigo-600 hover:text-indigo-800 transition-colors group-hover/card:underline"
+                    className="inline-flex items-center justify-center gap-1 text-[11px] font-bold text-teal-600 hover:text-teal-800 transition-colors group-hover/card:underline"
                   >
                     <span>Open</span>
                     <ExternalLink size={10} className="stroke-[2.2]" />
                   </a>
                 ) : isSold ? (
-                  <span className="text-[10px] font-bold text-purple-700">Sold Out</span>
+                  <span className="text-[10px] font-bold text-teal-700">Sold Out</span>
                 ) : isDraft ? (
                   <button
                     type="button"
@@ -3839,17 +3839,17 @@ const NewListings = () => {
                 console.error('Drop error:', err);
               }
             }}
-            className={`relative border-2 border-dashed border-indigo-200 hover:border-indigo-400 rounded-2xl p-2 bg-indigo-50/20 hover:bg-indigo-50/50 transition-all cursor-pointer group flex flex-col items-center justify-center text-center w-[144px] h-[98px] select-none shrink-0 ${
+            className={`relative border-2 border-dashed border-teal-200 hover:border-teal-400 rounded-2xl p-2 bg-teal-50/20 hover:bg-teal-50/50 transition-all cursor-pointer group flex flex-col items-center justify-center text-center w-[144px] h-[98px] select-none shrink-0 ${
               isDropTarget
                 ? isHovered
-                  ? 'scale-105 ring-2 ring-indigo-500 rounded-2xl bg-indigo-100/80 shadow-md'
-                  : 'ring-2 ring-dashed ring-indigo-400 rounded-2xl bg-indigo-50/60 animate-pulse'
+                  ? 'scale-105 ring-2 ring-teal-500 rounded-2xl bg-teal-100/80 shadow-md'
+                  : 'ring-2 ring-dashed ring-teal-400 rounded-2xl bg-teal-50/60 animate-pulse'
                 : 'hover:scale-[1.02]'
             }`}
             title={isDropTarget ? "Drop here to merge channel into this item!" : `Click to list on ${getChannelDisplayName(platformName)}`}
           >
-            <Plus size={18} className="stroke-[2.5] text-indigo-600 group-hover:scale-110 transition-transform mb-1 shrink-0" />
-            <span className="text-[11px] font-bold text-indigo-700 leading-tight select-none">
+            <Plus size={18} className="stroke-[2.5] text-teal-600 group-hover:scale-110 transition-transform mb-1 shrink-0" />
+            <span className="text-[11px] font-bold text-teal-700 leading-tight select-none">
               {isDropTarget ? (isHovered ? 'Drop Here' : 'Drop to Merge') : (
                 <>
                   List on<br />
@@ -3894,7 +3894,7 @@ const NewListings = () => {
           title={`${getChannelDisplayName(platformName)} options`}
         >
           {/* Circular Platform Logo */}
-          <div className="relative w-8 h-8 rounded-full border border-slate-200 bg-white group-hover:border-indigo-300 flex items-center justify-center shadow-xs shrink-0 transition-all">
+          <div className="relative w-8 h-8 rounded-full border border-slate-200 bg-white group-hover:border-teal-300 flex items-center justify-center shadow-xs shrink-0 transition-all">
             <PlatformLogo src={logoSrc} alt={platformName} className="w-5 h-5" />
             {isListed && (
               <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
@@ -3907,7 +3907,7 @@ const NewListings = () => {
           {/* Real Status Text below circle logo */}
           <div className="mt-1 flex items-center gap-0.5">
             {isSold ? (
-              <span className="text-[10px] font-black text-purple-600 flex items-center gap-0.5">
+              <span className="text-[10px] font-black text-teal-600 flex items-center gap-0.5">
                 Sold <ChevronDown size={10} className={`transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
               </span>
             ) : isListed ? (
@@ -4012,7 +4012,7 @@ const NewListings = () => {
             onClick={() => handleTabChange('local')}
             className={`flex-1 md:flex-none px-3.5 sm:px-5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer whitespace-nowrap text-center ${
               activeTab === 'local'
-                ? 'bg-white text-indigo-600 shadow-sm'
+                ? 'bg-white text-teal-600 shadow-sm'
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -4022,7 +4022,7 @@ const NewListings = () => {
             onClick={() => handleTabChange('channel')}
             className={`flex-1 md:flex-none px-3.5 sm:px-5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer whitespace-nowrap text-center ${
               activeTab === 'channel'
-                ? 'bg-white text-indigo-600 shadow-sm'
+                ? 'bg-white text-teal-600 shadow-sm'
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -4032,7 +4032,7 @@ const NewListings = () => {
             onClick={() => handleTabChange('sold')}
             className={`flex-1 md:flex-none px-3.5 sm:px-5 py-2 rounded-xl text-xs font-black transition-all cursor-pointer whitespace-nowrap text-center ${
               activeTab === 'sold'
-                ? 'bg-white text-indigo-600 shadow-sm'
+                ? 'bg-white text-teal-600 shadow-sm'
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -4052,7 +4052,7 @@ const NewListings = () => {
                     onClick={() => handleChannelChange(ch)}
                     className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-[11px] font-black transition-all cursor-pointer whitespace-nowrap ${
                       selectedChannel === ch
-                        ? 'bg-white text-indigo-600 shadow-xs'
+                        ? 'bg-white text-teal-600 shadow-xs'
                         : 'text-slate-500 hover:text-slate-800'
                     }`}
                   >
@@ -4080,7 +4080,7 @@ const NewListings = () => {
             className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 border border-slate-200/80 rounded-xl text-xs font-black shadow-2xs transition-all cursor-pointer active:scale-[0.98]"
             title="Export your full inventory as a PDF or Excel file"
           >
-            <Download size={14} className="text-indigo-600" />
+            <Download size={14} className="text-teal-600" />
             <span>Export Inventory</span>
           </button>
 
@@ -4088,7 +4088,7 @@ const NewListings = () => {
               firing directly, so the seller always picks which one they mean. */}
           <button
             onClick={openFullSyncPopup}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white rounded-xl text-xs font-black shadow-sm hover:shadow transition-all cursor-pointer active:scale-[0.98] disabled:opacity-50"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-teal-600 to-teal-600 hover:from-teal-700 hover:to-teal-700 text-white rounded-xl text-xs font-black shadow-sm hover:shadow transition-all cursor-pointer active:scale-[0.98] disabled:opacity-50"
             title="Sync marketplaces or merge similar listings together"
           >
             <RefreshCw size={14} />
@@ -4109,7 +4109,7 @@ const NewListings = () => {
                 value={soldSearchTerm}
                 onChange={(e) => setSoldSearchTerm(e.target.value)}
                 placeholder="Search sold items by title, SKU, buyer username, or Order ID..."
-                className="w-full pl-11 pr-10 py-2.5 bg-slate-50/80 border border-slate-200 focus:bg-white rounded-2xl text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-purple-500/10 focus:border-purple-500 transition-all placeholder:text-slate-400 shadow-2xs"
+                className="w-full pl-11 pr-10 py-2.5 bg-slate-50/80 border border-slate-200 focus:bg-white rounded-2xl text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all placeholder:text-slate-400 shadow-2xs"
               />
               {soldSearchTerm && (
                 <button
@@ -4129,7 +4129,7 @@ const NewListings = () => {
                 <select
                   value={soldPlatformFilter}
                   onChange={(e) => setSoldPlatformFilter(e.target.value)}
-                  className="pl-3.5 pr-8 py-2 bg-slate-50 border border-slate-200 hover:border-indigo-300 rounded-xl text-xs font-extrabold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all cursor-pointer appearance-none shadow-2xs"
+                  className="pl-3.5 pr-8 py-2 bg-slate-50 border border-slate-200 hover:border-teal-300 rounded-xl text-xs font-extrabold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all cursor-pointer appearance-none shadow-2xs"
                 >
                   <option value="all">All Marketplaces ({soldOrders.length})</option>
                   <option value="ebay">eBay ({soldOrders.filter(o => (o.platform || 'ebay') === 'ebay').length})</option>
@@ -4148,7 +4148,7 @@ const NewListings = () => {
                 <select
                   value={soldSortOption}
                   onChange={(e) => setSoldSortOption(e.target.value)}
-                  className="pl-3.5 pr-8 py-2 bg-slate-50 border border-slate-200 hover:border-indigo-300 rounded-xl text-xs font-extrabold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all cursor-pointer appearance-none shadow-2xs"
+                  className="pl-3.5 pr-8 py-2 bg-slate-50 border border-slate-200 hover:border-teal-300 rounded-xl text-xs font-extrabold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all cursor-pointer appearance-none shadow-2xs"
                 >
                   <option value="newest">Sold Date (Newest)</option>
                   <option value="oldest">Sold Date (Oldest)</option>
@@ -4166,7 +4166,7 @@ const NewListings = () => {
                     setSoldSearchTerm('');
                     setSoldPlatformFilter('all');
                   }}
-                  className="text-xs font-extrabold text-indigo-600 hover:text-indigo-700 hover:underline px-1.5 transition-all cursor-pointer"
+                  className="text-xs font-extrabold text-teal-600 hover:text-teal-700 hover:underline px-1.5 transition-all cursor-pointer"
                 >
                   Clear
                 </button>
@@ -4186,9 +4186,9 @@ const NewListings = () => {
               onClick={handleManualSoldSync}
               disabled={soldSyncing}
               title="Sync sales across all marketplaces"
-              className="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 hover:text-indigo-700 border border-indigo-200/80 rounded-xl text-xs font-black transition-all cursor-pointer disabled:opacity-50 active:scale-95 shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1 bg-teal-50 hover:bg-teal-100 text-teal-600 hover:text-teal-700 border border-teal-200/80 rounded-xl text-xs font-black transition-all cursor-pointer disabled:opacity-50 active:scale-95 shadow-2xs"
             >
-              <RefreshCw size={12} className={soldSyncing ? "animate-spin text-indigo-600" : "text-indigo-600"} />
+              <RefreshCw size={12} className={soldSyncing ? "animate-spin text-teal-600" : "text-teal-600"} />
               <span>{soldSyncing ? 'Syncing...' : 'Sync Now'}</span>
             </button>
           </div>
@@ -4217,18 +4217,18 @@ const NewListings = () => {
                     onClick={() => setStatusFilter(tab.key)}
                     className={`flex items-center gap-1.5 pb-3 pt-1 text-xs transition-all cursor-pointer whitespace-nowrap relative ${
                       isActive
-                        ? 'text-indigo-600 font-extrabold'
+                        ? 'text-teal-600 font-extrabold'
                         : 'text-slate-500 hover:text-slate-800 font-bold'
                     }`}
                   >
                     <span>{tab.label}</span>
-                    <span className={`text-[11px] font-bold ${isActive ? 'text-indigo-600 font-extrabold' : 'text-slate-400'}`}>
+                    <span className={`text-[11px] font-bold ${isActive ? 'text-teal-600 font-extrabold' : 'text-slate-400'}`}>
                       {tab.count.toLocaleString()}
                     </span>
                     {isActive && (
                       <motion.div
                         layoutId="activeListingTabIndicator"
-                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-600 rounded-full"
+                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-teal-600 rounded-full"
                         transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                       />
                     )}
@@ -4247,7 +4247,7 @@ const NewListings = () => {
                     setSortOption(e.target.value);
                     try { localStorage.setItem('elister_master_sort_option', e.target.value); } catch {}
                   }}
-                  className="w-full sm:w-auto pl-3.5 pr-8 py-2 bg-slate-50 border border-slate-200 hover:border-indigo-300 rounded-xl text-xs font-extrabold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all cursor-pointer appearance-none shadow-2xs"
+                  className="w-full sm:w-auto pl-3.5 pr-8 py-2 bg-slate-50 border border-slate-200 hover:border-teal-300 rounded-xl text-xs font-extrabold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all cursor-pointer appearance-none shadow-2xs"
                   title="Sort Listings"
                 >
                   <option value="crosslisted-desc">Most Cross-Listed (5 → 1)</option>
@@ -4271,7 +4271,7 @@ const NewListings = () => {
                 type="button"
                 onClick={handleToggleSortDirection}
                 title="Invert / Toggle Sort Order"
-                className="p-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 text-slate-600 hover:text-indigo-600 transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0"
+                className="p-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-300 hover:bg-teal-50/50 text-slate-600 hover:text-teal-600 transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0"
               >
                 <ArrowUpDown size={14} />
               </button>
@@ -4284,14 +4284,14 @@ const NewListings = () => {
                   setTempSortOption(sortOption);
                   setFilterModalOpen(true);
                 }}
-                className={`flex items-center gap-1.5 px-3 py-2 bg-white border rounded-xl text-xs font-extrabold text-slate-700 hover:border-indigo-300 transition-all cursor-pointer shadow-2xs shrink-0 ${
-                  (filterListedOn.length > 0 || filterNoListedOn.length > 0 || sortOption !== 'crosslisted-desc') ? 'border-indigo-500 ring-2 ring-indigo-500/10 text-indigo-600' : 'border-slate-200'
+                className={`flex items-center gap-1.5 px-3 py-2 bg-white border rounded-xl text-xs font-extrabold text-slate-700 hover:border-teal-300 transition-all cursor-pointer shadow-2xs shrink-0 ${
+                  (filterListedOn.length > 0 || filterNoListedOn.length > 0 || sortOption !== 'crosslisted-desc') ? 'border-teal-500 ring-2 ring-teal-500/10 text-teal-600' : 'border-slate-200'
                 }`}
               >
                 <SlidersHorizontal size={13} className="text-slate-400" />
                 <span>Filters</span>
                 {(filterListedOn.length > 0 || filterNoListedOn.length > 0 || sortOption !== 'crosslisted-desc') && (
-                  <span className="ml-0.5 px-1.5 py-0.2 text-[9px] font-black bg-indigo-600 text-white rounded-full leading-none">
+                  <span className="ml-0.5 px-1.5 py-0.2 text-[9px] font-black bg-teal-600 text-white rounded-full leading-none">
                     {(filterListedOn.length > 0 ? 1 : 0) + (filterNoListedOn.length > 0 ? 1 : 0) + (sortOption !== 'crosslisted-desc' ? 1 : 0)}
                   </span>
                 )}
@@ -4301,7 +4301,7 @@ const NewListings = () => {
               {hasActiveLocalFilters && (
                 <button
                   onClick={handleClearFilters}
-                  className="text-xs font-extrabold text-indigo-600 hover:text-indigo-700 hover:underline px-1.5 transition-all cursor-pointer shrink-0"
+                  className="text-xs font-extrabold text-teal-600 hover:text-teal-700 hover:underline px-1.5 transition-all cursor-pointer shrink-0"
                 >
                   Clear
                 </button>
@@ -4317,7 +4317,7 @@ const NewListings = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search listings by title, SKU, or brand..."
-              className="w-full pl-11 pr-10 py-2.5 bg-slate-50/80 border border-slate-150 focus:bg-white rounded-2xl text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all placeholder:text-slate-400 shadow-2xs"
+              className="w-full pl-11 pr-10 py-2.5 bg-slate-50/80 border border-slate-150 focus:bg-white rounded-2xl text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all placeholder:text-slate-400 shadow-2xs"
             />
             {searchTerm && (
               <button
@@ -4341,9 +4341,9 @@ const NewListings = () => {
               type="button"
               onClick={openFullSyncPopup}
               title="Sync all connected marketplaces & reconcile Master Listings"
-              className="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 hover:text-indigo-700 border border-indigo-200/80 rounded-xl text-xs font-black transition-all cursor-pointer disabled:opacity-50 active:scale-95 shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1 bg-teal-50 hover:bg-teal-100 text-teal-600 hover:text-teal-700 border border-teal-200/80 rounded-xl text-xs font-black transition-all cursor-pointer disabled:opacity-50 active:scale-95 shadow-2xs"
             >
-              <RefreshCw size={12} className="text-indigo-600" />
+              <RefreshCw size={12} className="text-teal-600" />
               <span>Sync Now</span>
             </button>
           </div>
@@ -4374,18 +4374,18 @@ const NewListings = () => {
                     onClick={() => setChannelStatusFilter(tab.key)}
                     className={`flex items-center gap-1.5 pb-3 pt-1 text-xs transition-all cursor-pointer whitespace-nowrap relative ${
                       isActive
-                        ? 'text-indigo-600 font-extrabold'
+                        ? 'text-teal-600 font-extrabold'
                         : 'text-slate-500 hover:text-slate-800 font-bold'
                     }`}
                   >
                     <span>{tab.label}</span>
-                    <span className={`text-[11px] font-bold ${isActive ? 'text-indigo-600 font-extrabold' : 'text-slate-400'}`}>
+                    <span className={`text-[11px] font-bold ${isActive ? 'text-teal-600 font-extrabold' : 'text-slate-400'}`}>
                       {tab.count.toLocaleString()}
                     </span>
                     {isActive && (
                       <motion.div
                         layoutId="activeChannelListingTabIndicator"
-                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-600 rounded-full"
+                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-teal-600 rounded-full"
                         transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                       />
                     )}
@@ -4404,7 +4404,7 @@ const NewListings = () => {
                     setChannelSortOption(e.target.value);
                     localStorage.setItem('elister_channel_sort_option', e.target.value);
                   }}
-                  className="w-full sm:w-auto pl-3.5 pr-8 py-2 bg-slate-50 border border-slate-200 hover:border-indigo-300 rounded-xl text-xs font-extrabold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all cursor-pointer appearance-none shadow-2xs"
+                  className="w-full sm:w-auto pl-3.5 pr-8 py-2 bg-slate-50 border border-slate-200 hover:border-teal-300 rounded-xl text-xs font-extrabold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all cursor-pointer appearance-none shadow-2xs"
                   title="Sort Channel Inventory"
                 >
                   <option value="newest">Last Updated (Newest)</option>
@@ -4424,7 +4424,7 @@ const NewListings = () => {
                 type="button"
                 onClick={handleToggleChannelSortDirection}
                 title="Invert / Toggle Sort Order"
-                className="p-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 text-slate-600 hover:text-indigo-600 transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0"
+                className="p-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-300 hover:bg-teal-50/50 text-slate-600 hover:text-teal-600 transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0"
               >
                 <ArrowUpDown size={14} />
               </button>
@@ -4433,7 +4433,7 @@ const NewListings = () => {
               {hasActiveChannelFilters && (
                 <button
                   onClick={handleClearFilters}
-                  className="text-xs font-extrabold text-indigo-600 hover:text-indigo-700 hover:underline px-1.5 transition-all cursor-pointer shrink-0"
+                  className="text-xs font-extrabold text-teal-600 hover:text-teal-700 hover:underline px-1.5 transition-all cursor-pointer shrink-0"
                 >
                   Clear
                 </button>
@@ -4449,7 +4449,7 @@ const NewListings = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder={`Search ${getChannelDisplayName(selectedChannel)} products by title, SKU, or ID...`}
-              className="w-full pl-11 pr-10 py-2.5 bg-slate-50/80 border border-slate-150 focus:bg-white rounded-2xl text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all placeholder:text-slate-400 shadow-2xs"
+              className="w-full pl-11 pr-10 py-2.5 bg-slate-50/80 border border-slate-150 focus:bg-white rounded-2xl text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all placeholder:text-slate-400 shadow-2xs"
             />
             {searchTerm && (
               <button
@@ -4474,9 +4474,9 @@ const NewListings = () => {
               onClick={handleSyncInventory}
               disabled={syncing || !isChannelConnected()}
               title={`Sync ${getChannelDisplayName(selectedChannel)} inventory`}
-              className="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 hover:text-indigo-700 border border-indigo-200/80 rounded-xl text-xs font-black transition-all cursor-pointer disabled:opacity-50 active:scale-95 shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1 bg-teal-50 hover:bg-teal-100 text-teal-600 hover:text-teal-700 border border-teal-200/80 rounded-xl text-xs font-black transition-all cursor-pointer disabled:opacity-50 active:scale-95 shadow-2xs"
             >
-              <RefreshCw size={12} className={syncing ? "animate-spin text-indigo-600" : "text-indigo-600"} />
+              <RefreshCw size={12} className={syncing ? "animate-spin text-teal-600" : "text-teal-600"} />
               <span>{syncing ? 'Syncing...' : 'Sync Now'}</span>
             </button>
           </div>
@@ -4505,7 +4505,7 @@ const NewListings = () => {
                   <button
                     type="button"
                     onClick={openFullSyncPopup}
-                    className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white rounded-xl text-xs font-black shadow-sm hover:shadow transition-all cursor-pointer disabled:opacity-50"
+                    className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-teal-600 to-teal-600 hover:from-teal-700 hover:to-teal-700 text-white rounded-xl text-xs font-black shadow-sm hover:shadow transition-all cursor-pointer disabled:opacity-50"
                   >
                     <RefreshCw size={14} />
                     <span>Sync Now</span>
@@ -4524,14 +4524,14 @@ const NewListings = () => {
                   const isCardSelected = selectedListingIds.includes(item._id);
                   const realUpdatedTime = item.updatedAt || item.updated_at || item.createdAt || item.created_at || item.lastUpdated;
                   return (
-                    <div key={item._id} className={`p-4 space-y-3.5 transition-colors ${isCardSelected ? 'bg-indigo-50/40' : ''}`}>
+                    <div key={item._id} className={`p-4 space-y-3.5 transition-colors ${isCardSelected ? 'bg-teal-50/40' : ''}`}>
                       <div className="flex items-start gap-3">
                         <input 
                           type="checkbox" 
                           checked={isCardSelected}
                           onChange={(e) => handleToggleSelectItem(item._id, e)}
                           onClick={(e) => e.stopPropagation()} 
-                          className="w-4 h-4 mt-1.5 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500 cursor-pointer shrink-0" 
+                          className="w-4 h-4 mt-1.5 text-teal-600 border-slate-300 rounded focus:ring-teal-500 cursor-pointer shrink-0" 
                         />
                         <div 
                           className="w-14 h-18 bg-slate-50 rounded-xl overflow-hidden shrink-0 shadow-inner flex items-center justify-center border border-slate-100 relative"
@@ -4611,7 +4611,7 @@ const NewListings = () => {
                           <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">
                             Marketplace Channels
                           </span>
-                          <span className="text-[10px] font-semibold text-indigo-600">
+                          <span className="text-[10px] font-semibold text-teal-600">
                             Swipe horizontally →
                           </span>
                         </div>
@@ -4641,7 +4641,7 @@ const NewListings = () => {
                           checked={isAllSelected}
                           onChange={handleToggleSelectAll}
                           title={isAllSelected ? "Deselect all on this page" : "Select all on this page"}
-                          className="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500 cursor-pointer" 
+                          className="w-4 h-4 text-teal-600 border-slate-300 rounded focus:ring-teal-500 cursor-pointer" 
                         />
                       </th>
                       <th className="px-4 py-3.5 text-xs font-black text-slate-500 tracking-wider w-auto min-w-[280px]">Item</th>
@@ -4689,7 +4689,7 @@ const NewListings = () => {
                       const realUpdatedTime = item.updatedAt || item.updated_at || item.createdAt || item.created_at || item.lastUpdated;
                       const isRowSelected = selectedListingIds.includes(item._id);
                       return (
-                        <tr key={item._id} className={`transition-colors ${isRowSelected ? 'bg-indigo-50/60 hover:bg-indigo-50/80' : 'hover:bg-slate-50/70'}`}>
+                        <tr key={item._id} className={`transition-colors ${isRowSelected ? 'bg-teal-50/60 hover:bg-teal-50/80' : 'hover:bg-slate-50/70'}`}>
 
                           {/* Checkbox */}
                           <td className="px-3 py-3 text-center align-middle w-12">
@@ -4698,7 +4698,7 @@ const NewListings = () => {
                               checked={isRowSelected}
                               onChange={(e) => handleToggleSelectItem(item._id, e)}
                               onClick={(e) => e.stopPropagation()}
-                              className="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500 cursor-pointer" 
+                              className="w-4 h-4 text-teal-600 border-slate-300 rounded focus:ring-teal-500 cursor-pointer" 
                             />
                           </td>
 
@@ -4784,7 +4784,7 @@ const NewListings = () => {
                                           value={tempSkuValue}
                                           onChange={(e) => setTempSkuValue(e.target.value)}
                                           placeholder="SKU"
-                                          className="text-xs font-mono font-bold bg-white border border-indigo-400 rounded px-1.5 py-0.5 w-20 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                                          className="text-xs font-mono font-bold bg-white border border-teal-400 rounded px-1.5 py-0.5 w-20 focus:outline-none focus:ring-1 focus:ring-teal-500"
                                           autoFocus
                                           onKeyDown={(e) => {
                                             if (e.key === 'Enter') handleQuickUpdateSku(item._id, tempSkuValue);
@@ -4795,7 +4795,7 @@ const NewListings = () => {
                                           type="button"
                                           disabled={savingSku}
                                           onClick={() => handleQuickUpdateSku(item._id, tempSkuValue)}
-                                          className="px-1.5 py-0.5 bg-indigo-600 text-white text-[10px] font-bold rounded cursor-pointer shrink-0"
+                                          className="px-1.5 py-0.5 bg-teal-600 text-white text-[10px] font-bold rounded cursor-pointer shrink-0"
                                         >
                                           {savingSku ? '...' : 'Save'}
                                         </button>
@@ -4841,7 +4841,7 @@ const NewListings = () => {
                                             return '-';
                                           })()}
                                         </span>
-                                        <Edit size={10} className="text-slate-400 opacity-0 group-hover/sku:opacity-100 hover:text-indigo-600 transition-opacity" />
+                                        <Edit size={10} className="text-slate-400 opacity-0 group-hover/sku:opacity-100 hover:text-teal-600 transition-opacity" />
                                       </div>
                                     )}
                                   </div>
@@ -4854,8 +4854,8 @@ const NewListings = () => {
                                   {item.status === 'sold' && (
                                     <>
                                       <span className="text-slate-300">•</span>
-                                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black bg-purple-100 text-purple-700 border border-purple-200">
-                                        <span className="w-1.5 h-1.5 rounded-full bg-purple-600 mr-1.5"></span>
+                                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black bg-teal-100 text-teal-700 border border-teal-200">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-teal-600 mr-1.5"></span>
                                         Sold Out {(item.soldPlatform || item.soldOn || item.platform) ? `(${getChannelDisplayName(item.soldPlatform || item.soldOn || item.platform)})` : ''}
                                       </span>
                                     </>
@@ -4906,7 +4906,7 @@ const NewListings = () => {
             <LoadingState label="Loading sold items and auto-delist logs..." />
           ) : paginatedSoldOrders.length === 0 ? (
             <EmptyState
-              icon={<Flame size={24} className="text-purple-500" />}
+              icon={<Flame size={24} className="text-teal-500" />}
               title={soldSearchTerm || soldPlatformFilter !== 'all' ? "No sold items match your filters" : "No sold items recorded yet"}
               description={
                 soldSearchTerm || soldPlatformFilter !== 'all'
@@ -5176,14 +5176,14 @@ const NewListings = () => {
                 const liveUrl = getListingUrl(channelItem, selectedChannel, details.liveId);
 
                 return (
-                  <div key={itemKey} className={`p-4 space-y-3 transition-colors ${isCardSelected ? 'bg-indigo-50/40' : ''}`}>
+                  <div key={itemKey} className={`p-4 space-y-3 transition-colors ${isCardSelected ? 'bg-teal-50/40' : ''}`}>
                     <div className="flex items-start gap-3">
                       <input 
                         type="checkbox" 
                         checked={isCardSelected}
                         onChange={(e) => handleToggleSelectItem(itemKey, e)}
                         onClick={(e) => e.stopPropagation()} 
-                        className="w-4 h-4 mt-1.5 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500 cursor-pointer shrink-0" 
+                        className="w-4 h-4 mt-1.5 text-teal-600 border-slate-300 rounded focus:ring-teal-500 cursor-pointer shrink-0" 
                       />
                       <div 
                         className="flex items-start gap-3 flex-1 min-w-0 cursor-pointer group select-none"
@@ -5198,7 +5198,7 @@ const NewListings = () => {
                           )}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="font-extrabold text-slate-800 text-xs leading-relaxed line-clamp-2 group-hover:text-indigo-600 transition-colors">
+                          <p className="font-extrabold text-slate-800 text-xs leading-relaxed line-clamp-2 group-hover:text-teal-600 transition-colors">
                             {details.title}
                           </p>
                           {details.brand && (
@@ -5222,7 +5222,7 @@ const NewListings = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 text-[11px] font-bold flex items-center gap-1 transition-colors"
+                            className="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-600 hover:bg-teal-100 text-[11px] font-bold flex items-center gap-1 transition-colors"
                           >
                             <span>Open</span>
                             <ExternalLink size={10} />
@@ -5254,7 +5254,7 @@ const NewListings = () => {
                         checked={isAllSelected}
                         onChange={handleToggleSelectAll}
                         title={isAllSelected ? "Deselect all on this page" : "Select all on this page"}
-                        className="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500 cursor-pointer" 
+                        className="w-4 h-4 text-teal-600 border-slate-300 rounded focus:ring-teal-500 cursor-pointer" 
                       />
                     </th>
                     <th className="px-4 py-3.5 text-[10px] font-black text-slate-400 uppercase tracking-wider min-w-[260px]">Product</th>
@@ -5289,7 +5289,7 @@ const NewListings = () => {
                     const channelItem = buildChannelDropdownItem(product, details, selectedChannel);
 
                     return (
-                      <tr key={itemKey} className={`transition-colors ${isRowSelected ? 'bg-indigo-50/60 hover:bg-indigo-50/80' : 'hover:bg-slate-50/60'}`}>
+                      <tr key={itemKey} className={`transition-colors ${isRowSelected ? 'bg-teal-50/60 hover:bg-teal-50/80' : 'hover:bg-slate-50/60'}`}>
 
                         {/* Checkbox */}
                         <td className="px-6 py-4 text-center">
@@ -5298,7 +5298,7 @@ const NewListings = () => {
                             checked={isRowSelected}
                             onChange={(e) => handleToggleSelectItem(itemKey, e)}
                             onClick={(e) => e.stopPropagation()}
-                            className="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500 cursor-pointer" 
+                            className="w-4 h-4 text-teal-600 border-slate-300 rounded focus:ring-teal-500 cursor-pointer" 
                           />
                         </td>
 
@@ -5309,7 +5309,7 @@ const NewListings = () => {
                           title={`Click to preview ${getChannelDisplayName(selectedChannel)} product`}
                         >
                           <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 bg-slate-50 rounded-xl overflow-hidden shrink-0 shadow-inner flex items-center justify-center border border-slate-100 group-hover:ring-2 group-hover:ring-indigo-500/20 group-hover:scale-105 transition-all">
+                            <div className="w-12 h-12 bg-slate-50 rounded-xl overflow-hidden shrink-0 shadow-inner flex items-center justify-center border border-slate-100 group-hover:ring-2 group-hover:ring-teal-500/20 group-hover:scale-105 transition-all">
                               {details.thumbnail ? (
                                 <img src={details.thumbnail} className="w-full h-full object-cover" alt="" />
                               ) : (
@@ -5317,7 +5317,7 @@ const NewListings = () => {
                               )}
                             </div>
                             <div>
-                              <span className="font-extrabold text-slate-800 text-xs line-clamp-1 leading-relaxed group-hover:text-indigo-600 transition-colors">
+                              <span className="font-extrabold text-slate-800 text-xs line-clamp-1 leading-relaxed group-hover:text-teal-600 transition-colors">
                                 {details.title}
                               </span>
                               {details.brand && (
@@ -5418,7 +5418,7 @@ const NewListings = () => {
                     }}
                     className={`w-8 h-8 flex items-center justify-center rounded-xl font-extrabold text-xs transition-all cursor-pointer ${
                       isCurrent
-                        ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/20'
+                        ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/20'
                         : 'text-slate-500 hover:bg-slate-100 font-bold'
                     }`}
                   >
@@ -5455,7 +5455,7 @@ const NewListings = () => {
                     handleItemsPerPageChange(val);
                   }
                 }}
-                className="appearance-none pr-8 pl-3.5 py-1.5 bg-white border border-border hover:border-indigo-200 rounded-xl text-xs font-bold text-slate-700 outline-none cursor-pointer"
+                className="appearance-none pr-8 pl-3.5 py-1.5 bg-white border border-border hover:border-teal-200 rounded-xl text-xs font-bold text-slate-700 outline-none cursor-pointer"
               >
                 <option value={5}>5 / page</option>
                 <option value={10}>10 / page</option>
@@ -5477,7 +5477,7 @@ const NewListings = () => {
             {/* Modal Header */}
             <div className="px-6 py-5 border-b border-border flex justify-between items-center bg-white shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100">
+                <div className="p-2 rounded-xl bg-teal-50 text-teal-600 border border-teal-100">
                   <SlidersHorizontal size={16} />
                 </div>
                 <h2 className="text-base font-extrabold text-slate-900">Filter Inventory</h2>
@@ -5515,7 +5515,7 @@ const NewListings = () => {
                       onClick={() => setTempSortOption(option.value)}
                       className={`px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition-all cursor-pointer text-center ${
                         tempSortOption === option.value
-                          ? 'border-indigo-500 bg-indigo-50/40 text-indigo-600 font-extrabold ring-2 ring-indigo-500/10'
+                          ? 'border-teal-500 bg-teal-50/40 text-teal-600 font-extrabold ring-2 ring-teal-500/10'
                           : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
                       }`}
                     >
@@ -5744,7 +5744,7 @@ const NewListings = () => {
           <div className="bg-slate-900/95 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700/80 flex items-center justify-between gap-3">
             {/* Selection info */}
             <div className="flex items-center gap-2.5 shrink-0">
-              <span className="flex items-center justify-center min-w-[24px] h-6 px-1.5 rounded-full bg-indigo-600 text-white text-xs font-black">
+              <span className="flex items-center justify-center min-w-[24px] h-6 px-1.5 rounded-full bg-teal-600 text-white text-xs font-black">
                 {selectedListingIds.length}
               </span>
               <span className="text-xs font-bold text-slate-200">
@@ -5823,7 +5823,7 @@ const NewListings = () => {
                 type="button"
                 disabled={exporting}
                 onClick={handleExportPdf}
-                className="flex flex-col items-center justify-center gap-2 py-5 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-all cursor-pointer disabled:opacity-50"
+                className="flex flex-col items-center justify-center gap-2 py-5 rounded-2xl border-2 border-slate-200 hover:border-teal-400 hover:bg-teal-50 transition-all cursor-pointer disabled:opacity-50"
               >
                 <FileText size={22} className="text-rose-500" />
                 <span className="text-xs font-black text-slate-800">Export as PDF</span>
@@ -5832,13 +5832,13 @@ const NewListings = () => {
                 type="button"
                 disabled={exporting}
                 onClick={handleExportExcel}
-                className="flex flex-col items-center justify-center gap-2 py-5 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-all cursor-pointer disabled:opacity-50"
+                className="flex flex-col items-center justify-center gap-2 py-5 rounded-2xl border-2 border-slate-200 hover:border-teal-400 hover:bg-teal-50 transition-all cursor-pointer disabled:opacity-50"
               >
                 <Boxes size={22} className="text-emerald-600" />
                 <span className="text-xs font-black text-slate-800">Export as Excel</span>
               </button>
             </div>
-            {exporting && <p className="text-[10px] font-bold text-indigo-600 text-center">Preparing your file...</p>}
+            {exporting && <p className="text-[10px] font-bold text-teal-600 text-center">Preparing your file...</p>}
           </div>
         </div>
       )}
@@ -5899,7 +5899,7 @@ const NewListings = () => {
               type="button"
               disabled={linkExistingSubmitting}
               onClick={handleLinkExistingSubmit}
-              className="w-full py-3 px-4 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs font-black rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-60"
+              className="w-full py-3 px-4 bg-gradient-to-r from-teal-600 to-teal-600 hover:from-teal-700 hover:to-teal-700 text-white text-xs font-black rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-60"
             >
               {linkExistingSubmitting ? 'Linking...' : 'Link Listing'}
             </button>
@@ -6019,7 +6019,7 @@ const NewListings = () => {
                               key={i}
                               onClick={() => setActiveImage(img)}
                               className={`w-14 h-14 rounded-lg overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
-                                (activeImage || previewListing.images[0]) === img ? 'border-indigo-600 shadow-md shadow-indigo-100' : 'border-slate-200'
+                                (activeImage || previewListing.images[0]) === img ? 'border-teal-600 shadow-md shadow-teal-100' : 'border-slate-200'
                               }`}
                             >
                               <img src={getImageSrc(img)} className="w-full h-full object-cover" alt="" />
@@ -6063,7 +6063,7 @@ const NewListings = () => {
                 {/* Right Column - Platform Details, Specifics, Pricing & HTML Description */}
                 <div className="md:col-span-7 space-y-5 font-sans">
                   {/* Platform banner */}
-                  <div className="flex items-center justify-between p-3 bg-indigo-50/50 border border-indigo-100 rounded-xl">
+                  <div className="flex items-center justify-between p-3 bg-teal-50/50 border border-teal-100 rounded-xl">
                     <div className="flex items-center gap-2">
                       <img 
                         src={`/${activePlat}.png`} 
@@ -6079,7 +6079,7 @@ const NewListings = () => {
                         href={displayUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[11px] font-extrabold text-indigo-600 hover:text-indigo-800 underline flex items-center gap-1"
+                        className="text-[11px] font-extrabold text-teal-600 hover:text-teal-800 underline flex items-center gap-1"
                       >
                         View Live Listing
                       </a>
@@ -6130,7 +6130,7 @@ const NewListings = () => {
                               setEditingSkuId(previewListing._id);
                               setTempSkuValue(displaySku === '-' ? '' : displaySku);
                             }}
-                            className="text-[10px] text-indigo-600 hover:text-indigo-800 font-bold hover:underline cursor-pointer flex items-center gap-0.5"
+                            className="text-[10px] text-teal-600 hover:text-teal-800 font-bold hover:underline cursor-pointer flex items-center gap-0.5"
                           >
                             <Edit size={10} />
                             <span>Edit</span>
@@ -6144,7 +6144,7 @@ const NewListings = () => {
                             value={tempSkuValue}
                             onChange={(e) => setTempSkuValue(e.target.value)}
                             placeholder="Enter SKU..."
-                            className="text-xs font-mono font-bold bg-white border border-indigo-400 rounded-lg px-2 py-1 w-full focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="text-xs font-mono font-bold bg-white border border-teal-400 rounded-lg px-2 py-1 w-full focus:outline-none focus:ring-2 focus:ring-teal-500"
                             autoFocus
                             onKeyDown={(e) => {
                               if (e.key === 'Enter') {
@@ -6158,7 +6158,7 @@ const NewListings = () => {
                             type="button"
                             disabled={savingSku}
                             onClick={() => handleQuickUpdateSku(previewListing._id, tempSkuValue)}
-                            className="px-2 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold rounded-lg cursor-pointer shrink-0"
+                            className="px-2 py-1 bg-teal-600 hover:bg-teal-700 text-white text-[10px] font-bold rounded-lg cursor-pointer shrink-0"
                           >
                             {savingSku ? '...' : 'Save'}
                           </button>
@@ -6203,7 +6203,7 @@ const NewListings = () => {
                         {previewListing.platformHistory[activePlat].slice().reverse().map((h, i) => (
                           <div key={i} className="flex items-center justify-between gap-2 text-xs">
                             {h.url ? (
-                              <a href={h.url} target="_blank" rel="noopener noreferrer" className="font-mono font-bold text-indigo-600 hover:underline truncate">{h.listingId}</a>
+                              <a href={h.url} target="_blank" rel="noopener noreferrer" className="font-mono font-bold text-teal-600 hover:underline truncate">{h.listingId}</a>
                             ) : (
                               <span className="font-mono font-bold text-slate-600 truncate">{h.listingId}</span>
                             )}
@@ -6272,7 +6272,7 @@ const NewListings = () => {
                       href={displayUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-2 text-xs font-bold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-indigo-600 transition-colors inline-flex items-center gap-1.5 shadow-2xs"
+                      className="px-3.5 py-2 text-xs font-bold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-teal-600 transition-colors inline-flex items-center gap-1.5 shadow-2xs"
                     >
                       <span>Open Live Listing</span>
                       <ExternalLink size={13} />
@@ -6302,7 +6302,7 @@ const NewListings = () => {
                         setModalOpen(true);
                         setPreviewListing(null);
                       }}
-                      className="px-4 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-md shadow-indigo-200 transition-all flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-teal-600 to-teal-600 hover:from-teal-700 hover:to-teal-700 text-white shadow-md shadow-teal-200 transition-all flex items-center gap-1.5 cursor-pointer"
                     >
                       <RefreshCw size={14} />
                       <span>Relist on {getChannelDisplayName(activePlat)}</span>
@@ -6317,7 +6317,7 @@ const NewListings = () => {
                         setModalOpen(true);
                         setPreviewListing(null);
                       }}
-                      className="px-4 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white shadow-md shadow-indigo-200 transition-all flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-teal-600 to-teal-600 hover:from-teal-700 hover:to-teal-700 text-white shadow-md shadow-teal-200 transition-all flex items-center gap-1.5 cursor-pointer"
                     >
                       <Plus size={14} />
                       <span>List on {getChannelDisplayName(activePlat)}</span>
@@ -6338,13 +6338,13 @@ const NewListings = () => {
             {/* Modal Header */}
             <div className="px-6 py-4 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-2xl bg-indigo-50 text-indigo-600 border border-indigo-100/80 shrink-0">
+                <div className="p-2.5 rounded-2xl bg-teal-50 text-teal-600 border border-teal-100/80 shrink-0">
                   <GitMerge size={20} />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h2 className="text-base sm:text-lg font-black text-slate-900">Smart Merge Local Listings</h2>
-                    <span className="px-2.5 py-0.5 text-[10px] font-black bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-full">
+                    <span className="px-2.5 py-0.5 text-[10px] font-black bg-teal-50 text-teal-700 border border-teal-200 rounded-full">
                       Duplicates Found ({localMergeGroups.length})
                     </span>
                   </div>
@@ -6362,7 +6362,7 @@ const NewListings = () => {
                     onClick={() => setLocalMergeFilterTab('all')}
                     className={`px-3 py-1.5 rounded-lg text-[11px] font-black transition-all cursor-pointer whitespace-nowrap ${
                       localMergeFilterTab === 'all'
-                        ? 'bg-white text-indigo-600 shadow-xs'
+                        ? 'bg-white text-teal-600 shadow-xs'
                         : 'text-slate-500 hover:text-slate-800'
                     }`}
                   >
@@ -6372,7 +6372,7 @@ const NewListings = () => {
                     onClick={() => setLocalMergeFilterTab('multi')}
                     className={`px-3 py-1.5 rounded-lg text-[11px] font-black transition-all cursor-pointer whitespace-nowrap ${
                       localMergeFilterTab === 'multi'
-                        ? 'bg-white text-indigo-600 shadow-xs'
+                        ? 'bg-white text-teal-600 shadow-xs'
                         : 'text-slate-500 hover:text-slate-800'
                     }`}
                   >
@@ -6382,7 +6382,7 @@ const NewListings = () => {
                     onClick={() => setLocalMergeFilterTab('2plus')}
                     className={`px-3 py-1.5 rounded-lg text-[11px] font-black transition-all cursor-pointer whitespace-nowrap ${
                       localMergeFilterTab === '2plus'
-                        ? 'bg-white text-indigo-600 shadow-xs'
+                        ? 'bg-white text-teal-600 shadow-xs'
                         : 'text-slate-500 hover:text-slate-800'
                     }`}
                   >
@@ -6398,7 +6398,7 @@ const NewListings = () => {
                     value={localMergeSearchTerm}
                     onChange={(e) => setLocalMergeSearchTerm(e.target.value)}
                     placeholder="Search title, SKU..."
-                    className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 focus:bg-white rounded-xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all placeholder:text-slate-400"
+                    className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 focus:bg-white rounded-xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all placeholder:text-slate-400"
                   />
                   {localMergeSearchTerm && (
                     <button
@@ -6433,7 +6433,7 @@ const NewListings = () => {
                 <button
                   type="button"
                   onClick={() => handleSelectLocalMergeByCriteria('multi')}
-                  className="px-3 py-1 text-[11px] font-extrabold rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-100 shadow-2xs transition-all cursor-pointer"
+                  className="px-3 py-1 text-[11px] font-extrabold rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-100 shadow-2xs transition-all cursor-pointer"
                 >
                   Select Multi-Channel Only
                 </button>
@@ -6462,7 +6462,7 @@ const NewListings = () => {
             <div className="flex-1 overflow-y-auto min-h-[350px] p-4 sm:p-6 bg-slate-50/40">
               {localMergeLoading ? (
                 <div className="flex flex-col items-center justify-center py-24 space-y-3">
-                  <RefreshCw size={28} className="text-indigo-600 animate-spin" />
+                  <RefreshCw size={28} className="text-teal-600 animate-spin" />
                   <p className="text-xs font-black text-slate-700">Scanning local database for duplicate items...</p>
                   <p className="text-[11px] text-slate-400 font-medium">Matching titles, images, and SKU relationships</p>
                 </div>
@@ -6489,7 +6489,7 @@ const NewListings = () => {
                                 filteredLocalMergeGroups.every((grp) => selectedMergeGroupIds[grp.groupId])
                               }
                               onChange={handleToggleSelectAllLocalMerge}
-                              className="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500 cursor-pointer"
+                              className="w-4 h-4 text-teal-600 border-slate-300 rounded focus:ring-teal-500 cursor-pointer"
                               title="Select / Deselect Visible Items"
                             />
                           </th>
@@ -6555,7 +6555,7 @@ const NewListings = () => {
                             <tr
                               key={group.groupId}
                               className={`transition-colors ${
-                                isRowChecked ? 'bg-indigo-50/20 hover:bg-indigo-50/40' : 'hover:bg-slate-50/60 opacity-65'
+                                isRowChecked ? 'bg-teal-50/20 hover:bg-teal-50/40' : 'hover:bg-slate-50/60 opacity-65'
                               }`}
                             >
                               {/* Row Checkbox */}
@@ -6564,7 +6564,7 @@ const NewListings = () => {
                                   type="checkbox"
                                   checked={isRowChecked}
                                   onChange={() => handleToggleMergeGroupRow(group.groupId)}
-                                  className="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500 cursor-pointer"
+                                  className="w-4 h-4 text-teal-600 border-slate-300 rounded focus:ring-teal-500 cursor-pointer"
                                 />
                               </td>
 
@@ -6666,7 +6666,7 @@ const NewListings = () => {
                               {/* Merge Summary */}
                               <td className="px-4 py-3.5 text-center">
                                 <div className="inline-flex flex-col items-center gap-1">
-                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200/60 whitespace-nowrap">
+                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-50 text-teal-700 border border-teal-200/60 whitespace-nowrap">
                                     Merge {group.totalListingsInGroup} into 1 Master
                                   </span>
                                   <span className="text-[9px] font-bold text-slate-400">
@@ -6691,7 +6691,7 @@ const NewListings = () => {
                   const counts = getSelectedLocalMergeCounts();
                   return (
                     <span>
-                      Selected: <span className="text-indigo-600 font-extrabold">{counts.groupCount} item clusters</span> ({counts.duplicateCount} duplicate listings will be merged and hidden, not deleted)
+                      Selected: <span className="text-teal-600 font-extrabold">{counts.groupCount} item clusters</span> ({counts.duplicateCount} duplicate listings will be merged and hidden, not deleted)
                     </span>
                   );
                 })()}
@@ -6710,7 +6710,7 @@ const NewListings = () => {
                 <button
                   onClick={handleExecuteBulkMerge}
                   disabled={localMergeSubmitting || getSelectedLocalMergeCounts().groupCount === 0}
-                  className="flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white rounded-xl text-xs font-black shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer w-full sm:w-auto active:scale-[0.98]"
+                  className="flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-teal-600 to-teal-600 hover:from-teal-700 hover:to-teal-700 text-white rounded-xl text-xs font-black shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer w-full sm:w-auto active:scale-[0.98]"
                 >
                   {localMergeSubmitting ? (
                     <>
@@ -6744,7 +6744,7 @@ const NewListings = () => {
               <X size={18} />
             </button>
 
-            <div className="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto border border-indigo-100/80 shadow-xs">
+            <div className="w-14 h-14 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center mx-auto border border-teal-100/80 shadow-xs">
               <RefreshCw size={28} className={(quickSyncTriggering || mergeTriggering) ? "animate-spin" : ""} />
             </div>
 
@@ -6775,7 +6775,7 @@ const NewListings = () => {
                 type="button"
                 onClick={handleQuickSyncFromPopup}
                 disabled={quickSyncTriggering || mergeTriggering || syncLockStatusLoading || syncMergeLocked}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 hover:text-indigo-700 border border-indigo-200/80 rounded-xl text-xs font-black transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 shadow-2xs"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-teal-50 hover:bg-teal-100 text-teal-600 hover:text-teal-700 border border-teal-200/80 rounded-xl text-xs font-black transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 shadow-2xs"
               >
                 <RefreshCw size={14} className={quickSyncTriggering ? "animate-spin" : ""} />
                 <span>{quickSyncTriggering ? 'Starting...' : 'Sync List'}</span>
@@ -6785,7 +6785,7 @@ const NewListings = () => {
                 type="button"
                 onClick={handleMergeNow}
                 disabled={quickSyncTriggering || mergeTriggering || syncLockStatusLoading || syncMergeLocked}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-violet-50 hover:bg-violet-100 text-violet-600 hover:text-violet-700 border border-violet-200/80 rounded-xl text-xs font-black transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 shadow-2xs"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-teal-50 hover:bg-teal-100 text-teal-600 hover:text-teal-700 border border-teal-200/80 rounded-xl text-xs font-black transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 shadow-2xs"
               >
                 <GitMerge size={14} className={mergeTriggering ? "animate-spin" : ""} />
                 <span>{mergeTriggering ? 'Starting...' : 'Merge Items'}</span>
@@ -6848,9 +6848,9 @@ const NewListings = () => {
                 <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider mb-1">New items added</span>
                 <span className="text-2xl font-black text-emerald-800">+{syncStats.newItemsCount || 0}</span>
               </div>
-              <div className="bg-indigo-50/80 border border-indigo-200/60 rounded-2xl p-3.5 flex flex-col justify-center">
-                <span className="text-[11px] font-bold text-indigo-700 uppercase tracking-wider mb-1">Merged to existing</span>
-                <span className="text-2xl font-black text-indigo-800">{syncStats.mergedItemsCount || 0}</span>
+              <div className="bg-teal-50/80 border border-teal-200/60 rounded-2xl p-3.5 flex flex-col justify-center">
+                <span className="text-[11px] font-bold text-teal-700 uppercase tracking-wider mb-1">Merged to existing</span>
+                <span className="text-2xl font-black text-teal-800">{syncStats.mergedItemsCount || 0}</span>
               </div>
             </div>
 
@@ -6864,7 +6864,7 @@ const NewListings = () => {
                   } catch (e) {}
                   fetchListings(true);
                 }}
-                className="w-full py-3 px-4 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs font-black rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.98]"
+                className="w-full py-3 px-4 bg-gradient-to-r from-teal-600 to-teal-600 hover:from-teal-700 hover:to-teal-700 text-white text-xs font-black rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.98]"
               >
                 View Inventory
               </button>

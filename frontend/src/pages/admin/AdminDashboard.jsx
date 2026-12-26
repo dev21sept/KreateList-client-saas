@@ -60,7 +60,7 @@ const AdminDashboard = () => {
   if (loading) {
     return (
       <div className="min-h-[400px] flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-12 h-12 border-4 border-teal-600 border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -74,9 +74,9 @@ const AdminDashboard = () => {
   }
 
   const stats = [
-    { name: 'Total Users', value: statsData?.totalUsers || 0, icon: <Users size={24} />, color: 'bg-indigo-600' },
+    { name: 'Total Users', value: statsData?.totalUsers || 0, icon: <Users size={24} />, color: 'bg-teal-600' },
     { name: 'Monthly Revenue', value: statsData?.monthlyRevenue ? `$${statsData.monthlyRevenue.toLocaleString()}` : '$0', icon: <CreditCard size={24} />, color: 'bg-emerald-600' },
-    { name: 'Total Listings', value: statsData?.totalListings || 0, icon: <ShoppingBag size={24} />, color: 'bg-violet-600' },
+    { name: 'Total Listings', value: statsData?.totalListings || 0, icon: <ShoppingBag size={24} />, color: 'bg-teal-600' },
     { name: 'Active Subs', value: statsData?.activeSubscriptions || 0, icon: <Activity size={24} />, color: 'bg-amber-600' },
   ];
 
@@ -136,14 +136,14 @@ const AdminDashboard = () => {
             {recentUsers.length > 0 ? (
               recentUsers.map((user, i) => (
                 <div key={user._id || i} className="flex items-start space-x-4">
-                  <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 shrink-0">
+                  <div className="w-10 h-10 bg-teal-50 rounded-xl flex items-center justify-center text-teal-600 shrink-0">
                     <UserPlus size={18} />
                   </div>
                   <div>
                     <p className="text-sm font-bold text-slate-900">New User Registered</p>
                     <p className="text-xs text-slate-500">
                       {user.firstName} {user.lastName} ({user.email}) joined with{' '}
-                      <span className="font-semibold text-indigo-600">
+                      <span className="font-semibold text-teal-600">
                         {user.subscription?.plan?.toUpperCase() || 'FREE'}
                       </span>{' '}
                       plan • {formatTimeAgo(user.createdAt)}

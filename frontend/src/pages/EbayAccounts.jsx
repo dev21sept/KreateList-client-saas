@@ -777,7 +777,7 @@ const EbayAccounts = () => {
                     Connect eBay
                   </Button>
                 )}
-                {statusMsg && <p className="text-indigo-600 font-bold text-[10px] mt-2 animate-pulse">{statusMsg}</p>}
+                {statusMsg && <p className="text-teal-600 font-bold text-[10px] mt-2 animate-pulse">{statusMsg}</p>}
               </div>
             </div>
 
@@ -817,7 +817,7 @@ const EbayAccounts = () => {
                   <div className="space-y-2">
                     <Button
                       size="md"
-                      className="w-full bg-indigo-50! text-indigo-600! shadow-none! hover:bg-indigo-100!"
+                      className="w-full bg-teal-50! text-teal-600! shadow-none! hover:bg-teal-100!"
                       icon={<RefreshCw size={12} />}
                       loading={syncingPlatform === 'poshmark'}
                       onClick={() => handleSyncCloset('poshmark', poshmark.username)}
@@ -884,7 +884,7 @@ const EbayAccounts = () => {
                   <div className="space-y-2">
                     <Button
                       size="md"
-                      className="w-full bg-indigo-50! text-indigo-600! shadow-none! hover:bg-indigo-100!"
+                      className="w-full bg-teal-50! text-teal-600! shadow-none! hover:bg-teal-100!"
                       icon={<RefreshCw size={12} />}
                       loading={syncingPlatform === 'depop'}
                       onClick={() => handleSyncCloset('depop', depop.username)}
@@ -1000,7 +1000,7 @@ const EbayAccounts = () => {
                   <div className="space-y-2">
                     <Button
                       size="md"
-                      className="w-full bg-indigo-50! text-indigo-600! shadow-none! hover:bg-indigo-100!"
+                      className="w-full bg-teal-50! text-teal-600! shadow-none! hover:bg-teal-100!"
                       icon={<RefreshCw size={12} />}
                       loading={syncingPlatform === 'mercari'}
                       onClick={() => handleSyncCloset('mercari', mercari.username)}
@@ -1085,16 +1085,16 @@ const EbayAccounts = () => {
           </div>
 
           {/* Enterprise-Grade Security Card */}
-          <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-8 md:p-10 rounded-[2.5rem] text-white relative overflow-hidden border border-slate-800 shadow-xl shadow-indigo-950/10 mt-6">
+          <div className="bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 p-8 md:p-10 rounded-[2.5rem] text-white relative overflow-hidden border border-slate-800 shadow-xl shadow-teal-950/10 mt-6">
             {/* Ambient Background Glows */}
-            <div className="absolute -top-24 -right-24 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl" />
-            <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-violet-600/10 rounded-full blur-3xl" />
+            <div className="absolute -top-24 -right-24 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl" />
+            <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-teal-600/10 rounded-full blur-3xl" />
 
             <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Left Info Column */}
               <div className="lg:col-span-5 space-y-6">
                 {/* Shield Icon */}
-                <div className="w-14 h-14 bg-indigo-500/10 rounded-2xl flex items-center justify-center text-indigo-400 border border-indigo-500/20 shadow-inner">
+                <div className="w-14 h-14 bg-teal-500/10 rounded-2xl flex items-center justify-center text-teal-400 border border-teal-500/20 shadow-inner">
                   <ShieldCheck size={28} className="animate-pulse" />
                 </div>
                 
@@ -1135,7 +1135,7 @@ const EbayAccounts = () => {
 
                 {/* Direct API */}
                 <div className="p-5 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 hover:border-white/10 transition-all duration-300 space-y-3">
-                  <div className="w-9 h-9 bg-indigo-500/10 text-indigo-400 rounded-xl flex items-center justify-center">
+                  <div className="w-9 h-9 bg-teal-500/10 text-teal-400 rounded-xl flex items-center justify-center">
                     <Server size={16} />
                   </div>
                   <div className="space-y-1">
@@ -1148,7 +1148,7 @@ const EbayAccounts = () => {
 
                 {/* Sync */}
                 <div className="p-5 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 hover:border-white/10 transition-all duration-300 space-y-3">
-                  <div className="w-9 h-9 bg-violet-500/10 text-violet-400 rounded-xl flex items-center justify-center">
+                  <div className="w-9 h-9 bg-teal-500/10 text-teal-400 rounded-xl flex items-center justify-center">
                     <Globe size={16} />
                   </div>
                   <div className="space-y-1">
@@ -1204,9 +1204,9 @@ const EbayAccounts = () => {
             <div className="p-6 overflow-y-auto space-y-4">
               {showPosh2fa ? (
                 <form onSubmit={handlePoshmark2faSubmit} className="space-y-4">
-                  <div className="bg-indigo-50 border border-indigo-100 p-4 rounded-2xl text-center">
-                    <h4 className="text-xs font-bold text-indigo-900 mb-1">Email Verification Required</h4>
-                    <p className="text-[11px] text-indigo-700">Please enter the security verification code sent by Poshmark to your email.</p>
+                  <div className="bg-teal-50 border border-teal-100 p-4 rounded-2xl text-center">
+                    <h4 className="text-xs font-bold text-teal-900 mb-1">Email Verification Required</h4>
+                    <p className="text-[11px] text-teal-700">Please enter the security verification code sent by Poshmark to your email.</p>
                   </div>
                   <div className="space-y-1">
                     <label className="text-[9px] font-black text-slate-400 uppercase tracking-wider block">Verification Code</label>
@@ -1215,7 +1215,7 @@ const EbayAccounts = () => {
                       placeholder="Enter OTP / verification code"
                       value={posh2faCode}
                       onChange={(e) => setPosh2faCode(e.target.value)}
-                      className="w-full h-11 px-3 bg-slate-50 border border-slate-100 focus:border-indigo-500 rounded-xl text-xs outline-none font-bold tracking-widest text-center focus:ring-2 focus:ring-indigo-500/10 transition-all text-slate-700"
+                      className="w-full h-11 px-3 bg-slate-50 border border-slate-100 focus:border-teal-500 rounded-xl text-xs outline-none font-bold tracking-widest text-center focus:ring-2 focus:ring-teal-500/10 transition-all text-slate-700"
                     />
                   </div>
                   <div className="flex gap-3 pt-2">
@@ -1243,7 +1243,7 @@ const EbayAccounts = () => {
                       type="button"
                       onClick={() => setPoshConnectMethod('password')}
                       className={`flex-1 py-2.5 rounded-xl text-xs font-black transition-all ${
-                        poshConnectMethod === 'password' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-900'
+                        poshConnectMethod === 'password' ? 'bg-white text-teal-600 shadow-sm' : 'text-slate-500 hover:text-slate-900'
                       }`}
                     >
                       Cloud Login
@@ -1252,7 +1252,7 @@ const EbayAccounts = () => {
                       type="button"
                       onClick={() => setPoshConnectMethod('extension')}
                       className={`flex-1 py-2.5 rounded-xl text-xs font-black transition-all ${
-                        poshConnectMethod === 'extension' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-900'
+                        poshConnectMethod === 'extension' ? 'bg-white text-teal-600 shadow-sm' : 'text-slate-500 hover:text-slate-900'
                       }`}
                     >
                       Chrome Extension
@@ -1266,7 +1266,7 @@ const EbayAccounts = () => {
                         <select
                           value={poshDomain}
                           onChange={(e) => setPoshDomain(e.target.value)}
-                          className="w-full h-11 px-3 bg-slate-50 border border-slate-100 rounded-xl text-xs outline-none focus:border-indigo-500 font-bold text-slate-700"
+                          className="w-full h-11 px-3 bg-slate-50 border border-slate-100 rounded-xl text-xs outline-none focus:border-teal-500 font-bold text-slate-700"
                         >
                           <option value="poshmark.com">United States (poshmark.com)</option>
                           <option value="poshmark.ca">Canada (poshmark.ca)</option>
@@ -1281,7 +1281,7 @@ const EbayAccounts = () => {
                           placeholder="e.g. posh_seller or email@example.com" 
                           value={poshUsername}
                           onChange={(e) => setPoshUsername(e.target.value)}
-                          className="w-full h-11 px-3 bg-slate-50 border border-slate-100 rounded-xl text-xs outline-none focus:border-indigo-500 font-semibold text-slate-700"
+                          className="w-full h-11 px-3 bg-slate-50 border border-slate-100 rounded-xl text-xs outline-none focus:border-teal-500 font-semibold text-slate-700"
                         />
                       </div>
                       <div className="space-y-1">
@@ -1291,7 +1291,7 @@ const EbayAccounts = () => {
                           placeholder="Your Poshmark password" 
                           value={poshPassword}
                           onChange={(e) => setPoshPassword(e.target.value)}
-                          className="w-full h-11 px-3 bg-slate-50 border border-slate-100 rounded-xl text-xs outline-none focus:border-indigo-500 font-semibold"
+                          className="w-full h-11 px-3 bg-slate-50 border border-slate-100 rounded-xl text-xs outline-none focus:border-teal-500 font-semibold"
                         />
                       </div>
                       <div className="pt-2 flex gap-3">
@@ -1310,7 +1310,7 @@ const EbayAccounts = () => {
                       <div className="bg-slate-50 border border-slate-100 p-4 rounded-2xl space-y-2">
                         <div className="flex items-center justify-between">
                           <h4 className="text-xs font-bold text-slate-800">Extension Requirements</h4>
-                          <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">Manifest V3</span>
+                          <span className="text-[10px] font-bold text-teal-600 bg-teal-50 px-2 py-0.5 rounded-full">Manifest V3</span>
                         </div>
                         <ul className="text-[11px] text-slate-500 space-y-1 list-disc list-inside">
                           <li>Requires eLister Chrome Extension.</li>
@@ -1321,7 +1321,7 @@ const EbayAccounts = () => {
                           <a
                             href="/extensions/poshmark-extension.zip"
                             download="poshmark-extension.zip"
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50/80 hover:bg-indigo-100/80 px-3 py-1.5 rounded-xl transition-all"
+                            className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-600 hover:text-teal-800 bg-teal-50/80 hover:bg-teal-100/80 px-3 py-1.5 rounded-xl transition-all"
                           >
                             <Download size={13} />
                             Download Extension (.ZIP)
@@ -1389,7 +1389,7 @@ const EbayAccounts = () => {
                   type="button"
                   onClick={() => setDepopConnectMethod('interactive')}
                   className={`flex-1 py-2.5 rounded-xl text-xs font-black transition-all ${
-                    depopConnectMethod === 'interactive' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-900'
+                    depopConnectMethod === 'interactive' ? 'bg-white text-teal-600 shadow-sm' : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >
                   In-App Login
@@ -1398,7 +1398,7 @@ const EbayAccounts = () => {
                   type="button"
                   onClick={() => setDepopConnectMethod('extension')}
                   className={`flex-1 py-2.5 rounded-xl text-xs font-black transition-all ${
-                    depopConnectMethod === 'extension' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-900'
+                    depopConnectMethod === 'extension' ? 'bg-white text-teal-600 shadow-sm' : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >
                   Chrome Extension
@@ -1438,7 +1438,7 @@ const EbayAccounts = () => {
                   <div className="bg-slate-50 border border-slate-100 p-4 rounded-2xl space-y-2">
                     <div className="flex items-center justify-between">
                       <h4 className="text-xs font-bold text-slate-800">Extension Requirements</h4>
-                      <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">Manifest V3</span>
+                      <span className="text-[10px] font-bold text-teal-600 bg-teal-50 px-2 py-0.5 rounded-full">Manifest V3</span>
                     </div>
                     <ul className="text-[11px] text-slate-500 space-y-1 list-disc list-inside">
                       <li>Requires eLister Chrome Extension.</li>
@@ -1449,7 +1449,7 @@ const EbayAccounts = () => {
                       <a
                         href="/extensions/depop-extension.zip"
                         download="depop-extension.zip"
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50/80 hover:bg-indigo-100/80 px-3 py-1.5 rounded-xl transition-all"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-600 hover:text-teal-800 bg-teal-50/80 hover:bg-teal-100/80 px-3 py-1.5 rounded-xl transition-all"
                       >
                         <Download size={13} />
                         Download Extension (.ZIP)
@@ -1524,7 +1524,7 @@ const EbayAccounts = () => {
               {mercariLoading ? (
                 <div className="space-y-4 py-4 text-center">
                   <div className="flex flex-col items-center justify-center gap-3">
-                    <Loader2 className="animate-spin text-indigo-600" size={32} />
+                    <Loader2 className="animate-spin text-teal-600" size={32} />
                     <div>
                       <p className="text-xs font-bold text-slate-800">Automating Login Process...</p>
                       <p className="text-[11px] text-slate-500 mt-1 font-semibold">{sessionStatusMessage || 'Please wait...'}</p>
@@ -1544,13 +1544,13 @@ const EbayAccounts = () => {
                 </div>
               ) : showMercari2fa ? (
                 <form onSubmit={handleMercari2faSubmit} className="space-y-4">
-                  <div className="bg-indigo-50 border border-indigo-100 p-4 rounded-2xl text-center">
-                    <h4 className="text-xs font-bold text-indigo-900 mb-1">
+                  <div className="bg-teal-50 border border-teal-100 p-4 rounded-2xl text-center">
+                    <h4 className="text-xs font-bold text-teal-900 mb-1">
                       {verificationOptions?.destination 
                         ? `Verification Code Sent to ${verificationOptions.destination}`
                         : 'Verification Code Required'}
                     </h4>
-                    <p className="text-[11px] text-indigo-700">
+                    <p className="text-[11px] text-teal-700">
                       {verificationOptions?.isEmailMode || verificationOptions?.destination?.includes('@')
                         ? 'Check your email inbox/spam folder for the security code, or choose an option below:'
                         : 'Choose how you want to receive the code, then enter the code below:'}
@@ -1571,7 +1571,7 @@ const EbayAccounts = () => {
                               : 'cursor-pointer border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300'
                           }`}
                         >
-                          <div className="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                          <div className="w-8 h-8 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center shrink-0">
                             {triggeringMethod === 'email' ? <Loader2 size={16} className="animate-spin" /> : <RefreshCw size={16} />}
                           </div>
                           <div>
@@ -1615,7 +1615,7 @@ const EbayAccounts = () => {
                               : 'cursor-pointer border-slate-200 bg-slate-50 hover:bg-slate-100 hover:border-slate-300'
                           }`}
                         >
-                          <div className="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                          <div className="w-8 h-8 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center shrink-0">
                             {triggeringMethod === 'sms' ? <Loader2 size={16} className="animate-spin" /> : <Smartphone size={16} />}
                           </div>
                           <div>
@@ -1659,7 +1659,7 @@ const EbayAccounts = () => {
                       placeholder="Enter 4-6 digit code" 
                       value={mercari2faCode}
                       onChange={(e) => setMercari2faCode(e.target.value)}
-                      className="w-full h-11 px-3 bg-slate-50 border border-slate-100 focus:border-indigo-500 rounded-xl text-xs outline-none font-bold tracking-widest text-center focus:ring-2 focus:ring-indigo-500/10 transition-all text-slate-700"
+                      className="w-full h-11 px-3 bg-slate-50 border border-slate-100 focus:border-teal-500 rounded-xl text-xs outline-none font-bold tracking-widest text-center focus:ring-2 focus:ring-teal-500/10 transition-all text-slate-700"
                     />
                   </div>
 
@@ -1700,7 +1700,7 @@ const EbayAccounts = () => {
                       type="button"
                       onClick={() => setMercariConnectMethod('password')}
                       className={`flex-1 py-2.5 rounded-xl text-xs font-black transition-all ${
-                        mercariConnectMethod === 'password' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-900'
+                        mercariConnectMethod === 'password' ? 'bg-white text-teal-600 shadow-sm' : 'text-slate-500 hover:text-slate-900'
                       }`}
                     >
                       Cloud Login
@@ -1709,7 +1709,7 @@ const EbayAccounts = () => {
                       type="button"
                       onClick={() => setMercariConnectMethod('extension')}
                       className={`flex-1 py-2.5 rounded-xl text-xs font-black transition-all ${
-                        mercariConnectMethod === 'extension' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-900'
+                        mercariConnectMethod === 'extension' ? 'bg-white text-teal-600 shadow-sm' : 'text-slate-500 hover:text-slate-900'
                       }`}
                     >
                       Chrome Extension
@@ -1725,7 +1725,7 @@ const EbayAccounts = () => {
                           placeholder="e.g. your_email@example.com" 
                           value={mercariUsername}
                           onChange={(e) => setMercariUsername(e.target.value)}
-                          className="w-full h-11 px-3 bg-slate-50 border border-slate-100 rounded-xl text-xs outline-none focus:border-indigo-500 font-semibold text-slate-700"
+                          className="w-full h-11 px-3 bg-slate-50 border border-slate-100 rounded-xl text-xs outline-none focus:border-teal-500 font-semibold text-slate-700"
                         />
                       </div>
                       <div className="space-y-1">
@@ -1735,7 +1735,7 @@ const EbayAccounts = () => {
                           placeholder="Your Mercari password" 
                           value={mercariPassword}
                           onChange={(e) => setMercariPassword(e.target.value)}
-                          className="w-full h-11 px-3 bg-slate-50 border border-slate-100 rounded-xl text-xs outline-none focus:border-indigo-500 font-semibold"
+                          className="w-full h-11 px-3 bg-slate-50 border border-slate-100 rounded-xl text-xs outline-none focus:border-teal-500 font-semibold"
                         />
                       </div>
                       <div className="pt-2 flex gap-3">
@@ -1754,7 +1754,7 @@ const EbayAccounts = () => {
                       <div className="bg-slate-50 border border-slate-100 p-4 rounded-2xl space-y-2">
                         <div className="flex items-center justify-between">
                           <h4 className="text-xs font-bold text-slate-800">Extension Requirements</h4>
-                          <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">Manifest V3</span>
+                          <span className="text-[10px] font-bold text-teal-600 bg-teal-50 px-2 py-0.5 rounded-full">Manifest V3</span>
                         </div>
                         <ul className="text-[11px] text-slate-500 space-y-1 list-disc list-inside">
                           <li>Requires eLister Chrome Extension.</li>
@@ -1765,7 +1765,7 @@ const EbayAccounts = () => {
                           <a
                             href="/extensions/mercari-extension.zip"
                             download="mercari-extension.zip"
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50/80 hover:bg-indigo-100/80 px-3 py-1.5 rounded-xl transition-all"
+                            className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-600 hover:text-teal-800 bg-teal-50/80 hover:bg-teal-100/80 px-3 py-1.5 rounded-xl transition-all"
                           >
                             <Download size={13} />
                             Download Extension (.ZIP)

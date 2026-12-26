@@ -3,7 +3,7 @@ import { Loader2 } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
 const VARIANTS = {
-  primary: 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-500/20',
+  primary: 'bg-teal-600 hover:bg-teal-700 text-white shadow-lg shadow-teal-500/20',
   secondary: 'bg-slate-100 hover:bg-slate-200 text-slate-700',
   ghost: 'bg-transparent hover:bg-slate-100 text-slate-500 hover:text-slate-800',
   danger: 'bg-rose-600 hover:bg-rose-700 text-white shadow-lg shadow-rose-500/20',

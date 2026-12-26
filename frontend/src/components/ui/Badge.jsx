@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from '../../utils/cn';
 
 const VARIANTS = {
-  brand: 'bg-indigo-50 text-indigo-600 border-indigo-100',
+  brand: 'bg-teal-50 text-teal-600 border-teal-100',
   success: 'bg-emerald-50 text-emerald-600 border-emerald-100',
   warning: 'bg-amber-50 text-amber-600 border-amber-100',
   danger: 'bg-rose-50 text-rose-600 border-rose-100',

@@ -602,7 +602,7 @@ const SearchableDropdown = ({ value, onSelect, options = [], placeholder = 'Sele
         type="button"
         disabled={disabled}
         onClick={() => setIsOpen((prev) => !prev)}
-        className="w-full h-11 px-4 bg-white border border-slate-200 rounded-xl text-left flex items-center justify-between text-sm font-bold text-slate-700 disabled:opacity-60 transition-all hover:border-indigo-300 focus:ring-2 focus:ring-indigo-500/10 shadow-sm"
+        className="w-full h-11 px-4 bg-white border border-slate-200 rounded-xl text-left flex items-center justify-between text-sm font-bold text-slate-700 disabled:opacity-60 transition-all hover:border-teal-300 focus:ring-2 focus:ring-teal-500/10 shadow-sm"
       >
         <div className="flex items-center gap-2 truncate">
           {Icon && <Icon size={16} className="text-slate-400" />}
@@ -635,7 +635,7 @@ const SearchableDropdown = ({ value, onSelect, options = [], placeholder = 'Sele
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search..."
-                className="w-full h-9 pl-10 pr-4 rounded-lg border border-slate-200 text-sm font-semibold outline-none focus:border-indigo-500"
+                className="w-full h-9 pl-10 pr-4 rounded-lg border border-slate-200 text-sm font-semibold outline-none focus:border-teal-500"
               />
             </div>
           </div>
@@ -649,7 +649,7 @@ const SearchableDropdown = ({ value, onSelect, options = [], placeholder = 'Sele
                   setIsOpen(false);
                   setSearchTerm('');
                 }}
-                className={`w-full text-left px-4 py-2.5 border-b border-slate-50 last:border-b-0 hover:bg-indigo-600 hover:text-white transition-colors ${value === opt.id ? 'bg-indigo-50 text-indigo-600' : ''}`}
+                className={`w-full text-left px-4 py-2.5 border-b border-slate-50 last:border-b-0 hover:bg-teal-600 hover:text-white transition-colors ${value === opt.id ? 'bg-teal-50 text-teal-600' : ''}`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-bold">{opt.label}</span>
@@ -672,7 +672,7 @@ const ToggleSwitch = ({ checked, onChange }) => (
     role="switch"
     aria-checked={checked}
     onClick={() => onChange(!checked)}
-    className={`relative w-10 h-6 rounded-full transition-colors shrink-0 cursor-pointer ${checked ? 'bg-indigo-600' : 'bg-slate-200'}`}
+    className={`relative w-10 h-6 rounded-full transition-colors shrink-0 cursor-pointer ${checked ? 'bg-teal-600' : 'bg-slate-200'}`}
   >
     <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-transform ${checked ? 'translate-x-4' : 'translate-x-0'}`} />
   </button>
@@ -912,8 +912,8 @@ const Rules = () => {
   const loadDefaultTemplate = () => {
     setDescriptionTemplate(
 `<div id="ds_div" class="ebay-template-container" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 30px; border: 1px solid #e5e7eb; border-radius: 16px; background-color: #ffffff; color: #1f2937; line-height: 1.6; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
-    <div style="margin-bottom: 25px; border-bottom: 2px solid #4f46e5; padding-bottom: 15px;">
-        <h2 style="margin: 0; color: #4f46e5; font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;">{Title}</h2>
+    <div style="margin-bottom: 25px; border-bottom: 2px solid #0b6b6e; padding-bottom: 15px;">
+        <h2 style="margin: 0; color: #0b6b6e; font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;">{Title}</h2>
     </div>
     <div class="description-content" style="font-size: 16px;">
         <b>The Ultimate Look / Perfect Upgrade:</b> {hook}<br><br>
@@ -923,7 +923,7 @@ const Rules = () => {
         <b>Condition Report:</b> {conditionReport}
     </div>
     <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #f3f4f6; font-size: 13px; color: #6b7280; font-style: italic; display: flex; align-items: center; gap: 10px;">
-        <div style="width: 8px; height: 8px; background-color: #4f46e5; border-radius: 50%;"></div>
+        <div style="width: 8px; height: 8px; background-color: #0b6b6e; border-radius: 50%;"></div>
         <span style="display: flex; align-items: center; gap: 6px;">
             This Listing is Created By 
             <img src="https://elister.ai/logo.png" alt="Elister.ai" style="height: 20px; width: auto; vertical-align: middle;" />
@@ -939,8 +939,8 @@ const Rules = () => {
     if (val === 'custom' && !descriptionTemplate.trim()) {
       setDescriptionTemplate(
 `<div id="ds_div" class="ebay-template-container" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 30px; border: 1px solid #e5e7eb; border-radius: 16px; background-color: #ffffff; color: #1f2937; line-height: 1.6; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);">
-    <div style="margin-bottom: 25px; border-bottom: 2px solid #4f46e5; padding-bottom: 15px;">
-        <h2 style="margin: 0; color: #4f46e5; font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;">{Title}</h2>
+    <div style="margin-bottom: 25px; border-bottom: 2px solid #0b6b6e; padding-bottom: 15px;">
+        <h2 style="margin: 0; color: #0b6b6e; font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;">{Title}</h2>
     </div>
     <div class="description-content" style="font-size: 16px;">
         <b>The Ultimate Look / Perfect Upgrade:</b> {hook}<br><br>
@@ -950,7 +950,7 @@ const Rules = () => {
         <b>Condition Report:</b> {conditionReport}
     </div>
     <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #f3f4f6; font-size: 13px; color: #6b7280; font-style: italic; display: flex; align-items: center; gap: 10px;">
-        <div style="width: 8px; height: 8px; background-color: #4f46e5; border-radius: 50%;"></div>
+        <div style="width: 8px; height: 8px; background-color: #0b6b6e; border-radius: 50%;"></div>
         <span style="display: flex; align-items: center; gap: 6px;">
             This Listing is Created By 
             <img src="https://elister.ai/logo.png" alt="Elister.ai" style="height: 20px; width: auto; vertical-align: middle;" />
@@ -1117,7 +1117,7 @@ const Rules = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-200">
+            <div className="w-10 h-10 rounded-2xl bg-teal-600 flex items-center justify-center text-white shadow-lg shadow-teal-200">
               <Sliders size={20} />
             </div>
             <div>
@@ -1141,7 +1141,7 @@ const Rules = () => {
             <input
               type="text"
               placeholder="e.g. Vintage Apparel & Sneakers Rule"
-              className="w-full h-11 px-4 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition-all font-bold text-slate-700 text-sm shadow-sm"
+              className="w-full h-11 px-4 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none transition-all font-bold text-slate-700 text-sm shadow-sm"
               value={ruleName}
               onChange={(e) => setRuleName(e.target.value)}
             />
@@ -1185,7 +1185,7 @@ const Rules = () => {
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                   </span>
                   <span className="text-xs font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                    <Eye size={14} className="text-indigo-500" /> Live Simulated Title Output
+                    <Eye size={14} className="text-teal-500" /> Live Simulated Title Output
                   </span>
                 </div>
 
@@ -1294,7 +1294,7 @@ const Rules = () => {
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
                           onDrag={handleSequenceDragScroll}
-                          className="pl-2.5 pr-1.5 py-1.5 bg-white border border-slate-200 rounded-xl shadow-sm flex items-center gap-1.5 cursor-grab active:cursor-grabbing hover:border-indigo-400 hover:shadow-md transition-colors shrink-0"
+                          className="pl-2.5 pr-1.5 py-1.5 bg-white border border-slate-200 rounded-xl shadow-sm flex items-center gap-1.5 cursor-grab active:cursor-grabbing hover:border-teal-400 hover:shadow-md transition-colors shrink-0"
                         >
                           <span className="w-4.5 h-4.5 rounded-full bg-slate-100 text-slate-500 text-[9px] font-black flex items-center justify-center shrink-0">
                             {idx + 1}
@@ -1302,7 +1302,7 @@ const Rules = () => {
                           <span className="text-xs font-black text-slate-700 whitespace-nowrap">
                             {field}
                             {previewTokens[idx]?.value && (
-                              <span className="text-indigo-600 font-bold">: {previewTokens[idx].value}</span>
+                              <span className="text-teal-600 font-bold">: {previewTokens[idx].value}</span>
                             )}
                           </span>
                           <button
@@ -1324,7 +1324,7 @@ const Rules = () => {
             {/* Quick Presets */}
             <div className="space-y-2.5 pt-2">
               <div className="flex items-center gap-2">
-                <Wand2 size={15} className="text-indigo-600" />
+                <Wand2 size={15} className="text-teal-600" />
                 <p className="text-xs font-black text-slate-700 uppercase tracking-wider">
                   One-Click Title Presets
                 </p>
@@ -1335,9 +1335,9 @@ const Rules = () => {
                     key={preset.name}
                     type="button"
                     onClick={() => applyPreset(preset)}
-                    className="p-3 bg-slate-50 hover:bg-indigo-50/60 border border-slate-200 hover:border-indigo-300 rounded-xl text-left transition-all group"
+                    className="p-3 bg-slate-50 hover:bg-teal-50/60 border border-slate-200 hover:border-teal-300 rounded-xl text-left transition-all group"
                   >
-                    <div className="font-bold text-xs text-slate-800 group-hover:text-indigo-600">
+                    <div className="font-bold text-xs text-slate-800 group-hover:text-teal-600">
                       {preset.name}
                     </div>
                     <div className="text-[10px] text-slate-400 mt-1 line-clamp-1">
@@ -1351,7 +1351,7 @@ const Rules = () => {
             {/* Categorized Attribute Library */}
             <div className="space-y-4 pt-4 border-t border-slate-100">
               <p className="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-2">
-                <Tag size={15} className="text-indigo-600" />
+                <Tag size={15} className="text-teal-600" />
                 Add Attributes to Sequence
               </p>
 
@@ -1372,8 +1372,8 @@ const Rules = () => {
                             disabled={isSelected}
                             className={`w-full text-left p-3 rounded-xl border text-sm font-bold transition-all flex items-center justify-between gap-2 ${
                               isSelected
-                                ? 'bg-indigo-50 border-indigo-200 text-indigo-700 opacity-70 cursor-not-allowed'
-                                : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-indigo-400 hover:bg-white hover:text-indigo-600 hover:shadow-sm'
+                                ? 'bg-teal-50 border-teal-200 text-teal-700 opacity-70 cursor-not-allowed'
+                                : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-teal-400 hover:bg-white hover:text-teal-600 hover:shadow-sm'
                             }`}
                           >
                             <div className="min-w-0">
@@ -1381,7 +1381,7 @@ const Rules = () => {
                               <div className="text-[10px] font-normal text-slate-400 truncate mt-0.5">{f.example}</div>
                             </div>
                             <span className="shrink-0">
-                              {isSelected ? <Check size={16} className="text-indigo-600" /> : <Plus size={16} />}
+                              {isSelected ? <Check size={16} className="text-teal-600" /> : <Plus size={16} />}
                             </span>
                           </button>
                         );
@@ -1409,12 +1409,12 @@ const Rules = () => {
                       handleAddCustomField();
                     }
                   }}
-                  className="flex-1 h-11 px-4 bg-white border border-slate-200 rounded-xl text-xs font-bold focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10 outline-none transition-all shadow-sm"
+                  className="flex-1 h-11 px-4 bg-white border border-slate-200 rounded-xl text-xs font-bold focus:border-teal-500 focus:ring-2 focus:ring-teal-500/10 outline-none transition-all shadow-sm"
                 />
                 <button
                   type="button"
                   onClick={handleAddCustomField}
-                  className="h-11 px-6 bg-indigo-600 text-white text-xs font-bold rounded-xl hover:bg-indigo-700 transition-all flex items-center gap-1.5 shadow-sm shrink-0"
+                  className="h-11 px-6 bg-teal-600 text-white text-xs font-bold rounded-xl hover:bg-teal-700 transition-all flex items-center gap-1.5 shadow-sm shrink-0"
                 >
                   <Plus size={14} /> Add Tag
                 </button>
@@ -1427,19 +1427,19 @@ const Rules = () => {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center">
-                  <Sparkles size={16} className="mr-2 text-indigo-600" /> AI Description Prompt
+                  <Sparkles size={16} className="mr-2 text-teal-600" /> AI Description Prompt
                 </label>
                 <select
                   value={templateType}
                   onChange={handleTemplateTypeChange}
-                  className="h-8 px-3 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-bold text-slate-600 outline-none focus:border-indigo-500 transition-all cursor-pointer shadow-sm"
+                  className="h-8 px-3 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-bold text-slate-600 outline-none focus:border-teal-500 transition-all cursor-pointer shadow-sm"
                 >
                   <option value="default">Default Template</option>
                   <option value="custom">Custom HTML Template</option>
                 </select>
               </div>
               <textarea 
-                className="w-full h-40 p-4 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none resize-none leading-relaxed text-slate-600 text-sm font-medium"
+                className="w-full h-40 p-4 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none resize-none leading-relaxed text-slate-600 text-sm font-medium"
                 placeholder="Instruct the AI on the tone, formatting, and key points for listing descriptions..."
                 value={descriptionPrompt}
                 onChange={(e) => setDescriptionPrompt(e.target.value)}
@@ -1452,7 +1452,7 @@ const Rules = () => {
                 <RefreshCw size={16} className="mr-2 text-emerald-600" /> Default Condition Note
               </label>
               <textarea 
-                className="w-full h-40 p-4 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none resize-none leading-relaxed text-slate-600 text-sm font-medium"
+                className="w-full h-40 p-4 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none resize-none leading-relaxed text-slate-600 text-sm font-medium"
                 placeholder="Standard condition information to be applied across listings (e.g. Excellent pre-owned condition with no stains or tears)..."
                 value={conditionNote}
                 onChange={(e) => setConditionNote(e.target.value)}
@@ -1465,18 +1465,18 @@ const Rules = () => {
             <div className="pt-6 border-t border-slate-100 space-y-4 animate-in fade-in duration-200">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <label className="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center">
-                  <Box size={16} className="mr-2 text-indigo-600" /> Custom HTML Description Template
+                  <Box size={16} className="mr-2 text-teal-600" /> Custom HTML Description Template
                 </label>
                 <button
                   type="button"
                   onClick={loadDefaultTemplate}
                   className="self-start sm:self-auto px-3.5 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-800 text-[11px] font-bold rounded-lg transition-all flex items-center gap-1.5 shadow-sm"
                 >
-                  <Sparkles size={12} className="text-indigo-500" /> Load Default Template
+                  <Sparkles size={12} className="text-teal-500" /> Load Default Template
                 </button>
               </div>
               <textarea
-                className="w-full h-48 p-4 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none resize-none leading-relaxed text-slate-700 text-xs font-mono"
+                className="w-full h-48 p-4 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 outline-none resize-none leading-relaxed text-slate-700 text-xs font-mono"
                 placeholder="Enter custom HTML description template. E.g. <b>Brand:</b> {Brand}<br><b>Size:</b> {Size}<br><br>{hook}"
                 value={descriptionTemplate}
                 onChange={(e) => setDescriptionTemplate(e.target.value)}
@@ -1491,7 +1491,7 @@ const Rules = () => {
           <div className="pt-8 border-t border-slate-100 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <label className="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center">
-                <CheckCircle2 size={16} className="mr-2 text-indigo-600 shrink-0" /> Default eBay Business Policies
+                <CheckCircle2 size={16} className="mr-2 text-teal-600 shrink-0" /> Default eBay Business Policies
               </label>
               {!isEbayConnected && (
                 <Badge variant="danger" className="self-start sm:self-auto">
@@ -1564,7 +1564,7 @@ const Rules = () => {
                   <div className="relative flex-1">
                     <input 
                       type="number"
-                      className="w-full h-11 px-4 pr-12 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all shadow-sm"
+                      className="w-full h-11 px-4 pr-12 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 outline-none transition-all shadow-sm"
                       value={packageWeight.lbs}
                       onChange={(e) => setPackageWeight({...packageWeight, lbs: Number(e.target.value)})}
                     />
@@ -1573,7 +1573,7 @@ const Rules = () => {
                   <div className="relative flex-1">
                     <input 
                       type="number"
-                      className="w-full h-11 px-4 pr-12 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all shadow-sm"
+                      className="w-full h-11 px-4 pr-12 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 outline-none transition-all shadow-sm"
                       value={packageWeight.oz}
                       onChange={(e) => setPackageWeight({...packageWeight, oz: Number(e.target.value)})}
                     />
@@ -1591,7 +1591,7 @@ const Rules = () => {
                   <div className="relative flex-1">
                     <input 
                       type="number"
-                      className="w-full h-11 px-4 pr-10 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all shadow-sm"
+                      className="w-full h-11 px-4 pr-10 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 outline-none transition-all shadow-sm"
                       value={packageDimensions.length}
                       onChange={(e) => setPackageDimensions({...packageDimensions, length: Number(e.target.value)})}
                     />
@@ -1601,7 +1601,7 @@ const Rules = () => {
                   <div className="relative flex-1">
                     <input 
                       type="number"
-                      className="w-full h-11 px-4 pr-10 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all shadow-sm"
+                      className="w-full h-11 px-4 pr-10 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 outline-none transition-all shadow-sm"
                       value={packageDimensions.width}
                       onChange={(e) => setPackageDimensions({...packageDimensions, width: Number(e.target.value)})}
                     />
@@ -1611,7 +1611,7 @@ const Rules = () => {
                   <div className="relative flex-1">
                     <input 
                       type="number"
-                      className="w-full h-11 px-4 pr-10 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all shadow-sm"
+                      className="w-full h-11 px-4 pr-10 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 outline-none transition-all shadow-sm"
                       value={packageDimensions.height}
                       onChange={(e) => setPackageDimensions({...packageDimensions, height: Number(e.target.value)})}
                     />
@@ -1634,7 +1634,7 @@ const Rules = () => {
             {/* 1. Price Ending */}
             <div className="bg-slate-50 rounded-2xl border border-slate-100 p-4 space-y-3">
               <div className="flex items-center gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">1</span>
+                <span className="w-5 h-5 rounded-full bg-teal-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">1</span>
                 <div>
                   <p className="text-xs font-black text-slate-700">Price Ending Rule</p>
                   <p className="text-[10px] font-bold text-slate-400">Choose how the final price should end.</p>
@@ -1646,7 +1646,7 @@ const Rules = () => {
                     key={opt}
                     type="button"
                     onClick={() => setPriceEndingType(opt)}
-                    className={`px-4 py-2 rounded-xl text-xs font-black border transition-all cursor-pointer ${priceEndingType === opt ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-200'}`}
+                    className={`px-4 py-2 rounded-xl text-xs font-black border transition-all cursor-pointer ${priceEndingType === opt ? 'bg-teal-600 border-teal-600 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-600 hover:border-teal-200'}`}
                   >
                     .{opt}
                   </button>
@@ -1654,7 +1654,7 @@ const Rules = () => {
                 <button
                   type="button"
                   onClick={() => setPriceEndingType('custom')}
-                  className={`px-4 py-2 rounded-xl text-xs font-black border transition-all cursor-pointer ${priceEndingType === 'custom' ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-200'}`}
+                  className={`px-4 py-2 rounded-xl text-xs font-black border transition-all cursor-pointer ${priceEndingType === 'custom' ? 'bg-teal-600 border-teal-600 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-600 hover:border-teal-200'}`}
                 >
                   Custom
                 </button>
@@ -1668,7 +1668,7 @@ const Rules = () => {
                       value={customEnding}
                       onChange={(e) => setCustomEnding(e.target.value)}
                       placeholder="95"
-                      className="w-20 h-9 pl-5 pr-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none"
+                      className="w-20 h-9 pl-5 pr-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 outline-none"
                     />
                   </div>
                 )}
@@ -1678,7 +1678,7 @@ const Rules = () => {
             {/* 2. Market Price Strategy */}
             <div className="bg-slate-50 rounded-2xl border border-slate-100 p-4 space-y-3">
               <div className="flex items-center gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">2</span>
+                <span className="w-5 h-5 rounded-full bg-teal-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">2</span>
                 <div>
                   <p className="text-xs font-black text-slate-700">Market Price Strategy</p>
                   <p className="text-[10px] font-bold text-slate-400">Choose which market data to use and where to position your price.</p>
@@ -1689,20 +1689,20 @@ const Rules = () => {
                   <button
                     type="button"
                     onClick={() => setMarketSource('sold_comps')}
-                    className={`text-left p-3.5 rounded-xl border-2 transition-all cursor-pointer ${marketSource === 'sold_comps' ? 'border-indigo-500 bg-indigo-50/60' : 'border-slate-200 bg-white hover:border-indigo-200'}`}
+                    className={`text-left p-3.5 rounded-xl border-2 transition-all cursor-pointer ${marketSource === 'sold_comps' ? 'border-teal-500 bg-teal-50/60' : 'border-slate-200 bg-white hover:border-teal-200'}`}
                   >
                     <p className="text-xs font-black text-slate-800 flex items-center gap-1.5">
-                      Sold Comp Prices {marketSource === 'sold_comps' && <CheckCircle2 size={13} className="text-indigo-600" />}
+                      Sold Comp Prices {marketSource === 'sold_comps' && <CheckCircle2 size={13} className="text-teal-600" />}
                     </p>
                     <p className="text-[10px] font-bold text-slate-400 mt-0.5">Prices of similar items that have actually sold.</p>
                   </button>
                   <button
                     type="button"
                     onClick={() => setMarketSource('active_listings')}
-                    className={`text-left p-3.5 rounded-xl border-2 transition-all cursor-pointer ${marketSource === 'active_listings' ? 'border-indigo-500 bg-indigo-50/60' : 'border-slate-200 bg-white hover:border-indigo-200'}`}
+                    className={`text-left p-3.5 rounded-xl border-2 transition-all cursor-pointer ${marketSource === 'active_listings' ? 'border-teal-500 bg-teal-50/60' : 'border-slate-200 bg-white hover:border-teal-200'}`}
                   >
                     <p className="text-xs font-black text-slate-800 flex items-center gap-1.5">
-                      Active Listing Prices {marketSource === 'active_listings' && <CheckCircle2 size={13} className="text-indigo-600" />}
+                      Active Listing Prices {marketSource === 'active_listings' && <CheckCircle2 size={13} className="text-teal-600" />}
                     </p>
                     <p className="text-[10px] font-bold text-slate-400 mt-0.5">Current asking prices of competitors.</p>
                   </button>
@@ -1719,7 +1719,7 @@ const Rules = () => {
                       key={opt.k}
                       type="button"
                       onClick={() => setMarketPosition(opt.k)}
-                      className={`p-3 rounded-xl border-2 text-center transition-all cursor-pointer ${marketPosition === opt.k ? 'border-indigo-500 bg-indigo-50/60' : 'border-slate-200 bg-white hover:border-indigo-200'}`}
+                      className={`p-3 rounded-xl border-2 text-center transition-all cursor-pointer ${marketPosition === opt.k ? 'border-teal-500 bg-teal-50/60' : 'border-slate-200 bg-white hover:border-teal-200'}`}
                     >
                       <p className="text-xs font-black text-slate-800">{opt.label}</p>
                       <p className="text-[9px] font-bold text-slate-400 mt-0.5">{opt.sub}</p>
@@ -1740,7 +1740,7 @@ const Rules = () => {
             <div className="bg-slate-50 rounded-2xl border border-slate-100 p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">3</span>
+                  <span className="w-5 h-5 rounded-full bg-teal-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">3</span>
                   <div>
                     <p className="text-xs font-black text-slate-700">Room for Offers</p>
                     <p className="text-[10px] font-bold text-slate-400">Add extra margin to allow for buyer negotiations.</p>
@@ -1754,14 +1754,14 @@ const Rules = () => {
                     <button
                       type="button"
                       onClick={() => setOfferType('percentage')}
-                      className={`px-3 py-1.5 rounded-lg text-[11px] font-black transition-all cursor-pointer ${offerType === 'percentage' ? 'bg-indigo-600 text-white' : 'text-slate-500'}`}
+                      className={`px-3 py-1.5 rounded-lg text-[11px] font-black transition-all cursor-pointer ${offerType === 'percentage' ? 'bg-teal-600 text-white' : 'text-slate-500'}`}
                     >
                       Percentage
                     </button>
                     <button
                       type="button"
                       onClick={() => setOfferType('fixed')}
-                      className={`px-3 py-1.5 rounded-lg text-[11px] font-black transition-all cursor-pointer ${offerType === 'fixed' ? 'bg-indigo-600 text-white' : 'text-slate-500'}`}
+                      className={`px-3 py-1.5 rounded-lg text-[11px] font-black transition-all cursor-pointer ${offerType === 'fixed' ? 'bg-teal-600 text-white' : 'text-slate-500'}`}
                     >
                       Fixed Amount
                     </button>
@@ -1773,7 +1773,7 @@ const Rules = () => {
                       min="0"
                       value={offerValue}
                       onChange={(e) => setOfferValue(e.target.value)}
-                      className={`w-28 h-9 pr-7 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none ${offerType === 'fixed' ? 'pl-6' : 'pl-3'}`}
+                      className={`w-28 h-9 pr-7 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 outline-none ${offerType === 'fixed' ? 'pl-6' : 'pl-3'}`}
                     />
                     {offerType === 'percentage' && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">%</span>}
                   </div>
@@ -1785,7 +1785,7 @@ const Rules = () => {
             <div className="bg-slate-50 rounded-2xl border border-slate-100 p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">4</span>
+                  <span className="w-5 h-5 rounded-full bg-teal-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">4</span>
                   <div>
                     <p className="text-xs font-black text-slate-700">Free Shipping</p>
                     <p className="text-[10px] font-bold text-slate-400">Include shipping cost in the price for the selected marketplace.</p>
@@ -1802,7 +1802,7 @@ const Rules = () => {
                       <select
                         value={pricingMarketplace}
                         onChange={(e) => setPricingMarketplace(e.target.value)}
-                        className="h-9 pl-8 pr-8 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none appearance-none cursor-pointer"
+                        className="h-9 pl-8 pr-8 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 outline-none appearance-none cursor-pointer"
                       >
                         <option value="ebay">eBay</option>
                         <option value="poshmark">Poshmark</option>
@@ -1823,7 +1823,7 @@ const Rules = () => {
                             key={opt.carrier}
                             type="button"
                             onClick={() => setMercariShippingCarrier(opt.carrier)}
-                            className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${mercariShippingCarrier === opt.carrier ? 'border-indigo-500 bg-indigo-50/60' : 'border-slate-200 bg-white hover:border-indigo-200'}`}
+                            className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${mercariShippingCarrier === opt.carrier ? 'border-teal-500 bg-teal-50/60' : 'border-slate-200 bg-white hover:border-teal-200'}`}
                           >
                             <p className="text-[11px] font-black text-slate-800 leading-tight">{opt.carrier}</p>
                             <div className="flex items-center justify-between mt-1">
@@ -1844,7 +1844,7 @@ const Rules = () => {
                           min="0"
                           value={estimatedShippingCost}
                           onChange={(e) => setEstimatedShippingCost(e.target.value)}
-                          className="w-28 h-9 pl-6 pr-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none"
+                          className="w-28 h-9 pl-6 pr-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 outline-none"
                         />
                       </div>
                     </div>
@@ -1857,7 +1857,7 @@ const Rules = () => {
             <div className="bg-slate-50 rounded-2xl border border-slate-100 p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">5</span>
+                  <span className="w-5 h-5 rounded-full bg-teal-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">5</span>
                   <div>
                     <p className="text-xs font-black text-slate-700">Cover Promotion Charges</p>
                     <p className="text-[10px] font-bold text-slate-400">Recover the cost of promoted listings.</p>
@@ -1876,7 +1876,7 @@ const Rules = () => {
                       max="95"
                       value={promotionRate}
                       onChange={(e) => setPromotionRate(e.target.value)}
-                      className="w-full h-9 pl-8 pr-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none"
+                      className="w-full h-9 pl-8 pr-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 outline-none"
                     />
                   </div>
                 </div>
@@ -1884,17 +1884,17 @@ const Rules = () => {
             </div>
 
             {/* AI Price Preview */}
-            <div className="bg-gradient-to-br from-indigo-600 to-violet-600 rounded-2xl p-5 text-white space-y-3 shadow-sm">
+            <div className="bg-gradient-to-br from-teal-600 to-teal-600 rounded-2xl p-5 text-white space-y-3 shadow-sm">
               <div className="flex items-center justify-between">
-                <p className="text-[10px] font-black uppercase tracking-wider text-indigo-100">AI Price Preview (sample)</p>
-                <span className="flex items-center gap-1.5 text-[10px] font-black text-indigo-100">
+                <p className="text-[10px] font-black uppercase tracking-wider text-teal-100">AI Price Preview (sample)</p>
+                <span className="flex items-center gap-1.5 text-[10px] font-black text-teal-100">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Live Preview
                 </span>
               </div>
               <p className="text-3xl font-black">${pricePreview.final.toFixed(2)}</p>
               <div className="space-y-1 pt-2 border-t border-white/15">
                 {pricePreview.steps.map((s, i) => (
-                  <div key={i} className="flex justify-between text-[11px] font-bold text-indigo-100">
+                  <div key={i} className="flex justify-between text-[11px] font-bold text-teal-100">
                     <span>{s.label}</span>
                     <span>${s.value.toFixed(2)}</span>
                   </div>
@@ -1904,7 +1904,7 @@ const Rules = () => {
                   <span>${pricePreview.preEnding.toFixed(2)}</span>
                 </div>
               </div>
-              <p className="text-[10px] font-bold text-indigo-100/80 pt-1">Calculated from sample market data shown above - real comps will populate once connected.</p>
+              <p className="text-[10px] font-bold text-teal-100/80 pt-1">Calculated from sample market data shown above - real comps will populate once connected.</p>
             </div>
           </div>
 
@@ -1941,12 +1941,12 @@ const Rules = () => {
               />
             ) : (
               rules.map(rule => (
-                <div key={rule._id || rule.id} className="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between gap-3 group hover:border-indigo-200 transition-all">
+                <div key={rule._id || rule.id} className="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between gap-3 group hover:border-teal-200 transition-all">
                   <div className="min-w-0">
                     <h4 className="font-black text-slate-900 text-sm truncate">{rule.name}</h4>
                     <div className="flex flex-wrap gap-1 mt-1.5">
                       {rule.title_sequence?.map(f => (
-                        <span key={f} className="text-[10px] font-bold text-indigo-600 bg-indigo-50/80 px-2 py-0.5 rounded-md">
+                        <span key={f} className="text-[10px] font-bold text-teal-600 bg-teal-50/80 px-2 py-0.5 rounded-md">
                           {f}
                         </span>
                       ))}

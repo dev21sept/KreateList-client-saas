@@ -163,15 +163,15 @@ const AdminUsers = () => {
     }
 
     if (method === 'razorpay') {
-      return { text: 'Razorpay API', badgeColor: 'bg-indigo-500/10 text-indigo-500 border-indigo-500/20' };
+      return { text: 'Razorpay API', badgeColor: 'bg-teal-500/10 text-teal-500 border-teal-500/20' };
     }
 
     if (method === 'stripe') {
-      return { text: 'Stripe Direct', badgeColor: 'bg-violet-500/10 text-violet-500 border-violet-500/20' };
+      return { text: 'Stripe Direct', badgeColor: 'bg-teal-500/10 text-teal-500 border-teal-500/20' };
     }
 
     if (status === 'active') {
-      return { text: 'Razorpay Gateway', badgeColor: 'bg-indigo-500/10 text-indigo-500 border-indigo-500/20' };
+      return { text: 'Razorpay Gateway', badgeColor: 'bg-teal-500/10 text-teal-500 border-teal-500/20' };
     }
 
     return { text: 'Unspecified', badgeColor: 'bg-slate-500/10 text-slate-400 border-slate-200/50' };
@@ -294,7 +294,7 @@ const AdminUsers = () => {
 
         {/* AI Listing Fetches stats card */}
         <div className="bg-white p-5 rounded-3xl border border-slate-100 shadow-xs flex items-center gap-4">
-          <div className="p-3 bg-indigo-50 text-indigo-600 rounded-2xl border border-indigo-100 shadow-inner shrink-0">
+          <div className="p-3 bg-teal-50 text-teal-600 rounded-2xl border border-teal-100 shadow-inner shrink-0">
             <BarChart2 size={22} />
           </div>
           <div>
@@ -345,7 +345,7 @@ const AdminUsers = () => {
 
       {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-100 shadow-sm relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-50/20 rounded-full -mr-32 -mt-32 blur-2xl" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-teal-50/20 rounded-full -mr-32 -mt-32 blur-2xl" />
         <div className="relative">
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">User Management</h1>
           <p className="text-slate-500 font-medium text-xs mt-1">Control billing status, adjust subscription tiers, and review client details.</p>
@@ -367,7 +367,7 @@ const AdminUsers = () => {
 
         {/* Total users */}
         <div className="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm flex items-center gap-4">
-          <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100 shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center border border-teal-100 shrink-0">
             <Users size={18} />
           </div>
           <div className="min-w-0">
@@ -429,7 +429,7 @@ const AdminUsers = () => {
             placeholder="Search accounts by name, email or database ID..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-11 pr-4 py-2.5 bg-slate-50 border border-slate-100 focus:bg-white rounded-2xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all placeholder:text-slate-400"
+            className="w-full pl-11 pr-4 py-2.5 bg-slate-50 border border-slate-100 focus:bg-white rounded-2xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all placeholder:text-slate-400"
           />
         </div>
 
@@ -439,7 +439,7 @@ const AdminUsers = () => {
           <select
             value={planFilter}
             onChange={(e) => setPlanFilter(e.target.value)}
-            className="bg-slate-50 border border-slate-100 rounded-2xl text-xs font-extrabold text-slate-600 px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 cursor-pointer transition-all w-full lg:w-auto"
+            className="bg-slate-50 border border-slate-100 rounded-2xl text-xs font-extrabold text-slate-600 px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 cursor-pointer transition-all w-full lg:w-auto"
           >
             <option value="All">All Tiers</option>
             <option value="free">Free Plan</option>
@@ -455,7 +455,7 @@ const AdminUsers = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-slate-50 border border-slate-100 rounded-2xl text-xs font-extrabold text-slate-600 px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 cursor-pointer transition-all w-full lg:w-auto"
+            className="bg-slate-50 border border-slate-100 rounded-2xl text-xs font-extrabold text-slate-600 px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 cursor-pointer transition-all w-full lg:w-auto"
           >
             <option value="All">All Statuses</option>
             <option value="active">Active</option>
@@ -487,7 +487,7 @@ const AdminUsers = () => {
                       className="flex items-start gap-3 cursor-pointer"
                       onClick={() => handleRowClick(user._id)}
                     >
-                      <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-indigo-800 text-white rounded-full flex items-center justify-center font-black text-xs shadow-sm shrink-0">
+                      <div className="w-10 h-10 bg-gradient-to-br from-teal-500 to-teal-800 text-white rounded-full flex items-center justify-center font-black text-xs shadow-sm shrink-0">
                         {`${user.firstName?.[0] || ''}${user.lastName?.[0] || ''}`.toUpperCase() || 'U'}
                       </div>
                       <div className="flex-1 min-w-0">
@@ -498,7 +498,7 @@ const AdminUsers = () => {
                         </p>
                       </div>
                       {isExpanded ? (
-                        <ChevronUp size={16} className="text-indigo-600 shrink-0 mt-1.5" />
+                        <ChevronUp size={16} className="text-teal-600 shrink-0 mt-1.5" />
                       ) : (
                         <ChevronDown size={16} className="text-slate-400 shrink-0 mt-1.5" />
                       )}
@@ -564,19 +564,19 @@ const AdminUsers = () => {
                         <tr
                           onClick={() => handleRowClick(user._id)}
                           className={`hover:bg-slate-50/60 cursor-pointer transition-all border-l-4 ${
-                            isExpanded ? 'border-l-indigo-600 bg-indigo-50/10' : 'border-l-transparent'
+                            isExpanded ? 'border-l-teal-600 bg-teal-50/10' : 'border-l-transparent'
                           }`}
                         >
                           <td className="px-4 py-4 text-center">
                             {isExpanded ? (
-                              <ChevronUp size={16} className="text-indigo-600 transition-transform" />
+                              <ChevronUp size={16} className="text-teal-600 transition-transform" />
                             ) : (
                               <ChevronDown size={16} className="text-slate-400 transition-transform" />
                             )}
                           </td>
                           <td className="px-6 py-4">
                             <div className="flex items-center gap-3.5">
-                              <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-indigo-800 text-white rounded-full flex items-center justify-center font-black text-xs shadow-sm shrink-0">
+                              <div className="w-10 h-10 bg-gradient-to-br from-teal-500 to-teal-800 text-white rounded-full flex items-center justify-center font-black text-xs shadow-sm shrink-0">
                                 {`${user.firstName?.[0] || ''}${user.lastName?.[0] || ''}`.toUpperCase() || 'U'}
                               </div>
                               <div className="min-w-0">
@@ -666,7 +666,7 @@ const AdminUsers = () => {
                   required
                   value={editFormData.email || ''}
                   onChange={handleFormChange}
-                  className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all"
+                  className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all"
                 />
               </div>
 
@@ -677,7 +677,7 @@ const AdminUsers = () => {
                   name="plan"
                   value={editFormData.plan}
                   onChange={handleFormChange}
-                  className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 cursor-pointer transition-all"
+                  className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 cursor-pointer transition-all"
                 >
                   <option value="free">Free Tier</option>
                   <option value="basic">Basic Plan</option>
@@ -693,7 +693,7 @@ const AdminUsers = () => {
                   name="status"
                   value={editFormData.status}
                   onChange={handleFormChange}
-                  className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 cursor-pointer transition-all"
+                  className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 cursor-pointer transition-all"
                 >
                   <option value="active">Active</option>
                   <option value="inactive">Inactive</option>
@@ -712,7 +712,7 @@ const AdminUsers = () => {
                   name="expiresAt"
                   value={editFormData.expiresAt}
                   onChange={handleFormChange}
-                  className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all"
+                  className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all"
                 />
               </div>
 
@@ -729,7 +729,7 @@ const AdminUsers = () => {
                       value={editFormData.paymentAmount}
                       onChange={handleFormChange}
                       placeholder="e.g. 149"
-                      className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all placeholder:text-slate-400"
+                      className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all placeholder:text-slate-400"
                     />
                   </div>
 
@@ -741,7 +741,7 @@ const AdminUsers = () => {
                       name="paymentDate"
                       value={editFormData.paymentDate}
                       onChange={handleFormChange}
-                      className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all"
+                      className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all"
                     />
                   </div>
 

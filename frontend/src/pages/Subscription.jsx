@@ -49,7 +49,7 @@ const Subscription = () => {
       name: 'PRO',
       monthlyPrice: 149,
       popular: true,
-      icon: <Rocket className="w-5 h-5 text-indigo-600" />,
+      icon: <Rocket className="w-5 h-5 text-teal-600" />,
       perfectFor: ['Growing stores', 'Full-time resellers', 'Multi-account sellers'],
       features: [
         '3,000 AI listing credits/month',
@@ -68,7 +68,7 @@ const Subscription = () => {
     {
       name: 'ENTERPRISE',
       monthlyPrice: 349,
-      icon: <Building2 className="w-5 h-5 text-purple-600" />,
+      icon: <Building2 className="w-5 h-5 text-teal-600" />,
       perfectFor: ['Agencies', 'Large teams', 'High-volume businesses'],
       features: [
         '10,000 AI listing credits/month',
@@ -96,7 +96,7 @@ const Subscription = () => {
         <motion.div 
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 text-xs font-bold uppercase tracking-wider"
+          className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-100 text-teal-600 text-xs font-bold uppercase tracking-wider"
         >
           <Sparkles className="w-3 h-3" />
           Pricing Plans
@@ -145,8 +145,8 @@ const Subscription = () => {
                 onClick={() => setSelectedProfile(profile.plan)}
                 className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-all border ${
                   selectedProfile === profile.plan
-                    ? 'bg-indigo-600 border-indigo-600 text-white shadow-lg shadow-indigo-100 scale-[1.03]'
-                    : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-300 hover:text-indigo-600'
+                    ? 'bg-teal-600 border-teal-600 text-white shadow-lg shadow-teal-100 scale-[1.03]'
+                    : 'bg-white border-slate-200 text-slate-600 hover:border-teal-300 hover:text-teal-600'
                 }`}
               >
                 {profile.label}
@@ -177,7 +177,7 @@ const Subscription = () => {
               transition={{ delay: idx * 0.1 }}
               className={`flex flex-col p-8 rounded-[2rem] border bg-white transition-all duration-500 relative group cursor-pointer ${
                 isHighlighted 
-                  ? 'border-indigo-500 shadow-[0_20px_50px_rgba(99,102,241,0.12)] ring-2 ring-indigo-500/20 scale-[1.02]' 
+                  ? 'border-teal-500 shadow-[0_20px_50px_rgba(99,102,241,0.12)] ring-2 ring-teal-500/20 scale-[1.02]' 
                   : 'border-slate-100 shadow-sm hover:shadow-md hover:border-slate-200'
               }`}
               onClick={() => setSelectedProfile(plan.name)}
@@ -185,14 +185,14 @@ const Subscription = () => {
               {isHighlighted && (
                 <Badge
                   variant="brand"
-                  className="absolute top-0 right-8 -translate-y-1/2 bg-indigo-600 text-white border-indigo-600 px-4 py-1 text-[10px] shadow-lg shadow-indigo-100 animate-pulse"
+                  className="absolute top-0 right-8 -translate-y-1/2 bg-teal-600 text-white border-teal-600 px-4 py-1 text-[10px] shadow-lg shadow-teal-100 animate-pulse"
                 >
                   {selectedProfile ? "Your Match" : "Recommended"}
                 </Badge>
               )}
 
               <div className="flex justify-between items-start mb-6">
-                <div className={`p-3 rounded-xl ${isHighlighted ? 'bg-indigo-50 text-indigo-600' : 'bg-slate-50 text-slate-600'}`}>
+                <div className={`p-3 rounded-xl ${isHighlighted ? 'bg-teal-50 text-teal-600' : 'bg-slate-50 text-slate-600'}`}>
                   {plan.icon}
                 </div>
               </div>
@@ -217,7 +217,7 @@ const Subscription = () => {
                       }}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all border ${
                         isHighlighted 
-                          ? 'bg-indigo-50/80 border-indigo-100 text-indigo-700 hover:bg-indigo-100'
+                          ? 'bg-teal-50/80 border-teal-100 text-teal-700 hover:bg-teal-100'
                           : 'bg-slate-50 border-slate-100 text-slate-600 hover:bg-slate-100 hover:text-slate-800'
                       }`}
                     >
@@ -257,7 +257,7 @@ const Subscription = () => {
                       isActive
                         ? 'bg-emerald-100 text-emerald-700 cursor-not-allowed border border-emerald-200'
                         : isHighlighted 
-                          ? 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-xl shadow-indigo-200 hover:scale-[1.01]' 
+                          ? 'bg-teal-600 text-white hover:bg-teal-700 shadow-xl shadow-teal-200 hover:scale-[1.01]' 
                           : 'bg-slate-900 text-white hover:bg-slate-800'
                     }`}
                   >
@@ -275,7 +275,7 @@ const Subscription = () => {
         {/* Add-ons List */}
         <div className="space-y-6">
           <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <Plus className="w-5 h-5 text-indigo-500" />
+            <Plus className="w-5 h-5 text-teal-500" />
             Add-on Options
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -288,7 +288,7 @@ const Subscription = () => {
         {/* Benefits List */}
         <div className="space-y-6">
           <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-indigo-500" />
+            <Sparkles className="w-5 h-5 text-teal-500" />
             Why Choose Elister.ai?
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -305,7 +305,7 @@ const Subscription = () => {
 
 const AddOnCard = ({ name, price, icon }) => (
   <Card hover className="p-4 text-center">
-    <div className="w-8 h-8 bg-slate-50 rounded-lg flex items-center justify-center mx-auto mb-3 text-slate-400 group-hover:text-indigo-500">
+    <div className="w-8 h-8 bg-slate-50 rounded-lg flex items-center justify-center mx-auto mb-3 text-slate-400 group-hover:text-teal-500">
       {icon}
     </div>
     <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-1">{name}</p>
@@ -314,8 +314,8 @@ const AddOnCard = ({ name, price, icon }) => (
 );
 
 const BenefitItem = ({ text }) => (
-  <div className="flex items-center gap-3 p-3 rounded-xl bg-indigo-50/50 border border-indigo-100/50">
-    <div className="w-2 h-2 rounded-full bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.5)]" />
+  <div className="flex items-center gap-3 p-3 rounded-xl bg-teal-50/50 border border-teal-100/50">
+    <div className="w-2 h-2 rounded-full bg-teal-500 shadow-[0_0_8px_rgba(99,102,241,0.5)]" />
     <span className="text-xs font-bold text-slate-700">{text}</span>
   </div>
 );

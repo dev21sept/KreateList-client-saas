@@ -30,20 +30,20 @@ const Footer = () => {
           <div>
             <h4 className="font-bold text-slate-900 mb-6 text-sm tracking-tight">Product</h4>
             <ul className="space-y-3.5 text-sm text-slate-500 font-medium">
-              <li><Link to="/features" className="hover:text-indigo-600 transition-colors">Features</Link></li>
-              <li><Link to="/pricing" className="hover:text-indigo-600 transition-colors">Pricing</Link></li>
-              <li><Link to="/listings" className="hover:text-indigo-600 transition-colors">Rule Engine</Link></li>
-              <li><Link to="/signup" className="hover:text-indigo-600 transition-colors">Free Trial</Link></li>
+              <li><Link to="/features" className="hover:text-teal-600 transition-colors">Features</Link></li>
+              <li><Link to="/pricing" className="hover:text-teal-600 transition-colors">Pricing</Link></li>
+              <li><Link to="/listings" className="hover:text-teal-600 transition-colors">Rule Engine</Link></li>
+              <li><Link to="/signup" className="hover:text-teal-600 transition-colors">Free Trial</Link></li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-bold text-slate-900 mb-6 text-sm tracking-tight">Company</h4>
             <ul className="space-y-3.5 text-sm text-slate-500 font-medium">
-              <li><Link to="/privacy-policy" className="hover:text-indigo-600 transition-colors">Privacy Policy</Link></li>
-              <li><Link to="/terms-conditions" className="hover:text-indigo-600 transition-colors">Terms of Service</Link></li>
-              <li><Link to="/refund-policy" className="hover:text-indigo-600 transition-colors">Refund Policy</Link></li>
-              <li><Link to="/shipping-policy" className="hover:text-indigo-600 transition-colors">Shipping & Delivery Policy</Link></li>
+              <li><Link to="/privacy-policy" className="hover:text-teal-600 transition-colors">Privacy Policy</Link></li>
+              <li><Link to="/terms-conditions" className="hover:text-teal-600 transition-colors">Terms of Service</Link></li>
+              <li><Link to="/refund-policy" className="hover:text-teal-600 transition-colors">Refund Policy</Link></li>
+              <li><Link to="/shipping-policy" className="hover:text-teal-600 transition-colors">Shipping & Delivery Policy</Link></li>
             </ul>
           </div>
 
@@ -51,7 +51,7 @@ const Footer = () => {
             <h4 className="font-bold text-slate-900 mb-6 text-sm tracking-tight">Contact</h4>
             <ul className="space-y-3.5 text-sm text-slate-500 font-medium">
               <li>
-                <a href="mailto:support@elister.ai" className="flex items-center gap-2 hover:text-indigo-600 transition-colors">
+                <a href="mailto:support@elister.ai" className="flex items-center gap-2 hover:text-teal-600 transition-colors">
                   <Mail size={14} className="text-slate-400" /> support@elister.ai
                 </a>
               </li>
@@ -63,7 +63,7 @@ const Footer = () => {
         <div className="pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400 gap-4">
           <p>
             © 2026{' '}
-            <a href="https://www.elister.ai/" className="hover:text-indigo-600 transition-colors">
+            <a href="https://www.elister.ai/" className="hover:text-teal-600 transition-colors">
               Elister.ai
             </a>{' '}
             By Kreatelist Infotech Private Limited. All rights reserved.

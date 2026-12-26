@@ -1,7 +1,7 @@
 /* eLister AI immersive scroll-film site - ported from the user's "eLister AI immersive site"
    build. Scoped under .sj-root / body.sj-page and sj- prefixed class names so none of this can
    leak into any other page in the app (same reasoning as the previous scroll-film page). */
-:root{--ink:#04061a;--glass:rgba(9,12,44,.72);--line:rgba(160,155,255,.24);--sjtext:#fff;--muted:#b9bbe4;--v1:#4a35e8;--v2:#a53bff;--blue:#3b6bff;--ok:#3be0a0;--display:Poppins,"Segoe UI",system-ui,sans-serif;--sjbody:Inter,"Segoe UI",system-ui,sans-serif}
+:root{--ink:#062c30;--glass:rgba(6,44,48,.72);--line:rgba(130,236,228,.24);--sjtext:#fff;--muted:#a9d3d0;--v1:#0fa3a8;--v2:#2ed4c7;--blue:#0b6b6e;--ok:#3be0a0;--display:Poppins,"Segoe UI",system-ui,sans-serif;--sjbody:Inter,"Segoe UI",system-ui,sans-serif}
 
 body.sj-page{background:var(--ink);overflow-x:clip}
 .sj-root{color:var(--sjtext);font-family:var(--sjbody);-webkit-font-smoothing:antialiased}
@@ -14,7 +14,7 @@ body.sj-page{background:var(--ink);overflow-x:clip}
 
 #sj-stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--ink)}
 #sj-bg{position:absolute;inset:-8%;width:116%;height:116%;filter:blur(40px) brightness(.55) saturate(1.25)}
-.sj-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform;background:#04061a url(/poster-v2.jpg) center/cover}
+.sj-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform;background:#062c30 url(/poster-v2.jpg) center/cover}
 :root{--vt:calc(var(--vh)*13);--vb:calc(var(--vh)*13 + 56.25vw)}
 .sj-portrait .sj-film{object-fit:contain;background:none}
 .sj-portrait .sj-col,.sj-portrait .sj-intro,.sj-portrait .sj-exp,.sj-portrait .sj-chips,.sj-portrait #sj-end,.sj-portrait #sj-scrim,.sj-portrait #sj-turn,.sj-lite.sj-portrait #sj-turn{display:none!important}
@@ -131,7 +131,7 @@ body.sj-page{background:var(--ink);overflow-x:clip}
 .sj-lite:not(.sj-portrait) .sj-exp{width:calc(100vw - 200px);margin:0 0 0 14px;padding:11px 16px;gap:12px}
 .sj-lite:not(.sj-portrait) .sj-exp b{font-size:16px}.sj-lite:not(.sj-portrait) .sj-exp span:last-child{font-size:13.5px;line-height:1.4}
 .sj-lite:not(.sj-portrait) .sj-intro{padding:0 22vw}
-.sj-lite.sj-portrait #sj-turn{display:block;position:fixed;left:0;right:0;top:calc(var(--vt) - 26px);z-index:11;text-align:center;font:500 11px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#b9bbe4;pointer-events:none}
+.sj-lite.sj-portrait #sj-turn{display:block;position:fixed;left:0;right:0;top:calc(var(--vt) - 26px);z-index:11;text-align:center;font:500 11px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#a9d3d0;pointer-events:none}
 .sj-coarse .sj-card,.sj-coarse .sj-exp,.sj-coarse .sj-mk div{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(9,12,44,.93)}
 
 /* ============ DETAILS: what eLister is, what you get, pricing ============ */
@@ -193,7 +193,7 @@ body.sj-page{background:var(--ink);overflow-x:clip}
 .sj-note{text-align:center;font-size:14px;margin-top:22px}
 .sj-calc{margin-top:30px;padding:30px}
 .sj-calc label{font:500 18px/1.3 var(--display)}.sj-calc label b{font-weight:700;font-size:26px;font-variant-numeric:tabular-nums;margin-left:6px}
-.sj-calc input{width:100%;margin:20px 0 6px;accent-color:#a53bff;height:28px}
+.sj-calc input{width:100%;margin:20px 0 6px;accent-color:#2ed4c7;height:28px}
 .sj-outs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
 .sj-outs small{display:block;font:600 11px/1 var(--display);letter-spacing:.18em;color:#9da0cf}
 .sj-outs b{display:block;font:700 clamp(30px,3.4vw,46px)/1.15 var(--display);margin:10px 0 6px;font-variant-numeric:tabular-nums}

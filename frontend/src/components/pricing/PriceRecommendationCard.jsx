@@ -167,7 +167,7 @@ export default function PriceRecommendationCard({
       <button
         type="button"
         onClick={() => fetchPriceRecommendation()}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-sm transition-all duration-150 hover:shadow"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white shadow-sm transition-all duration-150 hover:shadow"
       >
         <Sparkles className="w-3.5 h-3.5 text-amber-300" />
         <span>Suggest Market Price</span>

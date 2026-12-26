@@ -94,7 +94,7 @@ const AdminSettings = () => {
 
       {/* Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-100 shadow-sm relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-50/20 rounded-full -mr-32 -mt-32 blur-2xl" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-teal-50/20 rounded-full -mr-32 -mt-32 blur-2xl" />
         <div className="relative">
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">System Settings</h1>
           <p className="text-slate-500 font-medium text-xs mt-1">Control system variables, configure remote endpoints, and manage databases.</p>
@@ -113,7 +113,7 @@ const AdminSettings = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`w-full flex items-center justify-between gap-3 p-4 rounded-2xl text-left transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-indigo-600 text-white font-bold shadow-md shadow-indigo-100'
+                    ? 'bg-teal-600 text-white font-bold shadow-md shadow-teal-100'
                     : 'text-slate-600 hover:bg-slate-50 font-semibold'
                 }`}
               >
@@ -125,7 +125,7 @@ const AdminSettings = () => {
                     <h4 className={`text-xs leading-tight truncate ${isActive ? 'text-white font-black' : 'text-slate-800 font-black'}`}>
                       {tab.name}
                     </h4>
-                    <p className={`text-[10px] font-semibold mt-0.5 truncate ${isActive ? 'text-indigo-100' : 'text-slate-400'}`}>{tab.desc}</p>
+                    <p className={`text-[10px] font-semibold mt-0.5 truncate ${isActive ? 'text-teal-100' : 'text-slate-400'}`}>{tab.desc}</p>
                   </div>
                 </div>
                 <ChevronRight size={16} className={`shrink-0 ${isActive ? 'text-white' : 'text-slate-400'}`} />
@@ -173,7 +173,7 @@ const AdminSettings = () => {
                             value={settings.platformName}
                             onChange={handleInputChange}
                             required
-                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all"
+                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all"
                           />
                         </div>
                         <div className="space-y-1.5">
@@ -184,7 +184,7 @@ const AdminSettings = () => {
                             value={settings.supportEmail}
                             onChange={handleInputChange}
                             required
-                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all"
+                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all"
                           />
                         </div>
                       </div>
@@ -202,7 +202,7 @@ const AdminSettings = () => {
                             onChange={handleInputChange}
                             className="sr-only peer"
                           />
-                          <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                          <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-teal-600"></div>
                         </label>
                       </div>
                     </div>
@@ -217,7 +217,7 @@ const AdminSettings = () => {
                             name="dbBackupSchedule"
                             value={settings.dbBackupSchedule}
                             onChange={handleInputChange}
-                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 cursor-pointer"
+                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 cursor-pointer"
                           >
                             <option value="hourly">Every Hour</option>
                             <option value="daily">Every 24 Hours (Daily)</option>
@@ -233,7 +233,7 @@ const AdminSettings = () => {
                             onChange={handleInputChange}
                             required
                             min="1"
-                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all"
+                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all"
                           />
                         </div>
                       </div>
@@ -250,7 +250,7 @@ const AdminSettings = () => {
                           onClick={() => handleTestConnection('db')}
                           disabled={testingConnection !== null}
                           icon={testingConnection === 'db' ? <Loader2 className="animate-spin" size={12} /> : <RefreshCw size={12} />}
-                          className="!bg-indigo-50 hover:!bg-indigo-100/80 !text-indigo-600 border border-indigo-100 shrink-0 self-start sm:self-center"
+                          className="!bg-teal-50 hover:!bg-teal-100/80 !text-teal-600 border border-teal-100 shrink-0 self-start sm:self-center"
                         >
                           Run Cluster Check
                         </Button>
@@ -269,7 +269,7 @@ const AdminSettings = () => {
                             value={settings.ebayDailyLimit}
                             onChange={handleInputChange}
                             required
-                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500"
+                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500"
                           />
                         </div>
                         <div className="space-y-1.5">
@@ -280,7 +280,7 @@ const AdminSettings = () => {
                             value={settings.ebayRetryAttempts}
                             onChange={handleInputChange}
                             required
-                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500"
+                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500"
                           />
                         </div>
                         <div className="space-y-1.5">
@@ -291,7 +291,7 @@ const AdminSettings = () => {
                             value={settings.ebaySyncInterval}
                             onChange={handleInputChange}
                             required
-                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500"
+                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500"
                           />
                         </div>
                       </div>
@@ -309,7 +309,7 @@ const AdminSettings = () => {
                             value={settings.securitySessionTimeout}
                             onChange={handleInputChange}
                             required
-                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10"
+                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10"
                           />
                         </div>
                         <div className="space-y-1.5">
@@ -320,7 +320,7 @@ const AdminSettings = () => {
                             value={settings.securityPasswordExpiry}
                             onChange={handleInputChange}
                             required
-                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10"
+                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10"
                           />
                         </div>
                       </div>
@@ -338,7 +338,7 @@ const AdminSettings = () => {
                             onChange={handleInputChange}
                             className="sr-only peer"
                           />
-                          <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                          <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-teal-600"></div>
                         </label>
                       </div>
                     </div>
@@ -355,7 +355,7 @@ const AdminSettings = () => {
                             value={settings.emailSenderName}
                             onChange={handleInputChange}
                             required
-                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10"
+                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10"
                           />
                         </div>
                         <div className="space-y-1.5">
@@ -366,7 +366,7 @@ const AdminSettings = () => {
                             value={settings.emailSenderAddress}
                             onChange={handleInputChange}
                             required
-                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10"
+                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10"
                           />
                         </div>
                       </div>
@@ -384,7 +384,7 @@ const AdminSettings = () => {
                             value={settings.awsS3Region}
                             onChange={handleInputChange}
                             required
-                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10"
+                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10"
                           />
                         </div>
                         <div className="space-y-1.5">
@@ -395,7 +395,7 @@ const AdminSettings = () => {
                             value={settings.awsS3Bucket}
                             onChange={handleInputChange}
                             required
-                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10"
+                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10"
                           />
                         </div>
                         <div className="space-y-1.5">
@@ -408,7 +408,7 @@ const AdminSettings = () => {
                             required
                             min="1"
                             max="20"
-                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10"
+                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10"
                           />
                         </div>
                       </div>
@@ -425,7 +425,7 @@ const AdminSettings = () => {
                           onClick={() => handleTestConnection('aws')}
                           disabled={testingConnection !== null}
                           icon={testingConnection === 'aws' ? <Loader2 className="animate-spin" size={12} /> : <RefreshCw size={12} />}
-                          className="!bg-indigo-50 hover:!bg-indigo-100/80 !text-indigo-600 border border-indigo-100 shrink-0 self-start sm:self-center"
+                          className="!bg-teal-50 hover:!bg-teal-100/80 !text-teal-600 border border-teal-100 shrink-0 self-start sm:self-center"
                         >
                           Test AWS Sync
                         </Button>

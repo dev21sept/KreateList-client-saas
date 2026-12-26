@@ -107,8 +107,8 @@ const Login = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full -z-10">
-          <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-indigo-100/40 blur-[120px] rounded-full"></div>
-          <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-violet-100/40 blur-[120px] rounded-full"></div>
+          <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-teal-100/40 blur-[120px] rounded-full"></div>
+          <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-teal-100/40 blur-[120px] rounded-full"></div>
         </div>
 
         <motion.div
@@ -119,7 +119,7 @@ const Login = () => {
         >
           <div className="text-center mb-10">
             <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Verify your email</h2>
-            <p className="mt-2 text-slate-600">Enter the 6-digit OTP code sent to <span className="font-semibold text-indigo-600">{registeredEmail}</span></p>
+            <p className="mt-2 text-slate-600">Enter the 6-digit OTP code sent to <span className="font-semibold text-teal-600">{registeredEmail}</span></p>
           </div>
 
           <div className="bg-white p-8 md:p-10 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100">
@@ -165,7 +165,7 @@ const Login = () => {
                 Didn't receive the code?{' '}
                 <button
                   onClick={handleResendOtp}
-                  className="text-indigo-600 font-bold hover:underline cursor-pointer"
+                  className="text-teal-600 font-bold hover:underline cursor-pointer"
                 >
                   Resend OTP
                 </button>
@@ -181,8 +181,8 @@ const Login = () => {
     <div className="min-h-screen flex items-center justify-center bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       {/* Decorative background elements */}
       <div className="absolute top-0 left-0 w-full h-full -z-10">
-        <div className="absolute top-[-20%] right-[-10%] w-[50%] h-[50%] bg-indigo-100/40 blur-[120px] rounded-full"></div>
-        <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-violet-100/40 blur-[120px] rounded-full"></div>
+        <div className="absolute top-[-20%] right-[-10%] w-[50%] h-[50%] bg-teal-100/40 blur-[120px] rounded-full"></div>
+        <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-teal-100/40 blur-[120px] rounded-full"></div>
       </div>
 
       <motion.div
@@ -225,7 +225,7 @@ const Login = () => {
             <div className="space-y-2">
               <div className="flex items-center justify-between ml-1">
                 <label className="text-sm font-semibold text-slate-700">Password</label>
-                <Link to="/forgot-password" size="sm" className="text-xs font-bold text-indigo-600 hover:underline">
+                <Link to="/forgot-password" size="sm" className="text-xs font-bold text-teal-600 hover:underline">
                   Forgot password?
                 </Link>
               </div>
@@ -257,7 +257,7 @@ const Login = () => {
                 type="checkbox"
                 checked={formData.rememberMe}
                 onChange={handleChange}
-                className="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500"
+                className="w-4 h-4 text-teal-600 border-slate-300 rounded focus:ring-teal-500"
               />
               <label htmlFor="rememberMe" className="ml-3 block text-sm text-slate-600">
                 Remember me for 30 days
@@ -279,7 +279,7 @@ const Login = () => {
           <div className="mt-8 pt-8 border-t border-slate-100 text-center">
             <p className="text-slate-600">
               Don't have an account?{' '}
-              <Link to={`/signup${window.location.search}`} className="text-indigo-600 font-bold hover:underline">
+              <Link to={`/signup${window.location.search}`} className="text-teal-600 font-bold hover:underline">
                 Create account
               </Link>
             </p>

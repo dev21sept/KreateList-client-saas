@@ -70,7 +70,7 @@ const Analytics = () => {
       <div className="flex items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
-            <BarChart3 size={22} className="text-indigo-600" />
+            <BarChart3 size={22} className="text-teal-600" />
             Analytics
           </h1>
           <p className="text-slate-400 text-xs font-bold mt-1">Live performance metrics pulled from your listing database.</p>
@@ -169,7 +169,7 @@ const Analytics = () => {
                             disabled={savingThis}
                             onChange={(e) => handleFieldEdit(row._id, 'shippingLabelCost', e.target.value)}
                             onBlur={() => handleFieldSave(row, 'shippingLabelCost')}
-                            className="w-20 h-7 pl-4 pr-2 text-right bg-slate-50 border border-slate-200 rounded-lg text-[11px] font-bold text-slate-700 outline-none focus:border-indigo-400 disabled:opacity-50"
+                            className="w-20 h-7 pl-4 pr-2 text-right bg-slate-50 border border-slate-200 rounded-lg text-[11px] font-bold text-slate-700 outline-none focus:border-teal-400 disabled:opacity-50"
                           />
                         </div>
                       </td>
@@ -184,7 +184,7 @@ const Analytics = () => {
                             disabled={savingThis}
                             onChange={(e) => handleFieldEdit(row._id, 'cogsAmount', e.target.value)}
                             onBlur={() => handleFieldSave(row, 'cogsAmount')}
-                            className="w-20 h-7 pl-4 pr-2 text-right bg-slate-50 border border-slate-200 rounded-lg text-[11px] font-bold text-slate-700 outline-none focus:border-indigo-400 disabled:opacity-50"
+                            className="w-20 h-7 pl-4 pr-2 text-right bg-slate-50 border border-slate-200 rounded-lg text-[11px] font-bold text-slate-700 outline-none focus:border-teal-400 disabled:opacity-50"
                           />
                         </div>
                       </td>

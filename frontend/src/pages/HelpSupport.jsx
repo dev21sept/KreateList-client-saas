@@ -147,7 +147,7 @@ const HelpSupport = () => {
       {/* HEADER SECTION */}
       {!isDashboard ? (
         <div className="text-center space-y-4 max-w-2xl mx-auto">
-          <span className="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-[10px] font-black text-indigo-600 uppercase tracking-widest">
+          <span className="px-3 py-1 rounded-full bg-teal-50 border border-teal-100 text-[10px] font-black text-teal-600 uppercase tracking-widest">
             Help Center
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">How can we help you?</h1>
@@ -164,7 +164,7 @@ const HelpSupport = () => {
           <div className="flex gap-3">
             <a 
               href="mailto:support@elister.ai" 
-              className="flex items-center gap-2 px-4 py-2.5 bg-[#f4f5ff] hover:bg-indigo-100/50 text-indigo-600 text-xs font-black rounded-2xl transition-all cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2.5 bg-[#f4f5ff] hover:bg-teal-100/50 text-teal-600 text-xs font-black rounded-2xl transition-all cursor-pointer"
             >
               <Mail size={14} />
               Email Support
@@ -189,7 +189,7 @@ const HelpSupport = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search for questions, terms, features..."
-                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-100 focus:bg-white rounded-2xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all placeholder:text-slate-400"
+                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-100 focus:bg-white rounded-2xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all placeholder:text-slate-400"
               />
             </div>
 
@@ -229,7 +229,7 @@ const HelpSupport = () => {
                       <span className="text-xs font-extrabold text-slate-800 pr-4">{faq.question}</span>
                       <ChevronDown 
                         size={16} 
-                        className={`text-slate-450 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-indigo-600' : ''}`}
+                        className={`text-slate-450 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-teal-600' : ''}`}
                       />
                     </button>
                     
@@ -266,7 +266,7 @@ const HelpSupport = () => {
           {/* Quick Contact cards */}
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-white border border-[#f1f3f9] p-4.5 rounded-2xl shadow-xs text-center space-y-2">
-              <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-650 flex items-center justify-center mx-auto">
+              <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-650 flex items-center justify-center mx-auto">
                 <MessageSquare size={16} />
               </div>
               <h4 className="text-[11px] font-black text-slate-800 uppercase tracking-wider">Live Chat</h4>
@@ -286,7 +286,7 @@ const HelpSupport = () => {
                 <BookOpen size={16} />
               </div>
               <h4 className="text-[11px] font-black text-slate-800 uppercase tracking-wider">Documentation</h4>
-              <span className="inline-flex items-center text-[9px] font-black text-indigo-600">
+              <span className="inline-flex items-center text-[9px] font-black text-teal-600">
                 Read Guides <ArrowRight size={10} className="ml-0.5" />
               </span>
             </a>
@@ -330,7 +330,7 @@ const HelpSupport = () => {
                       value={formData.name}
                       onChange={handleInputChange}
                       placeholder="Your full name"
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-100 focus:bg-white rounded-xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all placeholder:text-slate-450"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-100 focus:bg-white rounded-xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all placeholder:text-slate-450"
                     />
                   </div>
 
@@ -344,7 +344,7 @@ const HelpSupport = () => {
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="name@email.com"
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-100 focus:bg-white rounded-xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all placeholder:text-slate-450"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-100 focus:bg-white rounded-xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all placeholder:text-slate-450"
                     />
                   </div>
 
@@ -355,7 +355,7 @@ const HelpSupport = () => {
                       name="category"
                       value={formData.category}
                       onChange={handleInputChange}
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-xs font-extrabold text-slate-700 cursor-pointer outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-100 rounded-xl text-xs font-extrabold text-slate-700 cursor-pointer outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all"
                     >
                       <option value="technical">Technical Support</option>
                       <option value="billing">Billing & Plan Inquiry</option>
@@ -374,7 +374,7 @@ const HelpSupport = () => {
                       value={formData.subject}
                       onChange={handleInputChange}
                       placeholder="Brief topic header"
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-100 focus:bg-white rounded-xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all placeholder:text-slate-450"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-100 focus:bg-white rounded-xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all placeholder:text-slate-450"
                     />
                   </div>
 
@@ -388,7 +388,7 @@ const HelpSupport = () => {
                       value={formData.message}
                       onChange={handleInputChange}
                       placeholder="Describe your issue or query in detail..."
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-100 focus:bg-white rounded-xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all placeholder:text-slate-450 resize-none"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-100 focus:bg-white rounded-xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500/10 focus:border-teal-500 transition-all placeholder:text-slate-450 resize-none"
                     />
                   </div>
                 </div>
@@ -396,7 +396,7 @@ const HelpSupport = () => {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white font-extrabold rounded-2xl flex items-center justify-center gap-2 text-xs transition-all active:scale-[0.98] shadow-md shadow-indigo-100 cursor-pointer mt-2"
+                  className="w-full py-2.5 bg-teal-600 hover:bg-teal-700 disabled:bg-teal-400 text-white font-extrabold rounded-2xl flex items-center justify-center gap-2 text-xs transition-all active:scale-[0.98] shadow-md shadow-teal-100 cursor-pointer mt-2"
                 >
                   <Send size={14} />
                   {submitting ? 'Submitting Ticket...' : 'Submit Support Ticket'}
@@ -419,7 +419,7 @@ const HelpSupport = () => {
           <div className="flex justify-center gap-4 relative z-10">
             <button 
               onClick={() => navigate('/signup')}
-              className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 rounded-xl text-xs font-bold transition-all shadow-lg shadow-indigo-500/20"
+              className="px-6 py-3 bg-teal-600 hover:bg-teal-700 rounded-xl text-xs font-bold transition-all shadow-lg shadow-teal-500/20"
             >
               Get Started Free
             </button>

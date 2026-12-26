@@ -173,7 +173,7 @@ export default function Automation() {
               type="button"
               onClick={() => setPlatform(p)}
               className={`px-3.5 h-8 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 ${
-                platform === p ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                platform === p ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
               {PLATFORM_META[p].label}
@@ -211,7 +211,7 @@ export default function Automation() {
           return (
             <div key={feature} className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
               <div className="flex items-center justify-between">
-                <span className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <span className="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
                   <Icon size={16} />
                 </span>
                 {available ? (
@@ -219,7 +219,7 @@ export default function Automation() {
                     type="button"
                     disabled={!connected[platform] || savingFeature === feature}
                     onClick={() => handleToggleEnabled(feature, !s?.enabled)}
-                    className={`relative w-10 h-5.5 rounded-full transition-colors ${s?.enabled ? 'bg-indigo-600' : 'bg-slate-200'} disabled:opacity-50`}
+                    className={`relative w-10 h-5.5 rounded-full transition-colors ${s?.enabled ? 'bg-teal-600' : 'bg-slate-200'} disabled:opacity-50`}
                   >
                     <span className={`absolute top-0.5 left-0.5 w-4.5 h-4.5 bg-white rounded-full shadow transition-transform ${s?.enabled ? 'translate-x-4.5' : ''}`} />
                   </button>
