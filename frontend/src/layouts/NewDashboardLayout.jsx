@@ -343,7 +343,7 @@ const NewDashboardLayout = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#062c30] to-[#041e21] flex font-sans antialiased text-slate-900">
+    <div className="min-h-screen bg-[#d9faf6] flex font-sans antialiased text-slate-900">
 
       {/* DESKTOP SIDEBAR */}
       <aside

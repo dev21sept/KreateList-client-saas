@@ -120,7 +120,7 @@ const DashboardLayout = ({ isAdmin = false }) => {
   const aiFetchPct = aiFetchLimit > 0 ? Math.min(100, (listingsCount / aiFetchLimit) * 100) : 0;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#062c30] to-[#041e21] flex font-sans antialiased text-slate-900">
+    <div className="min-h-screen bg-[#d9faf6] flex font-sans antialiased text-slate-900">
       {/* Sidebar */}
       <aside
         className={`fixed inset-y-0 left-0 z-45 bg-surface border-r border-border transition-all duration-300 ${
