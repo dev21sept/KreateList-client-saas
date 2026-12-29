@@ -5,8 +5,10 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 import './Home.filmScroll.css';
 
 // ============ Film chapters: ported 1:1 from the "eLister AI immersive site" build ============
-const DUR = 52;
-const START = [0, 3.63, 6.1, 15.1, 21.1, 29.1, 39.6, 46.5, DUR];
+// Chapter cut-points were authored against the original 52s edit; the new teal promo film runs
+// 52.5s, so they're scaled by that same ratio to keep each chapter's share of the timeline.
+const DUR = 52.5;
+const START = [0, 3.66, 6.16, 15.25, 21.3, 29.38, 39.98, 46.95, DUR];
 const VH = [150, 300, 240, 180, 220, 250, 190, 130];
 const NAMES = ['Find it', 'Snap it', 'AI listing', 'Review', 'Cross-list', 'Dashboard', 'The sale', 'eLister AI'];
 const TOT = VH.reduce((a, b) => a + b, 0);
@@ -25,7 +27,7 @@ const timeAt = (p) => {
 // windows, a lighter 16:9 for phones held sideways, and the 9:16 film whenever the window is
 // portrait. Turning the phone swaps films on the same frame.
 const FILE = { p: '/film_p.mp4', hd: '/film.mp4', m: '/film_m.mp4', v: '/film_v.mp4' };
-const EST = { p: 4.2e6, hd: 28.3e6, m: 10e6, v: 8e6 };
+const EST = { p: 1.3e6, hd: 13.3e6, m: 3.1e6, v: 4e6 };
 
 const Reveal = ({ children, className = '', style: styleProp, as: Tag = 'div', ...rest }) => {
   const ref = useRef(null);
