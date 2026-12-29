@@ -555,26 +555,30 @@ async function publishToDepop(listing, depopAccount) {
 // -------------------------------------------------------------
 // Poshmark Backend Publisher
 // -------------------------------------------------------------
-// Poshmark only accepts these 15 color ids (from poshmark_initializers.json) - anything else
+// Poshmark only accepts these 15 colors (from poshmark_initializers.json) - anything else
 // (e.g. "Beige", "Navy", "Multicolor") is rejected by their API with "Invalid color X" and fails
 // the whole publish, so map common synonyms onto the nearest accepted color and drop the rest.
-const POSHMARK_VALID_COLORS = new Set(['red', 'pink', 'orange', 'yellow', 'green', 'blue', 'purple', 'gold', 'silver', 'black', 'gray', 'white', 'cream', 'brown', 'tan']);
+// Poshmark's own create-listing form (and poshmark_initializers.json's "name" field) sends the
+// Title-Case display name ("Blue"), not the lowercase "message_id" ("blue") - sending the latter
+// is itself an "Invalid color" value, so every mapped result below is Title Case.
+const POSHMARK_VALID_COLORS = ['Red', 'Pink', 'Orange', 'Yellow', 'Green', 'Blue', 'Purple', 'Gold', 'Silver', 'Black', 'Gray', 'White', 'Cream', 'Brown', 'Tan'];
+const POSHMARK_VALID_COLOR_SET = new Set(POSHMARK_VALID_COLORS.map((c) => c.toLowerCase()));
 const POSHMARK_COLOR_SYNONYMS = {
-  beige: 'tan', khaki: 'tan', sand: 'tan', taupe: 'tan', camel: 'tan', nude: 'tan', wheat: 'tan',
-  ivory: 'cream', offwhite: 'cream', eggshell: 'cream', bone: 'cream',
-  maroon: 'red', burgundy: 'red', wine: 'red', crimson: 'red', rust: 'red',
-  navy: 'blue', teal: 'blue', turquoise: 'blue', cyan: 'blue', denim: 'blue',
-  lime: 'green', olive: 'green', mint: 'green', emerald: 'green', sage: 'green',
-  magenta: 'pink', fuchsia: 'pink', rose: 'pink', coral: 'pink', salmon: 'pink',
-  lavender: 'purple', violet: 'purple', plum: 'purple', lilac: 'purple',
-  grey: 'gray', charcoal: 'gray', slate: 'gray',
-  mustard: 'yellow',
+  beige: 'Tan', khaki: 'Tan', sand: 'Tan', taupe: 'Tan', camel: 'Tan', nude: 'Tan', wheat: 'Tan',
+  ivory: 'Cream', offwhite: 'Cream', eggshell: 'Cream', bone: 'Cream',
+  maroon: 'Red', burgundy: 'Red', wine: 'Red', crimson: 'Red', rust: 'Red',
+  navy: 'Blue', teal: 'Blue', turquoise: 'Blue', cyan: 'Blue', denim: 'Blue',
+  lime: 'Green', olive: 'Green', mint: 'Green', emerald: 'Green', sage: 'Green',
+  magenta: 'Pink', fuchsia: 'Pink', rose: 'Pink', coral: 'Pink', salmon: 'Pink',
+  lavender: 'Purple', violet: 'Purple', plum: 'Purple', lilac: 'Purple',
+  grey: 'Gray', charcoal: 'Gray', slate: 'Gray',
+  mustard: 'Yellow',
   multicolor: null, multi: null, clear: null, transparent: null
 };
 function mapPoshmarkColor(raw) {
   const c = String(raw || '').trim().toLowerCase().replace(/[^a-z]/g, '');
   if (!c) return null;
-  if (POSHMARK_VALID_COLORS.has(c)) return c;
+  if (POSHMARK_VALID_COLOR_SET.has(c)) return c.charAt(0).toUpperCase() + c.slice(1);
   if (c in POSHMARK_COLOR_SYNONYMS) return POSHMARK_COLOR_SYNONYMS[c];
   return null;
 }
