@@ -234,7 +234,7 @@ const AuthPage = () => {
     <form onSubmit={handleLoginSubmit} className="space-y-5">
       <div>
         <a href={getLandingUrl('/')} className="inline-flex items-center mb-4">
-          <img src="/logo.png" alt="Elister.ai" className="h-9 w-auto object-contain" />
+          <img src="/logo.png" alt="Elister.ai" className="h-11 w-auto object-contain" />
         </a>
         <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">Welcome back</h2>
         <p className="mt-1 text-slate-600 text-sm">Please enter your details to sign in.</p>
@@ -290,7 +290,7 @@ const AuthPage = () => {
     <form onSubmit={handleSignupSubmit} className="space-y-5">
       <div>
         <a href={getLandingUrl('/')} className="inline-flex items-center mb-4">
-          <img src="/logo.png" alt="Elister.ai" className="h-9 w-auto object-contain" />
+          <img src="/logo.png" alt="Elister.ai" className="h-11 w-auto object-contain" />
         </a>
         <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">Create your account</h2>
         <p className="mt-1 text-slate-600 text-sm">Start your 14-day free trial. No credit card required.</p>

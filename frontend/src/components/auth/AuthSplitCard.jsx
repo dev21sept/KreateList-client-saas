@@ -33,7 +33,7 @@ const BrandPanel = ({ mode, onToggle, reduceMotion, mx, my }) => (
     <Sphere className="w-20 h-20 bottom-10 right-2" mx={mx} my={my} factor={-14} reduceMotion={reduceMotion} />
     <Sphere className="w-14 h-14 top-1/2 left-1/3" mx={mx} my={my} factor={18} reduceMotion={reduceMotion} />
 
-    <img src="/word_light.png" alt="elister.ai" className="h-7 w-auto mb-6 brightness-0 invert" />
+    <img src="/icon.png" alt="" className="h-16 w-auto mb-6 brightness-0 invert" />
     <h3 className="text-2xl font-extrabold text-white tracking-tight">
       {mode === 'login' ? 'New here?' : 'Already with us?'}
     </h3>
