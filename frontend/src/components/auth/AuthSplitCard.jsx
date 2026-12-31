@@ -33,9 +33,8 @@ const BrandPanel = ({ mode, onToggle, reduceMotion, mx, my }) => (
   <div className="relative h-full w-full overflow-hidden flex flex-col items-center justify-center text-center px-8 py-10">
     <Sphere className="w-28 h-28 -top-8 -left-6" mx={mx} my={my} factor={10} reduceMotion={reduceMotion} />
     <Sphere className="w-20 h-20 bottom-10 right-2" mx={mx} my={my} factor={-14} reduceMotion={reduceMotion} />
-    <Sphere className="w-14 h-14 top-1/2 left-1/3" mx={mx} my={my} factor={18} reduceMotion={reduceMotion} />
 
-    <img src="/icon.png" alt="" className="h-16 w-auto mb-6" />
+    <img src="/logo.png" alt="elister.ai" className="h-10 w-auto mb-6 object-contain" />
     <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">
       {mode === 'login' ? 'New here?' : 'Already with us?'}
     </h3>

@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import { motion } from 'framer-motion';
 import { Eye, EyeOff, Lock, Mail, User, Phone, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { getLandingUrl } from '../utils/urls';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import Button from '../components/ui/Button';
 import AuthSplitCard from '../components/auth/AuthSplitCard';
@@ -233,9 +232,6 @@ const AuthPage = () => {
   const loginContent = (
     <form onSubmit={handleLoginSubmit} className="space-y-5">
       <div>
-        <a href={getLandingUrl('/')} className="inline-flex items-center mb-4">
-          <img src="/logo_dark.png" alt="Elister.ai" className="h-11 w-auto object-contain" />
-        </a>
         <h2 className="text-2xl font-extrabold text-white tracking-tight">Welcome back</h2>
         <p className="mt-1 text-teal-100 text-sm">Please enter your details to sign in.</p>
       </div>
@@ -289,9 +285,6 @@ const AuthPage = () => {
   const signupContent = (
     <form onSubmit={handleSignupSubmit} className="space-y-5">
       <div>
-        <a href={getLandingUrl('/')} className="inline-flex items-center mb-4">
-          <img src="/logo_dark.png" alt="Elister.ai" className="h-11 w-auto object-contain" />
-        </a>
         <h2 className="text-2xl font-extrabold text-white tracking-tight">Create your account</h2>
         <p className="mt-1 text-teal-100 text-sm">Start your 14-day free trial. No credit card required.</p>
       </div>
