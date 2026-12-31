@@ -19,7 +19,7 @@ const Sphere = ({ className, mx, my, factor, reduceMotion }) => {
   const y = useTransform(my, (v) => v * factor);
   return (
     <motion.div
-      className={`absolute rounded-full bg-white/15 backdrop-blur-sm ${className}`}
+      className={`absolute rounded-full bg-teal-500/10 backdrop-blur-sm ${className}`}
       style={reduceMotion ? undefined : { x, y }}
       animate={reduceMotion ? undefined : { y: ['-6%', '6%', '-6%'] }}
       transition={reduceMotion ? undefined : { duration: 6 + factor, repeat: Infinity, ease: 'easeInOut' }}
@@ -27,17 +27,19 @@ const Sphere = ({ className, mx, my, factor, reduceMotion }) => {
   );
 };
 
+// Brand panel now lives on the plain white side (form fields moved to the colored side), so it
+// uses the colored icon/dark text instead of the white-on-teal treatment it used to need.
 const BrandPanel = ({ mode, onToggle, reduceMotion, mx, my }) => (
   <div className="relative h-full w-full overflow-hidden flex flex-col items-center justify-center text-center px-8 py-10">
     <Sphere className="w-28 h-28 -top-8 -left-6" mx={mx} my={my} factor={10} reduceMotion={reduceMotion} />
     <Sphere className="w-20 h-20 bottom-10 right-2" mx={mx} my={my} factor={-14} reduceMotion={reduceMotion} />
     <Sphere className="w-14 h-14 top-1/2 left-1/3" mx={mx} my={my} factor={18} reduceMotion={reduceMotion} />
 
-    <img src="/icon.png" alt="" className="h-16 w-auto mb-6 brightness-0 invert" />
-    <h3 className="text-2xl font-extrabold text-white tracking-tight">
+    <img src="/icon.png" alt="" className="h-16 w-auto mb-6" />
+    <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">
       {mode === 'login' ? 'New here?' : 'Already with us?'}
     </h3>
-    <p className="mt-3 text-sm text-white/80 max-w-[26ch]">
+    <p className="mt-3 text-sm text-slate-600 max-w-[26ch]">
       {mode === 'login'
         ? 'Create a free account and start cross-listing in minutes.'
         : 'Sign in to pick up right where you left off.'}
@@ -45,7 +47,7 @@ const BrandPanel = ({ mode, onToggle, reduceMotion, mx, my }) => (
     <button
       type="button"
       onClick={onToggle}
-      className="mt-7 px-7 py-3 rounded-2xl border-2 border-white/70 text-white font-bold text-sm hover:bg-white/10 transition-colors cursor-pointer"
+      className="mt-7 px-7 py-3 rounded-2xl border-2 border-teal-600 text-teal-700 font-bold text-sm hover:bg-teal-50 transition-colors cursor-pointer"
     >
       {mode === 'login' ? 'Create account' : 'Sign in'}
     </button>
@@ -114,22 +116,8 @@ const AuthSplitCard = ({ mode, onToggle, loginContent, signupContent, reduceMoti
           />
         </svg>
 
-        <div className={`absolute top-0 bottom-0 w-1/2 ${brandOnRight ? 'right-0' : 'left-0'}`}>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={mode}
-              className="h-full"
-              initial={reduceMotion ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={reduceMotion ? undefined : { opacity: 0 }}
-              transition={{ duration: 0.4, delay: reduceMotion ? 0 : 0.35 }}
-            >
-              <BrandPanel mode={mode} onToggle={onToggle} reduceMotion={reduceMotion} mx={mx} my={my} />
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        <div className={`absolute top-0 bottom-0 w-1/2 flex items-center ${brandOnRight ? 'left-0' : 'right-0'}`}>
+        {/* Colored (wave-painted) side now holds the form fields */}
+        <div className={`absolute top-0 bottom-0 w-1/2 flex items-center ${brandOnRight ? 'right-0' : 'left-0'}`}>
           <AnimatePresence mode="wait">
             <motion.div
               key={mode}
@@ -137,9 +125,25 @@ const AuthSplitCard = ({ mode, onToggle, loginContent, signupContent, reduceMoti
               initial={reduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={reduceMotion ? undefined : { opacity: 0 }}
-              transition={{ duration: 0.35, delay: reduceMotion ? 0 : 0.15 }}
+              transition={{ duration: 0.4, delay: reduceMotion ? 0 : 0.35 }}
             >
               {mode === 'login' ? loginContent : signupContent}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Plain white side now holds the brand/logo panel */}
+        <div className={`absolute top-0 bottom-0 w-1/2 ${brandOnRight ? 'left-0' : 'right-0'}`}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={mode}
+              className="h-full"
+              initial={reduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={reduceMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.35, delay: reduceMotion ? 0 : 0.15 }}
+            >
+              <BrandPanel mode={mode} onToggle={onToggle} reduceMotion={reduceMotion} mx={mx} my={my} />
             </motion.div>
           </AnimatePresence>
         </div>

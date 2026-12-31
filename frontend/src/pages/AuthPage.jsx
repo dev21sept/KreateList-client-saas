@@ -234,10 +234,10 @@ const AuthPage = () => {
     <form onSubmit={handleLoginSubmit} className="space-y-5">
       <div>
         <a href={getLandingUrl('/')} className="inline-flex items-center mb-4">
-          <img src="/logo.png" alt="Elister.ai" className="h-11 w-auto object-contain" />
+          <img src="/logo_dark.png" alt="Elister.ai" className="h-11 w-auto object-contain" />
         </a>
-        <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">Welcome back</h2>
-        <p className="mt-1 text-slate-600 text-sm">Please enter your details to sign in.</p>
+        <h2 className="text-2xl font-extrabold text-white tracking-tight">Welcome back</h2>
+        <p className="mt-1 text-teal-100 text-sm">Please enter your details to sign in.</p>
       </div>
       {error && (
         <div className="p-4 bg-rose-50 border border-rose-100 text-rose-600 text-sm font-bold rounded-xl text-center animate-shake">
@@ -245,9 +245,9 @@ const AuthPage = () => {
         </div>
       )}
       <div className="space-y-2">
-        <label className="text-sm font-semibold text-slate-700 ml-1">Email Address</label>
+        <label className="text-sm font-semibold text-teal-50 ml-1">Email Address</label>
         <div className="relative">
-          <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+          <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-teal-300" />
           <input
             type="email" name="email" required value={loginData.email} onChange={handleLoginChange}
             placeholder="john@example.com" className="input-field pl-12"
@@ -256,16 +256,16 @@ const AuthPage = () => {
       </div>
       <div className="space-y-2">
         <div className="flex items-center justify-between ml-1">
-          <label className="text-sm font-semibold text-slate-700">Password</label>
-          <Link to="/forgot-password" className="text-xs font-bold text-teal-600 hover:underline">Forgot password?</Link>
+          <label className="text-sm font-semibold text-teal-50">Password</label>
+          <Link to="/forgot-password" className="text-xs font-bold text-white hover:underline">Forgot password?</Link>
         </div>
         <div className="relative">
-          <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+          <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-teal-300" />
           <input
             type={showPassword ? 'text' : 'password'} name="password" required value={loginData.password}
             onChange={handleLoginChange} placeholder="••••••••" className="input-field pl-12"
           />
-          <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+          <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-teal-300 hover:text-teal-100">
             {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
           </button>
         </div>
@@ -273,9 +273,9 @@ const AuthPage = () => {
       <div className="flex items-center">
         <input
           id="rememberMe" name="rememberMe" type="checkbox" checked={loginData.rememberMe}
-          onChange={handleLoginChange} className="w-4 h-4 text-teal-600 border-slate-300 rounded focus:ring-teal-500"
+          onChange={handleLoginChange} className="w-4 h-4 text-teal-600 border-white/40 rounded focus:ring-teal-500"
         />
-        <label htmlFor="rememberMe" className="ml-3 block text-sm text-slate-600">Remember me for 30 days</label>
+        <label htmlFor="rememberMe" className="ml-3 block text-sm text-teal-100">Remember me for 30 days</label>
       </div>
       <Button
         type="submit" variant="primary" size="lg" loading={loading}
@@ -290,10 +290,10 @@ const AuthPage = () => {
     <form onSubmit={handleSignupSubmit} className="space-y-5">
       <div>
         <a href={getLandingUrl('/')} className="inline-flex items-center mb-4">
-          <img src="/logo.png" alt="Elister.ai" className="h-11 w-auto object-contain" />
+          <img src="/logo_dark.png" alt="Elister.ai" className="h-11 w-auto object-contain" />
         </a>
-        <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">Create your account</h2>
-        <p className="mt-1 text-slate-600 text-sm">Start your 14-day free trial. No credit card required.</p>
+        <h2 className="text-2xl font-extrabold text-white tracking-tight">Create your account</h2>
+        <p className="mt-1 text-teal-100 text-sm">Start your 14-day free trial. No credit card required.</p>
       </div>
       {error && (
         <div className="p-4 bg-rose-50 border border-rose-100 text-rose-600 text-sm font-bold rounded-xl text-center">
@@ -302,36 +302,36 @@ const AuthPage = () => {
       )}
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
-          <label className="text-sm font-semibold text-slate-700 ml-1">First Name</label>
+          <label className="text-sm font-semibold text-teal-50 ml-1">First Name</label>
           <div className="relative">
-            <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+            <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-teal-300" />
             <input type="text" name="firstName" required value={signupData.firstName} onChange={handleSignupChange} placeholder="John" className="input-field pl-12" />
           </div>
         </div>
         <div className="space-y-2">
-          <label className="text-sm font-semibold text-slate-700 ml-1">Last Name</label>
+          <label className="text-sm font-semibold text-teal-50 ml-1">Last Name</label>
           <div className="relative">
-            <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+            <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-teal-300" />
             <input type="text" name="lastName" required value={signupData.lastName} onChange={handleSignupChange} placeholder="Doe" className="input-field pl-12" />
           </div>
         </div>
       </div>
       <div className="space-y-2">
-        <label className="text-sm font-semibold text-slate-700 ml-1">Email Address</label>
+        <label className="text-sm font-semibold text-teal-50 ml-1">Email Address</label>
         <div className="relative">
-          <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+          <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-teal-300" />
           <input type="email" name="email" required value={signupData.email} onChange={handleSignupChange} placeholder="john@example.com" className="input-field pl-12" />
         </div>
       </div>
       <div className="space-y-2">
-        <label className="text-sm font-semibold text-slate-700 ml-1">Phone Number (Optional)</label>
+        <label className="text-sm font-semibold text-teal-50 ml-1">Phone Number (Optional)</label>
         <div className="relative">
-          <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+          <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-teal-300" />
           <input type="tel" name="phone" value={signupData.phone} onChange={handleSignupChange} placeholder="+1 (555) 000-0000" className="input-field pl-12" />
         </div>
       </div>
       <div className="space-y-2">
-        <label className="text-sm font-semibold text-slate-700 ml-1">Referral Code (Optional)</label>
+        <label className="text-sm font-semibold text-teal-50 ml-1">Referral Code (Optional)</label>
         <input
           type="text" name="referralCode" value={signupData.referralCode} onChange={handleSignupChange}
           placeholder="e.g. RAMAYALI" className="input-field" style={{ textTransform: 'uppercase' }}
@@ -339,22 +339,22 @@ const AuthPage = () => {
       </div>
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
-          <label className="text-sm font-semibold text-slate-700 ml-1">Password</label>
+          <label className="text-sm font-semibold text-teal-50 ml-1">Password</label>
           <div className="relative">
-            <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+            <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-teal-300" />
             <input
               type={showPassword ? 'text' : 'password'} name="password" required value={signupData.password}
               onChange={handleSignupChange} placeholder="••••••••" className="input-field pl-12"
             />
-            <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+            <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-teal-300 hover:text-teal-100">
               {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
             </button>
           </div>
         </div>
         <div className="space-y-2">
-          <label className="text-sm font-semibold text-slate-700 ml-1">Confirm Password</label>
+          <label className="text-sm font-semibold text-teal-50 ml-1">Confirm Password</label>
           <div className="relative">
-            <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+            <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-teal-300" />
             <input type="password" name="confirmPassword" required value={signupData.confirmPassword} onChange={handleSignupChange} placeholder="••••••••" className="input-field pl-12" />
           </div>
         </div>
@@ -362,10 +362,10 @@ const AuthPage = () => {
       <div className="flex items-start">
         <input
           id="terms" name="terms" type="checkbox" required checked={signupData.terms}
-          onChange={handleSignupChange} className="w-4 h-4 mt-0.5 text-teal-600 border-slate-300 rounded focus:ring-teal-500"
+          onChange={handleSignupChange} className="w-4 h-4 mt-0.5 text-teal-600 border-white/40 rounded focus:ring-teal-500"
         />
-        <label htmlFor="terms" className="ml-3 block text-xs text-slate-600">
-          I agree to the <Link to="/terms-conditions" className="text-teal-600 font-medium hover:underline">Terms of Service</Link>, <Link to="/privacy-policy" className="text-teal-600 font-medium hover:underline">Privacy Policy</Link>, <Link to="/refund-policy" className="text-teal-600 font-medium hover:underline">Refund Policy</Link>, and <Link to="/shipping-policy" className="text-teal-600 font-medium hover:underline">Shipping &amp; Delivery Policy</Link>
+        <label htmlFor="terms" className="ml-3 block text-xs text-teal-100">
+          I agree to the <Link to="/terms-conditions" className="text-white font-medium hover:underline">Terms of Service</Link>, <Link to="/privacy-policy" className="text-white font-medium hover:underline">Privacy Policy</Link>, <Link to="/refund-policy" className="text-white font-medium hover:underline">Refund Policy</Link>, and <Link to="/shipping-policy" className="text-white font-medium hover:underline">Shipping &amp; Delivery Policy</Link>
         </label>
       </div>
       <Button
