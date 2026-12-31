@@ -334,7 +334,7 @@ const AuthPage = () => {
         <label className="text-sm font-semibold text-teal-50 ml-1">Referral Code (Optional)</label>
         <input
           type="text" name="referralCode" value={signupData.referralCode} onChange={handleSignupChange}
-          placeholder="e.g. RAMAYALI" className="input-field" style={{ textTransform: 'uppercase' }}
+          placeholder="e.g. NEW2K27" className="input-field" style={{ textTransform: 'uppercase' }}
         />
       </div>
       <div className="grid grid-cols-2 gap-4">
