@@ -133,7 +133,7 @@ const AuthSplitCard = ({ mode, onToggle, loginContent, signupContent, reduceMoti
           <AnimatePresence mode="wait">
             <motion.div
               key={mode}
-              className="w-full px-10 lg:px-14 py-10 max-h-full overflow-y-auto"
+              className="w-full max-w-md mx-auto px-6 sm:px-10 py-10 max-h-full overflow-y-auto"
               initial={reduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={reduceMotion ? undefined : { opacity: 0 }}
