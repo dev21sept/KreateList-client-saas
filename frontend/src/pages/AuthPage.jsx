@@ -378,11 +378,7 @@ const AuthPage = () => {
   );
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 py-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      <div className="absolute top-0 left-0 w-full h-full -z-10">
-        <div className="absolute top-[-20%] right-[-10%] w-[50%] h-[50%] bg-teal-100/40 blur-[120px] rounded-full"></div>
-        <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-teal-100/40 blur-[120px] rounded-full"></div>
-      </div>
+    <div className="min-h-screen w-full">
       <AuthSplitCard
         mode={mode}
         onToggle={toggleMode}

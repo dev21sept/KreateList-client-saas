@@ -70,15 +70,14 @@ const AuthSplitCard = ({ mode, onToggle, loginContent, signupContent, reduceMoti
     <div
       ref={cardRef}
       onPointerMove={handlePointerMove}
-      className="relative w-full max-w-4xl bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden"
-      style={{ minHeight: 600 }}
+      className="relative w-full min-h-screen bg-white overflow-hidden"
     >
       {/* Mobile: simple stacked layout, no wave - the split/liquid treatment is a desktop flourish */}
-      <div className="md:hidden flex flex-col">
-        <div className="bg-gradient-to-br from-teal-700 to-[#062c30] px-8 py-8">
+      <div className="md:hidden flex flex-col min-h-screen">
+        <div className="bg-gradient-to-br from-teal-700 to-[#062c30] px-8 py-10">
           <BrandPanel mode={mode} onToggle={onToggle} reduceMotion={reduceMotion} mx={mx} my={my} />
         </div>
-        <div className="p-8">
+        <div className="flex-1 p-8">
           <AnimatePresence mode="wait">
             <motion.div
               key={mode}
@@ -93,8 +92,8 @@ const AuthSplitCard = ({ mode, onToggle, loginContent, signupContent, reduceMoti
         </div>
       </div>
 
-      {/* Desktop: the liquid split card */}
-      <div className="hidden md:block relative" style={{ minHeight: 600 }}>
+      {/* Desktop: the liquid split card, full viewport */}
+      <div className="hidden md:block relative min-h-screen">
         <svg
           className="absolute inset-0 w-full h-full"
           viewBox="0 0 100 100"
